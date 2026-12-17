@@ -892,3 +892,16 @@ body {
 .tafel-hilfe p { margin: 0; }
 .tafel-hilfe-wege { margin-top: 6px !important; font-weight: 600; }
 .tafel-hilfe a { color: var(--text); text-underline-offset: 3px; }
+
+/* ---------- Fußzeile (Copyright) ---------- */
+.fusszeile {
+  flex: none;
+  padding: 10px 26px 12px;
+  border-top: 1px solid var(--rand);
+  font-size: 11.5px;
+  color: var(--text-blass);
+}
+@media (max-width: 619px) {
+  .fusszeile { padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); }
+}
+.fusszeile span { white-space: nowrap; }
