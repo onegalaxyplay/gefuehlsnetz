@@ -126,13 +126,28 @@
   const SVGNS = 'http://www.w3.org/2000/svg';
 
   let W = 0, H = 0;
+  // Schmaler Bildschirm (Handy): kleinere Abstände, andere Ränder
+  let klein = false;
+  let mass = 1;
+  // Gerät ohne Maus (Touchscreen): Tippen statt Hovern
+  const touchGeraet = window.matchMedia('(hover: none)').matches;
+  let beruehrung = touchGeraet; // war die letzte Eingabe ein Finger?
   // Verschiebung des aufgeklappten Netzes, damit der aktuelle Zweig ins Bild passt
   const verschiebung = { x: 0, y: 0 };
   function masseLesen() {
     const r = buehne.getBoundingClientRect();
     W = r.width;
     H = r.height;
+    klein = W < 620;
+    mass = klein ? 0.62 : 1;
+    RAND_X = klein ? 10 : 14;
+    RAND_Y = klein ? 7 : 9;
   }
+
+  // Ränder der freien Fläche (oben Titel, unten Legende bzw. auf dem Handy nichts)
+  const raender = () => klein
+    ? { links: 8, rechts: W - 8, oben: 62, unten: H - 10 }
+    : { links: 40, rechts: W - 40, oben: 100, unten: H - 80 };
 
   // ---------------------------------------------------------------
   // Zustand
@@ -160,6 +175,15 @@
     if (!aktiv) return { x: cx + Math.cos(a) * W * 0.24, y: cy + Math.sin(a) * H * 0.22 };
     // Aufgeklappter Oberbegriff in die Mitte, die anderen weichen in die Ecken aus
     if (aktiv === e) return { x: cx + verschiebung.x, y: cy + verschiebung.y };
+    if (klein) {
+      // Handy: in die echten Ecken, sonst stehen sie mitten im Netz
+      const k = knoten.get(e.wort);
+      const hw = k ? k.w / 2 : 50, hh = k ? k.h / 2 : 24;
+      return {
+        x: Math.cos(a) < 0 ? 8 + hw : W - 8 - hw,
+        y: Math.sin(a) < 0 ? 58 + hh : H - 8 - hh,
+      };
+    }
     const m = Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a)));
     return {
       x: cx + (Math.cos(a) / m) * (W / 2 - 110),
@@ -171,9 +195,9 @@
   // wo am Bildschirm Platz ist. Dazu werden Punkte entlang jeder möglichen Richtung
   // abgetastet: Liegen sie außerhalb oder nahe an anderen Wörtern, gibt es Abzug.
   function freieRichtung(pk, grund, ausnahmen, n) {
-    const minX = 16, maxX = W - 16, minY = 84, maxY = H - 64;
+    const minX = klein ? 6 : 16, maxX = W - minX, minY = klein ? 58 : 84, maxY = H - (klein ? 8 : 64);
     const andere = [...knoten.values()].filter((q) => q !== pk && !q.geht && !ausnahmen.has(q));
-    const reichweite = n > 12 ? [110, 180, 250] : n > 5 ? [100, 160] : [90, 140];
+    const reichweite = (n > 12 ? [110, 180, 250] : n > 5 ? [100, 160] : [90, 140]).map((r) => r * mass);
     let beste = grund, besterWert = -Infinity;
     for (let s = -8; s <= 8; s++) {
       const t = grund + (s * Math.PI) / 12;
@@ -184,7 +208,7 @@
         for (const quer of [-0.5, 0, 0.5]) {
           const px = pk.x + ux * r - uy * r * quer;
           const py = pk.y + uy * r + ux * r * quer;
-          if (px < minX + 50 || px > maxX - 50 || py < minY + 12 || py > maxY - 12) {
+          if (px < minX + 50 * mass || px > maxX - 50 * mass || py < minY + 12 || py > maxY - 12) {
             bewertung -= 40;
             continue;
           }
@@ -245,10 +269,14 @@
 
     // pointermove statt pointerenter: Nur echte Mausbewegung wählt ein Wort.
     // So übernimmt kein Wort das Hovern, das bloß unter den ruhenden Zeiger gleitet.
-    el.addEventListener('pointermove', () => { if (hover !== e) betreten(e); });
-    el.addEventListener('focus', () => betreten(e));
+    // Finger lösen kein Hovern aus, nur Tippen (siehe tippen).
+    el.addEventListener('pointermove', (ev) => {
+      if (ev.pointerType !== 'touch' && hover !== e) betreten(e);
+    });
+    // Fokus nur bei Tastaturbedienung wie Hovern behandeln, nicht beim Antippen
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) betreten(e); });
     el.addEventListener('blur', () => verlassen(e));
-    el.addEventListener('click', () => festhalten(e));
+    el.addEventListener('click', () => (beruehrung ? tippen(e) : festhalten(e)));
 
     requestAnimationFrame(() => el.classList.remove('neu'));
     einfliegen(k);
@@ -267,6 +295,19 @@
   // Welche Wörter sollen gerade zu sehen sein?
   function sollSichtbar() {
     const s = new Set(wurzeln);
+    if (klein && pfad.length >= 2) {
+      // Handy: nur der Pfad, die Unterbegriffe des tiefsten Wortes und, wenn noch
+      // Platz ist, dessen Geschwister. Sonst passt ein großer Zweig nicht aufs Bild.
+      for (const p of pfad) s.add(p);
+      const mitKindern = pfad.filter((p) => p.kinder.length);
+      const tief = mitKindern[mitKindern.length - 1];
+      const davor = mitKindern[mitKindern.length - 2];
+      for (const c of tief.kinder) s.add(c);
+      if (davor && tief.kinder.length + davor.kinder.length <= 20) {
+        for (const c of davor.kinder) s.add(c);
+      }
+      return s;
+    }
     for (const p of pfad) for (const c of p.kinder) s.add(c);
     return s;
   }
@@ -315,11 +356,11 @@
 
     // Bei vielen Wörtern in zwei oder drei Ringen versetzt anordnen
     const ringe = n > 12 ? 3 : n > 6 ? 2 : 1;
-    const LUECKE = 24; // Mindestabstand zwischen Nachbarn im Fächer
+    const LUECKE = klein ? 14 : 24; // Mindestabstand zwischen Nachbarn im Fächer
     // Platz, den ein Wort quer zur Richtung t braucht (entlang des Fächerbogens)
     const quer = (k, t) => k.w * Math.abs(Math.sin(t)) + k.h * Math.abs(Math.cos(t));
-    const grundAbstand = (k) => (ABSTAND[Math.min(k.e.ebene, 4)] || 44) +
-      (1 - wert(p, k.e)) * ABSTAND_LOSE;
+    const grundAbstand = (k) => ((ABSTAND[Math.min(k.e.ebene, 4)] || 44) +
+      (1 - wert(p, k.e)) * ABSTAND_LOSE) * mass;
 
     let mitte, bogen;
     if (!p.eltern) {
@@ -339,11 +380,13 @@
       }
       platz /= ringe;
       radius /= n;
-      const maxBogen = (n > 12 ? 1.25 : 1.2) * Math.PI;
+      // Auf dem Handy stehen keine Geschwisterzweige daneben: der Fächer darf weiter
+      // herumgreifen, fast bis zum Elternwort
+      const maxBogen = (klein ? 1.6 : n > 12 ? 1.25 : 1.2) * Math.PI;
       bogen = Math.min(maxBogen, Math.max(0.9, platz / radius));
       // Der Fächer darf sich nicht zurück zum Elternwort öffnen, sonst drängen sich
       // die Wörter dort mit dem Elternzweig und Linien laufen unter fremden Wörtern.
-      const maxHalb = Math.PI - 0.9;
+      const maxHalb = Math.PI - (klein ? 0.55 : 0.9);
       bogen = Math.min(bogen, 2 * maxHalb);
       let abw = Math.atan2(Math.sin(mitte - weg), Math.cos(mitte - weg));
       const erlaubt = maxHalb - bogen / 2;
@@ -376,7 +419,7 @@
     const mindestRadius = platz / ringe / bogen;
 
     reihe.forEach((k, i) => {
-      const stufe = ringe > 1 ? (i % ringe) * 42 : 0;
+      const stufe = ringe > 1 ? (i % ringe) * (klein ? 32 : 42) : 0;
       k.abstand = grundAbstand(k) + stufe;
       k.mindestAbstand = mindestRadius + stufe;
       // Startpunkt leicht in Zielrichtung, damit sich der Fächer sauber öffnet
@@ -479,6 +522,37 @@
     zustandAktualisieren();
   }
 
+  // Antippen (Touchscreen): Das Wort wird gewählt und klappt auf. Tippt man ein
+  // Wort weiter oben im Pfad an, klappt alles darunter zu. Ein zweites Antippen
+  // öffnet die Details in der Leiste.
+  function tippen(e) {
+    clearTimeout(aufklappTimer);
+    hover = null;
+    if (gehalten === e) {
+      leisteOeffnen(true);
+      return;
+    }
+    gehalten = e;
+    const neu = kette(e);
+    if (neu.length !== pfad.length || neu.some((x, i) => x !== pfad[i])) {
+      pfad = neu;
+      synchronisieren();
+    }
+    tafelWort = e;
+    tafelZeigen(e);
+    zustandAktualisieren();
+  }
+
+  // Leiste mit Suche und Infotafel (nur auf schmalen Bildschirmen)
+  const tafelRahmen = document.getElementById('tafel-rahmen');
+  const griff = document.getElementById('leiste-griff');
+  function leisteOeffnen(offen) {
+    if (!klein) return;
+    tafelRahmen.classList.toggle('offen', offen);
+    griff.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    if (offen) tafel.scrollTop = 0;
+  }
+
   // Sprung zu einem Wort (aus der Suche oder der Infotafel): Der Weg dorthin
   // klappt auf, das Wort wird festgehalten und leuchtet kurz auf.
   function springeZu(e) {
@@ -499,11 +573,13 @@
       k.el.classList.add('gefunden');
       setTimeout(() => k.el.classList.remove('gefunden'), 1900);
     }
-    zeigeHinweis(`„${e.wort}“ festgehalten · nochmal klicken zum Lösen`);
+    leisteOeffnen(false);
+    if (!beruehrung && !touchGeraet) zeigeHinweis(`„${e.wort}“ festgehalten · nochmal klicken zum Lösen`);
   }
 
   function zuruecksetzen() {
     clearTimeout(aufklappTimer);
+    leisteOeffnen(false);
     gehalten = null;
     hover = null;
     tafelWort = null;
@@ -638,7 +714,7 @@
   // ---------------------------------------------------------------
   // Anordnung: kleine Kräfte-Simulation
   // ---------------------------------------------------------------
-  const RAND_X = 14, RAND_Y = 9; // Mindestabstand zwischen Wörtern
+  let RAND_X = 14, RAND_Y = 9; // Mindestabstand zwischen Wörtern (siehe masseLesen)
   let alpha = 0;
   let laeuft = false;
 
@@ -653,14 +729,23 @@
   // Liegt der zuletzt aufgeklappte Zweig (Wort + Unterbegriffe) teilweise außerhalb
   // des Bildes, wird das ganze aufgeklappte Netz sanft verschoben.
   function platzSchaffen() {
+    if (handyFokus()) {
+      // Handy ab Ebene 2: Die Gruppe wird direkt platziert (siehe simulieren)
+      verschiebung.x *= 0.9;
+      verschiebung.y *= 0.9;
+      return;
+    }
     let gruppe = null;
-    for (let i = pfad.length - 1; i >= 1; i--) {
+    // auch der Kreis um einen aufgeklappten Oberbegriff zählt als Gruppe
+    for (let i = pfad.length - 1; i >= 0; i--) {
       if (pfad[i].kinder.length) { gruppe = pfad[i]; break; }
     }
     if (!gruppe || !knoten.has(gruppe.wort)) {
-      // nichts Tiefes aufgeklappt: zurück in die Ausgangslage
+      // nichts aufgeklappt: zurück in die Ausgangslage, bis sie erreicht ist
       verschiebung.x *= 0.92;
       verschiebung.y *= 0.92;
+      if (Math.abs(verschiebung.x) + Math.abs(verschiebung.y) > 0.5) alpha = Math.max(alpha, 0.1);
+      else verschiebung.x = verschiebung.y = 0;
       return;
     }
     const mitglieder = [gruppe, ...gruppe.kinder]
@@ -672,7 +757,7 @@
       x0 = Math.min(x0, x - k.w / 2); x1 = Math.max(x1, x + k.w / 2);
       y0 = Math.min(y0, y - k.h / 2); y1 = Math.max(y1, y + k.h / 2);
     }
-    const links = 40, rechts = W - 40, oben = 100, unten = H - 80;
+    const { links, rechts, oben, unten } = raender();
     const noetig = (a0, a1, r0, r1) => {
       if (a1 - a0 > r1 - r0) return (r0 + r1) / 2 - (a0 + a1) / 2;
       if (a0 < r0) return r0 - a0;
@@ -684,17 +769,58 @@
     // Passt der Zweig, gleitet das Netz zurück Richtung Mitte, aber nur so weit,
     // dass der Zweig im Bild bleibt.
     const zurueck = (v, a0, a1, r0, r1) => {
-      const schritt = -v * 0.6; // wird unten noch mit 0.05 multipliziert
+      const schritt = -v; // wird unten noch mit 0.05 multipliziert
       return schritt < 0 ? Math.max(schritt, (r0 - a0) / 0.05) : Math.min(schritt, (r1 - a1) / 0.05);
     };
     if (dx === 0) dx = zurueck(verschiebung.x, x0, x1, links, rechts);
     if (dy === 0) dy = zurueck(verschiebung.y, y0, y1, oben, unten);
     const alt = { ...verschiebung };
-    verschiebung.x = Math.max(-W * 0.32, Math.min(W * 0.32, verschiebung.x + dx * 0.05));
-    verschiebung.y = Math.max(-H * 0.32, Math.min(H * 0.32, verschiebung.y + dy * 0.05));
+    // Handy: Das Netz darf beliebig weit aus dem Bild rücken (die Vorfahren dürfen
+    // verschwinden), Hauptsache, die aktuelle Gruppe ist ganz zu sehen.
+    const grenze = klein ? 0.6 : 0.32;
+    verschiebung.x = Math.max(-W * grenze, Math.min(W * grenze, verschiebung.x + dx * 0.05));
+    verschiebung.y = Math.max(-H * grenze, Math.min(H * grenze, verschiebung.y + dy * 0.05));
     if (Math.abs(verschiebung.x - alt.x) + Math.abs(verschiebung.y - alt.y) > 0.3) {
       alpha = Math.max(alpha, 0.25);
     }
+  }
+
+  // Lage eines Kindes relativ zu seinem Elternwort (Ziel im Fächer)
+  function versatz(p, k) {
+    const ux = Math.cos(k.winkel), uy = Math.sin(k.winkel);
+    const d = Math.max(freiAbstand(p, k, ux, uy, 0, 0) + k.abstand, k.mindestAbstand || 0);
+    // Hochformat (Handy): den Kreis um den Oberbegriff zur Ellipse strecken,
+    // damit er die Höhe nutzt statt seitlich aus dem Bild zu ragen
+    const hoch = klein && !p.e.eltern && H > W * 1.2;
+    return {
+      x: ux * d * (hoch ? 0.8 : 1),
+      y: uy * d * (hoch ? Math.min(1.45, (H / W) * 0.8) : 1),
+    };
+  }
+
+  // Handy: das tiefste aufgeklappte Wort unterhalb der Oberbegriffe und seine Vorfahren
+  function handyFokus() {
+    if (!klein) return null;
+    const mitKindern = pfad.filter((p) => p.kinder.length);
+    const tief = mitKindern[mitKindern.length - 1];
+    if (!tief || !tief.eltern) return null;
+    const k = knoten.get(tief.wort);
+    if (!k || k.geht) return null;
+    return { k, vorfahren: new Set(kette(tief).slice(0, -1)) };
+  }
+
+  // Wohin das Wort muss, damit es mitsamt Unterbegriffen mittig in der freien Fläche steht
+  function gruppenZiel(pk) {
+    let x0 = -pk.w / 2, x1 = pk.w / 2, y0 = -pk.h / 2, y1 = pk.h / 2;
+    for (const c of pk.e.kinder) {
+      const k = knoten.get(c.wort);
+      if (!k || k.geht || k.winkel === null) continue;
+      const v = versatz(pk, k);
+      x0 = Math.min(x0, v.x - k.w / 2); x1 = Math.max(x1, v.x + k.w / 2);
+      y0 = Math.min(y0, v.y - k.h / 2); y1 = Math.max(y1, v.y + k.h / 2);
+    }
+    const r = raender();
+    return { x: (r.links + r.rechts) / 2 - (x0 + x1) / 2, y: (r.oben + r.unten) / 2 - (y0 + y1) / 2 };
   }
 
   function simulieren() {
@@ -712,18 +838,29 @@
       aktive.push(k);
     }
 
+    // Handy ab Ebene 2: Das tiefste aufgeklappte Wort wird direkt so platziert, dass
+    // seine Gruppe mittig im Bild steht; die Vorfahren hängen sich hinten an.
+    const hand = handyFokus();
+    const tiefZiel = hand ? gruppenZiel(hand.k) : null;
+
     // Zielpunkte: Oberbegriffe zu ihrem Platz, Kinder in ihren Fächer
     for (const k of aktive) {
       if (k.fest) continue;
       let tx, ty, kraft;
       const p = k.e.eltern && knoten.get(k.e.eltern.wort);
-      if (!p || k.winkel === null) {
+      const kindImPfad = hand && hand.vorfahren.has(k.e)
+        ? knoten.get(pfad[pfad.indexOf(k.e) + 1].wort) : null;
+      if (hand && k === hand.k) {
+        tx = tiefZiel.x; ty = tiefZiel.y; kraft = 0.08;
+      } else if (kindImPfad && kindImPfad.winkel !== null) {
+        const v = versatz(k, kindImPfad);
+        tx = kindImPfad.x - v.x; ty = kindImPfad.y - v.y; kraft = 0.08;
+      } else if (!p || k.winkel === null) {
         const h = heimat(k.e);
         tx = h.x; ty = h.y; kraft = 0.06;
       } else {
-        const ux = Math.cos(k.winkel), uy = Math.sin(k.winkel);
-        const d = Math.max(freiAbstand(p, k, ux, uy, 0, 0) + k.abstand, k.mindestAbstand || 0);
-        tx = p.x + ux * d; ty = p.y + uy * d; kraft = 0.07;
+        const v = versatz(p, k);
+        tx = p.x + v.x; ty = p.y + v.y; kraft = 0.07;
       }
       k.tx = tx; k.ty = ty;
       k.vx += (tx - k.x) * kraft * alpha;
@@ -778,14 +915,18 @@
     }
 
     // im sichtbaren Bereich halten (oben Platz für die Überschrift, unten für die Legende)
+    const rx = klein ? 6 : 16, oben = klein ? 56 : 84, unten = klein ? 6 : 64;
+    const zug = klein ? 0.6 : 0.3; // auf dem Handy fester an den Rand gebunden
+    // Handy: Die Vorfahren der tiefsten Gruppe dürfen aus dem Bild rücken. Hielte man
+    // sie am Rand fest, könnte die Gruppe selbst nicht in die Mitte gleiten.
     for (const k of aktive) {
-      if (k.fest) continue;
-      const minX = 16 + k.w / 2, maxX = W - 16 - k.w / 2;
-      const minY = 84 + k.h / 2, maxY = H - 64 - k.h / 2;
-      if (k.x < minX) k.x += (minX - k.x) * 0.3;
-      if (k.x > maxX) k.x += (maxX - k.x) * 0.3;
-      if (k.y < minY) k.y += (minY - k.y) * 0.3;
-      if (k.y > maxY) k.y += (maxY - k.y) * 0.3;
+      if (k.fest || (hand && hand.vorfahren.has(k.e))) continue;
+      const minX = rx + k.w / 2, maxX = W - rx - k.w / 2;
+      const minY = oben + k.h / 2, maxY = H - unten - k.h / 2;
+      if (k.x < minX) k.x += (minX - k.x) * zug;
+      if (k.x > maxX) k.x += (maxX - k.x) * zug;
+      if (k.y < minY) k.y += (minY - k.y) * zug;
+      if (k.y > maxY) k.y += (maxY - k.y) * zug;
     }
   }
 
@@ -851,17 +992,27 @@
       tafel.innerHTML = `
         <div class="tafel-leer">
           <h2>So funktioniert’s</h2>
+          ${touchGeraet ? `
+          <p>Tippe einen Oberbegriff an. Darum herum erscheinen genauere Gefühlswörter.
+          Tippst du eines davon an, öffnet sich die nächste Ebene.</p>
+          <p>Linien verbinden verwandte Wörter: je kräftiger und dunkler, desto enger verwandt.</p>
+          <p>Tippst du ein gewähltes Wort noch einmal an, öffnen sich hier seine Details.</p>` : `
           <p>Fahre mit der Maus über einen Oberbegriff. Darum herum erscheinen genauere Gefühlswörter.
           Fährst du über eines davon, öffnet sich die nächste Ebene.</p>
           <p>Linien verbinden verwandte Wörter: je kräftiger und dunkler, desto enger verwandt.</p>
           <p>Ein Klick hält ein Wort fest: Es bleibt offen, auch wenn die Maus weiterwandert.
-          Hier in der Tafel kannst du es dann in Ruhe lesen und kopieren.</p>
+          Hier in der Tafel kannst du es dann in Ruhe lesen und kopieren.</p>`}
         </div>`;
       return;
     }
     tafel.style.setProperty('--farbe', e.farbe);
     const k = kette(e);
-    const pfadText = k.map((x, i) => (i === 0 ? x.oberbegriff : x.wort)).join(' › ');
+    // Pfad als „Brotkrumen“: jedes Wort davor springt per Klick dorthin zurück
+    const pfadHtml = k.map((x, i) => {
+      const name = escapen(i === 0 ? x.oberbegriff : x.wort);
+      return i === k.length - 1 ? name
+        : `<button type="button" class="krume" data-wort="${escapen(x.wort)}">${name}</button>`;
+    }).join(' › ');
     const verwandte = [...e.verwandte].sort((a, b) => b[1] - a[1]);
     const zeilen = verwandte.map(([wort, w]) => {
       const kn = knoten.get(wort);
@@ -878,7 +1029,7 @@
       : 'keine weiteren Unterbegriffe';
 
     const istGehalten = gehalten === e;
-    const status = istGehalten
+    const status = touchGeraet ? '' : istGehalten
       ? `<div class="tafel-status gehalten">
            <span>Festgehalten</span>
            <button type="button" class="tafel-knopf leise" data-aktion="loesen">Lösen</button>
@@ -891,7 +1042,7 @@
       ${status}
       <div class="tafel-kategorie">${escapen(e.oberbegriff)} · Ebene ${e.ebene}</div>
       <div class="tafel-wort">${escapen(e.wort)}</div>
-      <div class="tafel-pfad">${escapen(pfadText)}<br>${genauer}</div>
+      <div class="tafel-pfad">${pfadHtml}<br>${genauer}</div>
       <button type="button" class="tafel-knopf" data-aktion="kopieren">Wort kopieren</button>
       <div class="tafel-abschnitt">Verwandte Wörter (${verwandte.length})</div>
       <ul class="verwandte-liste">${zeilen || '<li class="ausgeblendet">keine</li>'}</ul>
@@ -994,7 +1145,10 @@
   function sucheEinrichten() {
     suchIndexBauen();
     sucheFeld.addEventListener('input', trefferZeigen);
-    sucheFeld.addEventListener('focus', () => { if (sucheFeld.value.trim()) trefferZeigen(); });
+    sucheFeld.addEventListener('focus', () => {
+      leisteOeffnen(true);
+      if (sucheFeld.value.trim()) trefferZeigen();
+    });
     sucheFeld.addEventListener('blur', () => setTimeout(listeSchliessen, 120));
     sucheFeld.addEventListener('keydown', (ev) => {
       if (ev.key === 'ArrowDown') { ev.preventDefault(); markierungSetzen(markiert + 1); }
@@ -1016,6 +1170,36 @@
     sucheListe.addEventListener('mousemove', (ev) => {
       const li = ev.target.closest('li[data-i]');
       if (li && Number(li.dataset.i) !== markiert) markierungSetzen(Number(li.dataset.i));
+    });
+  }
+
+  // Griff der Leiste: Antippen klappt auf und zu, Wischen nach oben oder unten auch.
+  function leisteEinrichten() {
+    let startY = null;
+    griff.addEventListener('pointerdown', (ev) => {
+      startY = ev.clientY;
+      griff.setPointerCapture(ev.pointerId);
+    });
+    griff.addEventListener('pointerup', (ev) => {
+      if (startY === null) return;
+      const dy = ev.clientY - startY;
+      startY = null;
+      const offen = tafelRahmen.classList.contains('offen');
+      leisteOeffnen(Math.abs(dy) > 25 ? dy < 0 : !offen);
+    });
+    griff.addEventListener('pointercancel', () => { startY = null; });
+    // Tastatur (Enter/Leertaste) auf dem Griff
+    griff.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        leisteOeffnen(!tafelRahmen.classList.contains('offen'));
+      }
+    });
+    // Antippen des Wortes oben in der Leiste klappt sie ebenfalls auf und zu
+    tafel.addEventListener('click', (ev) => {
+      if (klein && ev.target.closest('.tafel-wort, .tafel-kategorie')) {
+        leisteOeffnen(!tafelRahmen.classList.contains('offen'));
+      }
     });
   }
 
@@ -1050,10 +1234,11 @@
       if (knopf.dataset.aktion === 'loesen' && gehalten) festhalten(gehalten);
     });
     tafel.addEventListener('click', (ev) => {
-      const zeile = ev.target.closest('li[data-wort]');
+      const zeile = ev.target.closest('li[data-wort], .krume');
       if (zeile) springeZu(woerter.get(zeile.dataset.wort));
     });
     sucheEinrichten();
+    leisteEinrichten();
     buehne.addEventListener('pointermove', (ev) => {
       if (!ev.target.closest('.knoten')) zeigerFrei();
     });
@@ -1067,8 +1252,14 @@
         sucheFeld.focus();
       }
     });
+    // Merken, ob mit Finger oder Maus bedient wird (manche Geräte können beides)
+    document.addEventListener('pointerdown', (ev) => { beruehrung = ev.pointerType === 'touch'; }, true);
     window.addEventListener('resize', () => {
       masseLesen();
+      if (!klein) tafelRahmen.classList.remove('offen');
+      synchronisieren(); // Handy und PC zeigen unterschiedlich viele Wörter
+      // Fächer mit den neuen Maßen neu ausrichten
+      for (const e of pfad) winkelVerteilen(e);
       anstossen(0.6);
     });
   }

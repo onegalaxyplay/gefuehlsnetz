@@ -13,7 +13,8 @@
 
     <header class="kopf">
       <h1>Gefühlsnetz</h1>
-      <p>Fahre mit der Maus über ein Wort, um genauere Gefühle aufzufächern. Ein Klick hält es fest.</p>
+      <p class="nur-maus">Fahre mit der Maus über ein Wort, um genauere Gefühle aufzufächern. Ein Klick hält es fest.</p>
+      <p class="nur-touch">Tippe ein Wort an, um aufzufächern.</p>
     </header>
 
     <div class="legende" aria-label="Legende">
@@ -26,7 +27,9 @@
     <button id="zuruecksetzen" class="zuruecksetzen" type="button" title="Alles einklappen (Esc)">Einklappen</button>
   </main>
 
-  <aside class="infotafel">
+  <aside id="tafel-rahmen" class="infotafel">
+    <button id="leiste-griff" class="leiste-griff" type="button" aria-expanded="false"
+            aria-controls="infotafel" aria-label="Details ein- oder ausklappen"><span></span></button>
     <div class="suche" role="search">
       <svg class="suche-lupe" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
         <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/>

@@ -471,6 +471,19 @@ body {
   line-height: 1.5;
 }
 
+.krume {
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #c9c5ba;
+  text-underline-offset: 3px;
+}
+.krume:hover { color: var(--text); text-decoration-color: currentColor; }
+
 .tafel-abschnitt {
   margin: 26px 0 10px;
   font-size: 12.5px;
@@ -552,3 +565,116 @@ body {
   .pille, .linie, .wert-marke { transition-duration: .01s !important; }
 }
 .knoten.fliegt { pointer-events: none; }
+
+/* ---------- Touchscreen ---------- */
+
+.nur-touch { display: none; }
+.leiste-griff { display: none; }
+
+@media (hover: none) {
+  .nur-maus { display: none; }
+  .nur-touch { display: block; }
+  .suche-taste { display: none; }
+  #buehne, .infotafel { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .knoten { -webkit-tap-highlight-color: transparent; }
+}
+
+/* ---------- Schmaler Bildschirm (Handy) ---------- */
+
+@media (max-width: 619px) {
+  :root { --leiste: 148px; }
+
+  body { display: block; }
+
+  #buehne {
+    position: fixed;
+    inset: 0 0 var(--leiste) 0;
+  }
+
+  .kopf { top: 14px; left: 16px; right: 120px; }
+  .kopf h1 { font-size: 18px; }
+  .kopf p { font-size: 12.5px; margin-top: 2px; }
+  .kopf .nur-maus { display: none; }
+
+  .zuruecksetzen { top: 14px; right: 12px; padding: 6px 12px; font-size: 12.5px; }
+  .legende { display: none; }
+
+  /* kleinere Wörter */
+  .pille { font-size: 13.5px; padding: 5px 11px 6px; }
+  .ebene-1 .pille { padding: 7px 15px 8px; font-size: 17px; }
+  .ebene-1 .unterzeile { font-size: 11px; margin-top: 1px; }
+  .ebene-2 .pille { font-size: 14px; }
+  .ebene-3 .pille { font-size: 13px; }
+  .ebene-4 .pille { font-size: 12.5px; padding: 4px 9px 5px; }
+  .hat-kinder:not(.ebene-1) .pille::after { margin-left: 5px; }
+  .wert-marke { font-size: 9.5px; min-width: 22px; top: -8px; right: -6px; }
+
+  /* Infotafel als Leiste von unten */
+  .infotafel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    height: min(80dvh, 680px);
+    border-left: 0;
+    border-top: 1px solid var(--rand);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -6px 24px rgba(40, 35, 20, .08);
+    transform: translateY(calc(100% - var(--leiste)));
+    transition: transform .38s var(--sanft);
+  }
+  .infotafel.offen {
+    transform: none;
+    box-shadow: 0 -10px 40px rgba(40, 35, 20, .16);
+  }
+
+  .leiste-griff {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: none;
+    width: 100%;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .leiste-griff span {
+    width: 38px;
+    height: 5px;
+    border-radius: 3px;
+    background: #d6d2c8;
+  }
+
+  .suche { padding: 0 16px 10px; border-bottom: 0; }
+  .suche-lupe { left: 29px; top: 11px; }
+  .suche input { font-size: 16px; padding: 8px 14px 8px 36px; } /* 16px: iOS zoomt sonst hinein */
+  .suche-liste { top: 50px; left: 10px; right: 10px; }
+
+  .tafel-inhalt {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 18px 24px;
+    overflow: hidden;
+  }
+  .infotafel.offen .tafel-inhalt { overflow-y: auto; }
+  .tafel-inhalt > * { order: 2; }
+  .tafel-inhalt > .tafel-kategorie,
+  .tafel-inhalt > .tafel-wort,
+  .tafel-inhalt > .tafel-pfad { order: 1; }
+  .tafel-kategorie, .tafel-wort { cursor: pointer; }
+  .tafel-kategorie { font-size: 11.5px; }
+  .tafel-wort { font-size: 24px; margin: 4px 0 2px; }
+  .tafel-knopf { align-self: flex-start; }
+  .tafel-leer h2 { margin-top: 2px; }
+
+  .verwandte-liste li[data-wort] { padding: 8px 8px; }
+
+  .hinweis {
+    left: 50%;
+    bottom: calc(var(--leiste) + 12px);
+  }
+}
