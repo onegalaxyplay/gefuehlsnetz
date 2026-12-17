@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Gefühlsnetz – das passende Adjektiv finden</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="buehne" aria-label="Netz der Gefühlswörter">
+    <svg id="linien" aria-hidden="true"></svg>
+    <div id="knoten"></div>
+
+    <header class="kopf">
+      <h1>Gefühlsnetz</h1>
+      <p>Fahre mit der Maus über ein Wort, um genauere Gefühle aufzufächern.</p>
+    </header>
+
+    <div class="legende" aria-label="Legende">
+      <span class="legende-titel">Verwandtschaft</span>
+      <span class="legende-eintrag"><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" data-wert="0.9"/></svg>eng</span>
+      <span class="legende-eintrag"><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" data-wert="0.6"/></svg>mittel</span>
+      <span class="legende-eintrag"><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" data-wert="0.3"/></svg>lose</span>
+    </div>
+
+    <button id="zuruecksetzen" class="zuruecksetzen" type="button" title="Alles einklappen (Esc)">Einklappen</button>
+  </main>
+
+  <aside id="infotafel" class="infotafel" aria-live="polite"></aside>
+
+  <div id="hinweis" class="hinweis" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
