@@ -6,6 +6,21 @@
   --rand: #e4e1d9;
   --tafel-breite: 300px;
 
+  /* weitere Töne (im dunklen Modus unten überschrieben) */
+  --rand-stark: #c9c5ba;
+  --text-blass: #8a867c;
+  --schatten: 40, 35, 20;
+  --glanz: rgba(255, 255, 255, .9);
+  --marke-hg: #4a4842;
+  --marke-text: #ffffff;
+  --balken-hg: #eeece6;
+  --balken: #6e6b63;
+  --balken-blass: #c8c4ba;
+  --hinweis-hg: #2b2a26;
+  --hinweis-text: #ffffff;
+  --griff: #d6d2c8;
+  color-scheme: light dark;
+
   --freude: #d39318;
   --angst: #7a64b8;
   --trauer: #4a7fb5;
@@ -36,7 +51,7 @@ body {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%),
+    radial-gradient(circle at 50% 50%, var(--glanz), transparent 70%),
     var(--hintergrund);
 }
 
@@ -98,7 +113,7 @@ body {
   cursor: pointer;
   transition: color .2s, border-color .2s;
 }
-.zuruecksetzen:hover { color: var(--text); border-color: #c9c5ba; }
+.zuruecksetzen:hover { color: var(--text); border-color: var(--rand-stark); }
 
 /* ---------- Linien ---------- */
 
@@ -136,7 +151,7 @@ body {
   border-radius: 999px;
   background: var(--flaeche);
   border: 1px solid var(--rand);
-  box-shadow: 0 1px 2px rgba(40, 35, 20, .05);
+  box-shadow: 0 1px 2px rgba(var(--schatten), .05);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.2;
@@ -156,7 +171,7 @@ body {
   text-align: center;
   border-width: 1.5px;
   border-color: color-mix(in srgb, var(--farbe) 45%, var(--rand));
-  box-shadow: 0 2px 10px rgba(40, 35, 20, .07);
+  box-shadow: 0 2px 10px rgba(var(--schatten), .07);
 }
 .ebene-1 .unterzeile {
   display: block;
@@ -191,7 +206,7 @@ body {
   border-color: var(--farbe);
   background: color-mix(in srgb, var(--farbe) 9%, var(--flaeche));
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--farbe) 16%, transparent),
-              0 4px 14px rgba(40, 35, 20, .10);
+              0 4px 14px rgba(var(--schatten), .10);
   transform: scale(1.04);
 }
 .knoten.verwandt .pille {
@@ -204,7 +219,7 @@ body {
   background: color-mix(in srgb, var(--farbe) 13%, var(--flaeche));
   box-shadow: inset 0 0 0 1px var(--farbe),
               0 0 0 4px color-mix(in srgb, var(--farbe) 22%, transparent),
-              0 4px 14px rgba(40, 35, 20, .10);
+              0 4px 14px rgba(var(--schatten), .10);
 }
 .knoten.gehalten .pille::before {
   content: "";
@@ -246,8 +261,8 @@ body {
   min-width: 26px;
   padding: 1px 5px;
   border-radius: 999px;
-  background: #4a4842;
-  color: #fff;
+  background: var(--marke-hg);
+  color: var(--marke-text);
   font-size: 10.5px;
   font-weight: 600;
   text-align: center;
@@ -304,8 +319,8 @@ body {
 .suche input::-webkit-search-cancel-button { display: none; }
 .suche input:focus {
   background: var(--flaeche);
-  border-color: #b9b4a8;
-  box-shadow: 0 0 0 4px rgba(120, 110, 90, .12);
+  border-color: var(--rand-stark);
+  box-shadow: 0 0 0 4px rgba(var(--schatten), .12);
 }
 .suche-taste {
   position: absolute;
@@ -336,7 +351,7 @@ body {
   background: var(--flaeche);
   border: 1px solid var(--rand);
   border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(40, 35, 20, .14);
+  box-shadow: 0 12px 32px rgba(var(--schatten), .14);
 }
 .suche-liste li {
   display: flex;
@@ -485,7 +500,7 @@ body {
   background: none;
   cursor: pointer;
   text-decoration: underline;
-  text-decoration-color: #c9c5ba;
+  text-decoration-color: var(--rand-stark);
   text-underline-offset: 3px;
 }
 .krume:hover { color: var(--text); text-decoration-color: currentColor; }
@@ -512,7 +527,7 @@ body {
   padding: 5px 0;
   font-size: 14px;
 }
-.verwandte-liste li.ausgeblendet { color: #8a867c; }
+.verwandte-liste li.ausgeblendet { color: var(--text-blass); }
 .verwandte-liste li[data-wort] {
   margin: 0 -8px;
   padding: 5px 8px;
@@ -526,16 +541,16 @@ body {
 .balken {
   height: 4px;
   border-radius: 2px;
-  background: #eeece6;
+  background: var(--balken-hg);
   overflow: hidden;
 }
 .balken span {
   display: block;
   height: 100%;
   border-radius: 2px;
-  background: #6e6b63;
+  background: var(--balken);
 }
-.verwandte-liste li.ausgeblendet .balken span { background: #c8c4ba; }
+.verwandte-liste li.ausgeblendet .balken span { background: var(--balken-blass); }
 .zahl {
   text-align: right;
   font-size: 12.5px;
@@ -558,14 +573,112 @@ body {
   transform: translate(-50%, 12px);
   padding: 8px 16px;
   border-radius: 999px;
-  background: #2b2a26;
-  color: #fff;
+  background: var(--hinweis-hg);
+  color: var(--hinweis-text);
   font-size: 13.5px;
   opacity: 0;
   pointer-events: none;
   transition: opacity .25s, transform .3s var(--sanft);
 }
 .hinweis.zeigen { opacity: 1; transform: translate(-50%, 0); }
+.hinweis.mit-knopf.zeigen { pointer-events: auto; }
+.hinweis-knopf {
+  font: inherit;
+  font-weight: 600;
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Merkliste ---------- */
+
+.tafel-knopf.merken.an {
+  border-color: var(--farbe);
+  background: color-mix(in srgb, var(--farbe) 18%, var(--flaeche));
+}
+
+.merkliste {
+  flex: none;
+  max-height: 38%;
+  overflow-y: auto;
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--rand);
+  background: color-mix(in srgb, var(--hintergrund) 55%, var(--flaeche));
+}
+.merkliste[hidden] { display: none; }
+.merk-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-leise);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.merk-zahl {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--marke-hg);
+  color: var(--marke-text);
+  font-size: 11px;
+  text-align: center;
+  letter-spacing: 0;
+}
+.merk-aktionen { display: flex; gap: 6px; text-transform: none; letter-spacing: 0; }
+.merk-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.merk-liste li {
+  display: flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--farbe) 45%, var(--rand));
+  border-radius: 999px;
+  background: var(--flaeche);
+  font-size: 13.5px;
+}
+.merk-liste button {
+  font: inherit;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.merk-wort { padding: 4px 4px 5px 11px; }
+.merk-wort:hover { text-decoration: underline; text-underline-offset: 3px; }
+.merk-weg {
+  padding: 2px 9px 3px 5px;
+  color: var(--text-leise) !important;
+  font-size: 15px !important;
+  line-height: 1;
+}
+.merk-weg:hover { color: var(--text) !important; }
+
+/* gemerktes Wort im Netz: kleiner Stern links oben, verändert die Größe nicht */
+.knoten.gemerkt .pille::before {
+  content: '★';
+  position: absolute;
+  top: -8px;
+  left: -5px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--farbe);
+  text-shadow: 0 0 2px var(--flaeche), 0 0 2px var(--flaeche);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .pille, .linie, .wert-marke { transition-duration: .01s !important; }
@@ -626,13 +739,13 @@ body {
     border-left: 0;
     border-top: 1px solid var(--rand);
     border-radius: 18px 18px 0 0;
-    box-shadow: 0 -6px 24px rgba(40, 35, 20, .08);
+    box-shadow: 0 -6px 24px rgba(var(--schatten), .08);
     transform: translateY(calc(100% - var(--leiste)));
     transition: transform .38s var(--sanft);
   }
   .infotafel.offen {
     transform: none;
-    box-shadow: 0 -10px 40px rgba(40, 35, 20, .16);
+    box-shadow: 0 -10px 40px rgba(var(--schatten), .16);
   }
 
   .leiste-griff {
@@ -652,7 +765,7 @@ body {
     width: 38px;
     height: 5px;
     border-radius: 3px;
-    background: #d6d2c8;
+    background: var(--griff);
   }
 
   .suche { padding: 0 16px 10px; border-bottom: 0; }
@@ -684,3 +797,83 @@ body {
     bottom: calc(var(--leiste) + 12px);
   }
 }
+
+/* ---------- Dunkler Modus (folgt der Einstellung des Geräts) ---------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hintergrund: #1b1a17;
+    --flaeche: #262521;
+    --text: #ece9e1;
+    --text-leise: #a9a498;
+    --rand: #3a3833;
+    --rand-stark: #5a574f;
+    --text-blass: #8e897e;
+    --schatten: 0, 0, 0;
+    --glanz: rgba(255, 255, 255, .035);
+    --marke-hg: #e4e0d6;
+    --marke-text: #1b1a17;
+    --balken-hg: #36342e;
+    --balken: #bdb8ab;
+    --balken-blass: #5a574f;
+    --hinweis-hg: #ece9e1;
+    --hinweis-text: #1b1a17;
+    --griff: #4a4842;
+
+    /* Grundfarben etwas heller, damit sie auf Dunkel leuchten */
+    --freude: #e2a83a;
+    --angst: #a08cdc;
+    --trauer: #6ea3d8;
+    --wut: #e57560;
+  }
+}
+
+/* ---------- Tastatur-Hilfe ---------- */
+.tasten-hilfe { font-size: 12.5px; line-height: 2; color: var(--text-leise); }
+.tasten-hilfe kbd, .suche-taste {
+  font-family: inherit;
+}
+.tasten-hilfe kbd {
+  display: inline-block;
+  min-width: 20px;
+  margin: 0 2px;
+  padding: 0 5px;
+  border: 1px solid var(--rand);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--flaeche);
+  font-size: 11.5px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--text);
+}
+@media (hover: none) { .tasten-hilfe { display: none; } }
+
+/* sichtbarer Fokus für Tastatur */
+.knoten:focus-visible { outline: none; }
+.knoten:focus-visible .pille {
+  outline: 2px solid var(--farbe);
+  outline-offset: 3px;
+}
+
+@media (max-width: 619px) {
+  .merkliste { padding: 12px 16px 16px; max-height: 34%; }
+}
+
+/* ---------- Erklärung und Beispielsatz ---------- */
+.tafel-erklaerung {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid color-mix(in srgb, var(--farbe) 70%, var(--rand));
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--farbe) 6%, var(--flaeche));
+}
+.tafel-bedeutung { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+.tafel-beispiel {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--text-leise);
+}
+.tafel-beispiel em { font-style: italic; font-weight: 600; color: var(--text); }

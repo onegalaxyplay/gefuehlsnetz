@@ -1,0 +1,637 @@
+{
+  "beschreibung": "Erklärungen und Beispielsätze zu den Gefühlswörtern. Schlüssel ist das Wort aus emotionen.json. Nach Änderungen: python3 daten_aktualisieren.py",
+  "woerter": {
+    "freudig": {
+      "bedeutung": "Sammelbegriff für helle, angenehme Gefühle: Man erlebt etwas als gut und möchte es festhalten.",
+      "beispiel": "Sie nahm die Nachricht freudig auf."
+    },
+    "glücklich": {
+      "bedeutung": "Ein tiefes, umfassendes Wohlgefühl, wenn das Leben oder ein Moment als gut und stimmig erlebt wird – stärker und anhaltender als froh.",
+      "beispiel": "Seit dem Umzug ist er richtig glücklich."
+    },
+    "selig": {
+      "bedeutung": "Ein stilles, fast entrücktes Glück, in dem man ganz aufgeht und nichts vermisst.",
+      "beispiel": "Das Baby schlief selig in ihrem Arm."
+    },
+    "überglücklich": {
+      "bedeutung": "Glück, das so stark ist, dass man es kaum fassen kann und es nach außen drängt.",
+      "beispiel": "Nach der bestandenen Prüfung war sie überglücklich."
+    },
+    "beglückt": {
+      "bedeutung": "Durch etwas Bestimmtes glücklich gemacht – ein Geschenk, eine Begegnung. Betont den Anlass.",
+      "beispiel": "Er war beglückt über den unerwarteten Besuch."
+    },
+    "unbeschwert": {
+      "bedeutung": "Leicht und frei von Sorgen; nichts lastet auf einem.",
+      "beispiel": "Im Urlaub fühlten wir uns endlich wieder unbeschwert."
+    },
+    "heiter": {
+      "bedeutung": "Eine helle, ruhige gute Laune, die nicht laut sein muss.",
+      "beispiel": "Trotz des Regens blieb sie den ganzen Tag heiter."
+    },
+    "fröhlich": {
+      "bedeutung": "Gut gelaunt und lebhaft; die Freude ist für andere sicht- und hörbar.",
+      "beispiel": "Die Kinder sangen fröhlich im Garten."
+    },
+    "vergnügt": {
+      "bedeutung": "Gut gelaunt mit einem Schuss Spaß und Schalk – man amüsiert sich.",
+      "beispiel": "Vergnügt erzählte er von seinem Missgeschick."
+    },
+    "ausgelassen": {
+      "bedeutung": "Freude, die über die Stränge schlägt: laut, wild und ohne Zurückhaltung.",
+      "beispiel": "Auf der Hochzeit wurde ausgelassen getanzt."
+    },
+    "begeistert": {
+      "bedeutung": "Von etwas mitgerissen und voller Zustimmung; die Freude richtet sich auf eine Sache oder Idee.",
+      "beispiel": "Das Publikum war begeistert von der Aufführung."
+    },
+    "euphorisch": {
+      "bedeutung": "Ein fast rauschhaftes Hochgefühl, oft kurz und überschießend.",
+      "beispiel": "Nach dem Sieg lagen sich die Fans euphorisch in den Armen."
+    },
+    "enthusiastisch": {
+      "bedeutung": "Begeisterung, die zum Handeln antreibt: Man will sich mit ganzer Kraft einsetzen.",
+      "beispiel": "Sie stürzte sich enthusiastisch in das neue Projekt."
+    },
+    "entzückt": {
+      "bedeutung": "Von etwas Schönem oder Reizendem angetan und hingerissen.",
+      "beispiel": "Die Großmutter war entzückt von der Zeichnung."
+    },
+    "zufrieden": {
+      "bedeutung": "Man hat, was man braucht, und will gerade nichts anders. Ruhiger als glücklich.",
+      "beispiel": "Mit dem Ergebnis bin ich zufrieden."
+    },
+    "behaglich": {
+      "bedeutung": "Körperliches und seelisches Wohlsein: warm, sicher, gemütlich.",
+      "beispiel": "Am Kamin fühlte er sich behaglich."
+    },
+    "erfüllt": {
+      "bedeutung": "Zufrieden aus einem tieferen Sinn heraus; etwas hat das Leben bereichert.",
+      "beispiel": "Nach ihrem Ehrenamt geht sie erfüllt nach Hause."
+    },
+    "gelassen": {
+      "bedeutung": "Innerlich ruhig, auch wenn außen etwas passiert; man lässt sich nicht aus der Fassung bringen.",
+      "beispiel": "Er nahm die Verspätung gelassen hin."
+    },
+    "ruhig": {
+      "bedeutung": "Frei von Anspannung und Aufregung.",
+      "beispiel": "Nach dem Gespräch war sie wieder ruhig."
+    },
+    "ausgeglichen": {
+      "bedeutung": "Im inneren Gleichgewicht; die Stimmung schwankt wenig.",
+      "beispiel": "Seit er Sport macht, ist er viel ausgeglichener."
+    },
+    "geborgen": {
+      "bedeutung": "Sich sicher und gut aufgehoben fühlen, meist bei vertrauten Menschen oder an einem vertrauten Ort.",
+      "beispiel": "Bei ihren Großeltern fühlte sie sich geborgen."
+    },
+    "liebevoll": {
+      "bedeutung": "Voll Zuneigung und Wärme gegenüber jemandem; zeigt sich im Umgang.",
+      "beispiel": "Er strich ihr liebevoll übers Haar."
+    },
+    "verliebt": {
+      "bedeutung": "Von romantischer Anziehung erfasst; man denkt ständig an die Person.",
+      "beispiel": "Sie ist bis über beide Ohren verliebt."
+    },
+    "zärtlich": {
+      "bedeutung": "Zuneigung, die sich sanft und behutsam ausdrückt, oft durch Berührung.",
+      "beispiel": "Die Mutter sah ihr Kind zärtlich an."
+    },
+    "zugeneigt": {
+      "bedeutung": "Jemandem wohlgesonnen und mit leiser Sympathie verbunden; schwächer als liebevoll.",
+      "beispiel": "Sie war ihm schon lange heimlich zugeneigt."
+    },
+    "gütig": {
+      "bedeutung": "Großzügig gut zu anderen, nachsichtig und ohne Eigennutz.",
+      "beispiel": "Der alte Lehrer hatte ein gütiges Lächeln."
+    },
+    "freundlich": {
+      "bedeutung": "Offen, zugewandt und angenehm im Umgang, auch mit Fremden.",
+      "beispiel": "Die Verkäuferin grüßte uns freundlich."
+    },
+    "bewundernd": {
+      "bedeutung": "Voll Anerkennung für jemandes Können oder Wesen, mit etwas Aufblicken.",
+      "beispiel": "Bewundernd sah er der Tänzerin zu."
+    },
+    "stolz": {
+      "bedeutung": "Freude über eine eigene Leistung oder über jemanden, der einem nahesteht.",
+      "beispiel": "Die Eltern waren stolz auf ihre Tochter."
+    },
+    "selbstbewusst": {
+      "bedeutung": "Sich der eigenen Fähigkeiten sicher; man tritt ruhig und bestimmt auf.",
+      "beispiel": "Selbstbewusst hielt sie ihren Vortrag."
+    },
+    "triumphierend": {
+      "bedeutung": "Siegesfreude, die man zeigt – manchmal auch gegenüber den Unterlegenen.",
+      "beispiel": "Triumphierend hielt er den Pokal hoch."
+    },
+    "geschmeichelt": {
+      "bedeutung": "Angenehm berührt, weil man Lob oder Aufmerksamkeit bekommt.",
+      "beispiel": "Sie fühlte sich von dem Kompliment geschmeichelt."
+    },
+    "hoffnungsvoll": {
+      "bedeutung": "Man rechnet damit, dass etwas Gutes eintreten kann.",
+      "beispiel": "Hoffnungsvoll öffnete er den Brief."
+    },
+    "zuversichtlich": {
+      "bedeutung": "Die feste Erwartung, dass es gut ausgehen wird; sicherer als hoffnungsvoll.",
+      "beispiel": "Der Arzt ist zuversichtlich, dass sie bald gesund wird."
+    },
+    "erwartungsvoll": {
+      "bedeutung": "Gespannt auf etwas Kommendes, mit Vorfreude.",
+      "beispiel": "Die Kinder warteten erwartungsvoll auf die Bescherung."
+    },
+    "entschlossen": {
+      "bedeutung": "Fest entschieden, etwas zu tun, und bereit loszulegen.",
+      "beispiel": "Entschlossen griff sie zum Telefon."
+    },
+    "dankbar": {
+      "bedeutung": "Wertschätzung für etwas Gutes, das man von anderen oder vom Leben bekommen hat.",
+      "beispiel": "Ich bin dir dankbar für deine Hilfe."
+    },
+    "gerührt": {
+      "bedeutung": "Von etwas Berührendem innerlich bewegt, oft den Tränen nahe.",
+      "beispiel": "Bei der Rede war der Großvater sichtlich gerührt."
+    },
+    "erkenntlich": {
+      "bedeutung": "Der Wunsch, sich für etwas Empfangenes zu revanchieren.",
+      "beispiel": "Er wollte sich für die Gastfreundschaft erkenntlich zeigen."
+    },
+    "demütig": {
+      "bedeutung": "Bescheiden im Bewusstsein, dass man nicht alles sich selbst verdankt; mit Achtung vor etwas Größerem.",
+      "beispiel": "Angesichts der Berge wurde er ganz demütig."
+    },
+    "neugierig": {
+      "bedeutung": "Der Drang, etwas Neues zu erfahren oder zu entdecken.",
+      "beispiel": "Neugierig spähte sie durch das Schlüsselloch."
+    },
+    "interessiert": {
+      "bedeutung": "Aufmerksam bei einer Sache, weil sie einen anspricht; ruhiger als neugierig.",
+      "beispiel": "Er hörte dem Vortrag interessiert zu."
+    },
+    "gespannt": {
+      "bedeutung": "Ungeduldig darauf wartend, wie etwas ausgeht.",
+      "beispiel": "Ich bin gespannt, wie der Film endet."
+    },
+    "fasziniert": {
+      "bedeutung": "Von etwas so angezogen, dass man nicht wegschauen kann.",
+      "beispiel": "Fasziniert beobachtete sie die Polarlichter."
+    },
+    "staunend": {
+      "bedeutung": "Überrascht von etwas Unerwartetem oder Großartigem.",
+      "beispiel": "Staunend stand er vor der Kathedrale."
+    },
+    "erleichtert": {
+      "bedeutung": "Eine Last fällt ab, weil etwas Befürchtetes nicht eingetreten ist.",
+      "beispiel": "Erleichtert hörte sie, dass niemand verletzt war."
+    },
+    "befreit": {
+      "bedeutung": "Von etwas Belastendem losgekommen; man kann wieder durchatmen.",
+      "beispiel": "Nach der Aussprache fühlte er sich befreit."
+    },
+    "getröstet": {
+      "bedeutung": "Durch Zuspruch oder Nähe im Kummer aufgefangen.",
+      "beispiel": "Nach dem Gespräch mit ihrer Freundin war sie getröstet."
+    },
+    "ängstlich": {
+      "bedeutung": "Sammelbegriff: Man rechnet mit Gefahr oder Schaden und möchte sich schützen.",
+      "beispiel": "Der Hund blickte ängstlich zur Tür."
+    },
+    "furchtsam": {
+      "bedeutung": "Leicht zu ängstigen – Angst eher als Wesenszug denn als Moment.",
+      "beispiel": "Das furchtsame Kind wollte nicht allein schlafen."
+    },
+    "bang": {
+      "bedeutung": "Leise, drückende Angst vor dem, was kommen könnte.",
+      "beispiel": "Mit bangem Herzen wartete sie auf den Befund."
+    },
+    "schreckhaft": {
+      "bedeutung": "Zuckt bei plötzlichen Geräuschen oder Bewegungen leicht zusammen.",
+      "beispiel": "Seit dem Unfall ist er sehr schreckhaft."
+    },
+    "verängstigt": {
+      "bedeutung": "Durch etwas Bedrohliches in Angst versetzt und eingeschüchtert.",
+      "beispiel": "Das verängstigte Kätzchen versteckte sich unter dem Sofa."
+    },
+    "phobisch": {
+      "bedeutung": "Übersteigerte, oft unbegründete Angst vor etwas Bestimmtem.",
+      "beispiel": "Auf Spinnen reagiert sie phobisch."
+    },
+    "panisch": {
+      "bedeutung": "Angst, die überhandnimmt und klares Denken verhindert.",
+      "beispiel": "Panisch suchte er nach dem Ausgang."
+    },
+    "entsetzt": {
+      "bedeutung": "Fassungsloser Schreck über etwas Schlimmes.",
+      "beispiel": "Entsetzt starrte sie auf die Bilder in den Nachrichten."
+    },
+    "erstarrt": {
+      "bedeutung": "Vor Schreck oder Angst wie gelähmt, unfähig zu reagieren.",
+      "beispiel": "Er stand erstarrt vor dem knurrenden Hund."
+    },
+    "kopflos": {
+      "bedeutung": "Vor Angst oder Aufregung planlos und unüberlegt.",
+      "beispiel": "Kopflos rannte sie durch das brennende Haus."
+    },
+    "erschrocken": {
+      "bedeutung": "Ein plötzlicher Schreck über etwas Unerwartetes.",
+      "beispiel": "Erschrocken ließ er die Tasse fallen."
+    },
+    "erschreckt": {
+      "bedeutung": "Von etwas oder jemandem in Schrecken versetzt; betont den Auslöser von außen.",
+      "beispiel": "Das erschreckte Pferd scheute vor dem Knall."
+    },
+    "verdattert": {
+      "bedeutung": "Verwirrt und sprachlos nach einer Überraschung.",
+      "beispiel": "Verdattert stand er mit dem Blumenstrauß in der Tür."
+    },
+    "besorgt": {
+      "bedeutung": "Die Gedanken kreisen um etwas, das schiefgehen könnte – oft um andere Menschen.",
+      "beispiel": "Die Mutter war besorgt, weil ihr Sohn nicht anrief."
+    },
+    "sorgenvoll": {
+      "bedeutung": "Von Sorgen schwer und belastet; stärker als besorgt.",
+      "beispiel": "Sorgenvoll betrachtete er den Stapel Rechnungen."
+    },
+    "grüblerisch": {
+      "bedeutung": "Neigt dazu, über Probleme immer wieder nachzudenken, ohne zu einem Ende zu kommen.",
+      "beispiel": "In grüblerischer Stimmung saß sie am Fenster."
+    },
+    "vorsichtig": {
+      "bedeutung": "Aus Sorge vor Schaden zurückhaltend und achtsam.",
+      "beispiel": "Vorsichtig setzte er einen Fuß auf das Eis."
+    },
+    "nervös": {
+      "bedeutung": "Innere Unruhe und Anspannung, oft vor einem Ereignis.",
+      "beispiel": "Vor dem Vorstellungsgespräch war sie nervös."
+    },
+    "angespannt": {
+      "bedeutung": "Körperlich und innerlich unter Druck, wie auf dem Sprung.",
+      "beispiel": "Den ganzen Tag war er angespannt und zuckte bei jedem Anruf zusammen."
+    },
+    "unruhig": {
+      "bedeutung": "Man kann nicht stillsitzen oder abschalten.",
+      "beispiel": "Unruhig lief er im Zimmer auf und ab."
+    },
+    "aufgeregt": {
+      "bedeutung": "Lebhafte innere Erregung – aus Angst oder aus Vorfreude.",
+      "beispiel": "Aufgeregt wartete sie hinter der Bühne."
+    },
+    "unsicher": {
+      "bedeutung": "Zweifel an sich selbst oder an der Lage; man weiß nicht, woran man ist.",
+      "beispiel": "In der neuen Klasse fühlte er sich unsicher."
+    },
+    "schüchtern": {
+      "bedeutung": "Scheu im Umgang mit anderen, besonders mit Fremden.",
+      "beispiel": "Das schüchterne Mädchen versteckte sich hinter ihrer Mutter."
+    },
+    "zaghaft": {
+      "bedeutung": "Zögernd und ohne rechten Mut.",
+      "beispiel": "Zaghaft klopfte er an die Tür."
+    },
+    "verunsichert": {
+      "bedeutung": "Durch etwas aus einer Sicherheit gebracht, die man vorher hatte.",
+      "beispiel": "Die Kritik hat sie verunsichert."
+    },
+    "verlegen": {
+      "bedeutung": "Leichtes Unbehagen und Scham, weil man im Mittelpunkt steht oder nicht weiß, wie man reagieren soll.",
+      "beispiel": "Verlegen kratzte er sich am Kopf."
+    },
+    "beschämt": {
+      "bedeutung": "Scham, weil man etwas Falsches getan hat oder dabei gesehen wurde.",
+      "beispiel": "Beschämt senkte sie den Blick."
+    },
+    "blamiert": {
+      "bedeutung": "Vor anderen bloßgestellt und lächerlich gemacht.",
+      "beispiel": "Nach dem Versprecher fühlte er sich blamiert."
+    },
+    "misstrauisch": {
+      "bedeutung": "Man rechnet damit, getäuscht oder hintergangen zu werden.",
+      "beispiel": "Misstrauisch beäugte sie den Vertreter an der Tür."
+    },
+    "skeptisch": {
+      "bedeutung": "Zweifelnd, ob etwas stimmt oder funktioniert; eher prüfend als ängstlich.",
+      "beispiel": "Ich bin skeptisch, ob der Plan aufgeht."
+    },
+    "argwöhnisch": {
+      "bedeutung": "Man hegt einen konkreten Verdacht gegen jemanden.",
+      "beispiel": "Argwöhnisch beobachtete der Wachmann die Gruppe."
+    },
+    "hilflos": {
+      "bedeutung": "Man weiß nicht, wie man sich selbst helfen kann.",
+      "beispiel": "Hilflos musste er zusehen, wie das Boot abtrieb."
+    },
+    "ohnmächtig": {
+      "bedeutung": "Ganz ohne Einfluss auf das, was geschieht.",
+      "beispiel": "Sie fühlte sich der Bürokratie ohnmächtig ausgeliefert."
+    },
+    "überfordert": {
+      "bedeutung": "Die Anforderungen sind größer als die eigenen Kräfte.",
+      "beispiel": "Mit drei Kindern und Vollzeitjob war er völlig überfordert."
+    },
+    "verletzlich": {
+      "bedeutung": "Leicht zu kränken oder zu verwunden, ohne inneren Schutz.",
+      "beispiel": "Nach der Trennung fühlte sie sich verletzlich."
+    },
+    "beklommen": {
+      "bedeutung": "Eine bedrückende Enge in der Brust, die Ahnung, dass etwas nicht stimmt.",
+      "beispiel": "Mit beklommenem Gefühl betrat er das Krankenhaus."
+    },
+    "mulmig": {
+      "bedeutung": "Ein leises Unwohlsein, eine unbestimmte Angst im Bauch.",
+      "beispiel": "Bei dem Gedanken an die Prüfung wird mir mulmig."
+    },
+    "unheimlich": {
+      "bedeutung": "Ein gruseliges Gefühl, ausgelöst durch etwas Unbekanntes oder Bedrohliches.",
+      "beispiel": "Im dunklen Keller war ihm unheimlich zumute."
+    },
+    "bedroht": {
+      "bedeutung": "Das Gefühl, dass einem jemand oder etwas schaden will.",
+      "beispiel": "Durch die anonymen Briefe fühlte sie sich bedroht."
+    },
+    "traurig": {
+      "bedeutung": "Sammelbegriff: Schmerz über einen Verlust oder über etwas, das nicht so ist, wie man es sich wünscht.",
+      "beispiel": "Sie war traurig, dass der Urlaub vorbei war."
+    },
+    "betrübt": {
+      "bedeutung": "Gedrückte Stimmung aus Kummer über etwas; etwas gehobener als traurig.",
+      "beispiel": "Betrübt erzählte er vom Tod seines Hundes."
+    },
+    "unglücklich": {
+      "bedeutung": "Ein länger anhaltender Zustand, in dem man sein Leben oder seine Lage als schlecht empfindet.",
+      "beispiel": "In ihrem Job ist sie seit Jahren unglücklich."
+    },
+    "bedrückt": {
+      "bedeutung": "Etwas liegt schwer auf der Seele.",
+      "beispiel": "Seit dem Streit wirkt er bedrückt."
+    },
+    "kummervoll": {
+      "bedeutung": "Voller Kummer, sichtbar von Sorge und Leid gezeichnet.",
+      "beispiel": "Kummervoll blickte die alte Frau auf das Foto."
+    },
+    "schmerzerfüllt": {
+      "bedeutung": "Starker seelischer Schmerz, der alles andere überlagert.",
+      "beispiel": "Mit schmerzerfülltem Blick sah er ihr nach."
+    },
+    "trauernd": {
+      "bedeutung": "Im Schmerz über den Tod oder Verlust eines geliebten Menschen.",
+      "beispiel": "Die trauernde Familie stand schweigend am Grab."
+    },
+    "verzweifelt": {
+      "bedeutung": "Man sieht keinen Ausweg mehr – und kämpft oft trotzdem noch.",
+      "beispiel": "Verzweifelt suchte sie nach einer Lösung."
+    },
+    "hoffnungslos": {
+      "bedeutung": "Ohne jede Erwartung, dass es besser wird.",
+      "beispiel": "Nach der dritten Absage fühlte er sich hoffnungslos."
+    },
+    "resigniert": {
+      "bedeutung": "Man hat aufgegeben und sich mit dem Schlechten abgefunden.",
+      "beispiel": "Resigniert zuckte sie mit den Schultern."
+    },
+    "gebrochen": {
+      "bedeutung": "Innerlich zerstört nach einem schweren Schlag.",
+      "beispiel": "Nach dem Verlust war er ein gebrochener Mann."
+    },
+    "melancholisch": {
+      "bedeutung": "Eine stille, nachdenkliche Traurigkeit, oft ohne klaren Anlass und mit einem gewissen Reiz.",
+      "beispiel": "Im Herbst wird sie oft melancholisch."
+    },
+    "schwermütig": {
+      "bedeutung": "Tiefe, anhaltende und schwere Traurigkeit; dunkler als melancholisch.",
+      "beispiel": "In den dunklen Wintermonaten wird er schwermütig."
+    },
+    "wehmütig": {
+      "bedeutung": "Leise Traurigkeit beim Erinnern an etwas Vergangenes, das nicht wiederkommt.",
+      "beispiel": "Wehmütig blätterte sie im alten Fotoalbum."
+    },
+    "sehnsüchtig": {
+      "bedeutung": "Starkes Verlangen nach jemandem oder etwas, das fehlt oder fern ist.",
+      "beispiel": "Sehnsüchtig wartete er auf ihren Brief."
+    },
+    "einsam": {
+      "bedeutung": "Das schmerzhafte Gefühl, allein und ohne Verbindung zu sein – auch mitten unter Menschen.",
+      "beispiel": "In der großen Stadt fühlte sie sich einsam."
+    },
+    "verlassen": {
+      "bedeutung": "Von jemandem allein gelassen, auf den man sich verlassen hatte.",
+      "beispiel": "Nach der Trennung fühlte er sich verlassen."
+    },
+    "ausgeschlossen": {
+      "bedeutung": "Nicht dazugehören dürfen; von anderen ferngehalten werden.",
+      "beispiel": "Auf dem Schulhof fühlte sie sich ausgeschlossen."
+    },
+    "entfremdet": {
+      "bedeutung": "Nicht mehr verbunden mit Menschen oder Orten, die einem einst nah waren.",
+      "beispiel": "Nach Jahren im Ausland fühlte er sich seiner Familie entfremdet."
+    },
+    "enttäuscht": {
+      "bedeutung": "Eine Erwartung oder Hoffnung hat sich nicht erfüllt.",
+      "beispiel": "Sie war enttäuscht, dass er nicht gekommen war."
+    },
+    "ernüchtert": {
+      "bedeutung": "Begeisterung oder Illusion ist der nüchternen Wirklichkeit gewichen.",
+      "beispiel": "Nach den ersten Wochen im neuen Job war er ernüchtert."
+    },
+    "unzufrieden": {
+      "bedeutung": "Das, was ist, genügt einem nicht.",
+      "beispiel": "Mit seiner eigenen Leistung war er unzufrieden."
+    },
+    "betrogen": {
+      "bedeutung": "Von jemandem getäuscht oder hintergangen, dem man vertraut hat.",
+      "beispiel": "Als sie die Wahrheit erfuhr, fühlte sie sich betrogen."
+    },
+    "geknickt": {
+      "bedeutung": "Niedergeschlagen nach einem Dämpfer, meist nur vorübergehend.",
+      "beispiel": "Nach der Niederlage schlich er geknickt vom Platz."
+    },
+    "niedergeschlagen": {
+      "bedeutung": "Stimmung und Kraft sind am Boden.",
+      "beispiel": "Nach der Absage war sie niedergeschlagen."
+    },
+    "deprimiert": {
+      "bedeutung": "Gedrückte, hoffnungsarme Stimmung über längere Zeit.",
+      "beispiel": "Das ewige Grau macht mich deprimiert."
+    },
+    "antriebslos": {
+      "bedeutung": "Ohne Energie und Lust, etwas anzufangen.",
+      "beispiel": "Seit Wochen fühlt er sich antriebslos."
+    },
+    "trostlos": {
+      "bedeutung": "Ohne jeden Trost oder Lichtblick; leer und öde.",
+      "beispiel": "Nach ihrem Auszug fühlte er sich trostlos und leer."
+    },
+    "verletzt": {
+      "bedeutung": "Seelischer Schmerz, weil jemand einem wehgetan hat.",
+      "beispiel": "Seine Worte haben sie tief verletzt."
+    },
+    "gekränkt": {
+      "bedeutung": "In der eigenen Würde oder im Stolz getroffen.",
+      "beispiel": "Gekränkt zog er sich zurück."
+    },
+    "gedemütigt": {
+      "bedeutung": "Vor anderen erniedrigt und in der Würde verletzt; stärker als gekränkt.",
+      "beispiel": "Nach der öffentlichen Rüge fühlte sie sich gedemütigt."
+    },
+    "reumütig": {
+      "bedeutung": "Bedauern über eigenes Fehlverhalten, mit dem Wunsch, es wiedergutzumachen.",
+      "beispiel": "Reumütig bat er um Entschuldigung."
+    },
+    "schuldbewusst": {
+      "bedeutung": "Sich der eigenen Schuld bewusst – und das ist einem anzusehen.",
+      "beispiel": "Schuldbewusst gab sie das geliehene Buch zurück."
+    },
+    "teilnahmslos": {
+      "bedeutung": "Innerlich unbeteiligt; nichts scheint einen zu berühren.",
+      "beispiel": "Teilnahmslos saß er in der Ecke."
+    },
+    "apathisch": {
+      "bedeutung": "Völlig ohne Antrieb und Reaktion, wie abgeschaltet.",
+      "beispiel": "Nach der Nachricht lag sie apathisch im Bett."
+    },
+    "gleichgültig": {
+      "bedeutung": "Etwas ist einem egal; es löst keine Gefühle aus.",
+      "beispiel": "Ihm ist gleichgültig, was die anderen denken."
+    },
+    "gelangweilt": {
+      "bedeutung": "Nichts fesselt die Aufmerksamkeit; die Zeit zieht sich.",
+      "beispiel": "Gelangweilt starrte sie aus dem Fenster."
+    },
+    "mitfühlend": {
+      "bedeutung": "Man spürt den Schmerz eines anderen mit.",
+      "beispiel": "Mitfühlend legte er ihr die Hand auf die Schulter."
+    },
+    "mitleidig": {
+      "bedeutung": "Bedauern für jemanden, dem es schlecht geht – kann auch von oben herab wirken.",
+      "beispiel": "Die Nachbarn sahen ihn mitleidig an."
+    },
+    "wütend": {
+      "bedeutung": "Sammelbegriff: heftige Erregung gegen etwas, das man als Unrecht oder Hindernis erlebt.",
+      "beispiel": "Er war wütend, weil der Zug schon wieder ausfiel."
+    },
+    "zornig": {
+      "bedeutung": "Starke, oft als gerecht empfundene Wut; klingt etwas würdevoller als wütend.",
+      "beispiel": "Zornig wies sie die Vorwürfe zurück."
+    },
+    "rasend": {
+      "bedeutung": "Wut außer Kontrolle, kaum noch zu bändigen.",
+      "beispiel": "Die Ungerechtigkeit machte ihn rasend."
+    },
+    "erzürnt": {
+      "bedeutung": "Tief verärgert über eine Kränkung oder ein Unrecht; gehobener Ausdruck.",
+      "beispiel": "Der erzürnte König ließ die Tore schließen."
+    },
+    "aufbrausend": {
+      "bedeutung": "Neigt dazu, plötzlich und heftig wütend zu werden.",
+      "beispiel": "Sein aufbrausendes Temperament ist im ganzen Dorf bekannt."
+    },
+    "gereizt": {
+      "bedeutung": "Die Geduld ist dünn; schon Kleinigkeiten ärgern einen.",
+      "beispiel": "Nach der langen Schicht war sie gereizt."
+    },
+    "reizbar": {
+      "bedeutung": "Grundsätzlich schnell verärgert und empfindlich gegenüber Störungen.",
+      "beispiel": "Wenn er hungrig ist, wird er reizbar."
+    },
+    "mürrisch": {
+      "bedeutung": "Schlecht gelaunt und unfreundlich, oft wortkarg.",
+      "beispiel": "Mürrisch brummte er einen Gruß."
+    },
+    "genervt": {
+      "bedeutung": "Von etwas Wiederholtem oder Lästigem gestört.",
+      "beispiel": "Sie war genervt vom ständigen Klingeln des Telefons."
+    },
+    "verärgert": {
+      "bedeutung": "Ärger über etwas Konkretes; milder als wütend.",
+      "beispiel": "Der Kunde war über die Verspätung verärgert."
+    },
+    "ärgerlich": {
+      "bedeutung": "Spürbar verärgert, aber noch beherrscht.",
+      "beispiel": "Ärgerlich klappte er den Laptop zu."
+    },
+    "aufgebracht": {
+      "bedeutung": "Heftig erregt und empört, oft lautstark.",
+      "beispiel": "Aufgebracht diskutierten die Anwohner über die Baustelle."
+    },
+    "frustriert": {
+      "bedeutung": "Ärger und Enttäuschung, weil man trotz Mühe nicht vorankommt.",
+      "beispiel": "Nach dem fünften Fehlversuch war er frustriert."
+    },
+    "gefrustet": {
+      "bedeutung": "Umgangssprachlich für frustriert.",
+      "beispiel": "Gefrustet warf sie den Controller aufs Sofa."
+    },
+    "empört": {
+      "bedeutung": "Entrüstung über etwas, das man als moralisch falsch erlebt.",
+      "beispiel": "Empört verließ sie den Saal."
+    },
+    "entrüstet": {
+      "bedeutung": "Laut und deutlich empört, mit erhobenem Zeigefinger.",
+      "beispiel": "Entrüstet wies er die Unterstellung zurück."
+    },
+    "kämpferisch": {
+      "bedeutung": "Bereit, sich gegen etwas zu wehren und für etwas einzutreten.",
+      "beispiel": "Kämpferisch kündigte die Gewerkschaft Streiks an."
+    },
+    "verbittert": {
+      "bedeutung": "Durch wiederholte Enttäuschungen hart und bitter geworden.",
+      "beispiel": "Der verbitterte alte Mann traute niemandem mehr."
+    },
+    "grollend": {
+      "bedeutung": "Lange, stille Wut, die man nicht loslassen kann.",
+      "beispiel": "Grollend erinnerte sie sich an den alten Streit."
+    },
+    "rachsüchtig": {
+      "bedeutung": "Der Wunsch, jemandem Erlittenes heimzuzahlen.",
+      "beispiel": "Rachsüchtig plante er seinen nächsten Zug."
+    },
+    "feindselig": {
+      "bedeutung": "Ablehnend und bereit, jemandem zu schaden.",
+      "beispiel": "Die Nachbarn begegneten den Neuen feindselig."
+    },
+    "hasserfüllt": {
+      "bedeutung": "Voller Hass, der tiefsten Form von Ablehnung.",
+      "beispiel": "Hasserfüllt starrte er seinen Rivalen an."
+    },
+    "aggressiv": {
+      "bedeutung": "Bereit anzugreifen – mit Worten oder mit Taten.",
+      "beispiel": "Wenn er getrunken hat, wird er aggressiv."
+    },
+    "verächtlich": {
+      "bedeutung": "Jemanden oder etwas für wertlos halten und das auch zeigen.",
+      "beispiel": "Verächtlich wandte sie sich ab."
+    },
+    "verachtend": {
+      "bedeutung": "Tiefe Geringschätzung für jemanden empfinden.",
+      "beispiel": "Mit verachtendem Blick musterte er den Betrüger."
+    },
+    "spöttisch": {
+      "bedeutung": "Sich über jemanden lustig machen, mit spitzer Zunge.",
+      "beispiel": "Spöttisch kommentierte sie seinen neuen Hut."
+    },
+    "angewidert": {
+      "bedeutung": "Abscheu vor etwas Ekligem oder moralisch Abstoßendem.",
+      "beispiel": "Angewidert schob er den Teller weg."
+    },
+    "angeekelt": {
+      "bedeutung": "Körperlich spürbarer Ekel.",
+      "beispiel": "Angeekelt hielt sie sich die Nase zu."
+    },
+    "neidisch": {
+      "bedeutung": "Man gönnt jemandem etwas nicht oder möchte es selbst haben.",
+      "beispiel": "Er war neidisch auf das neue Auto seines Nachbarn."
+    },
+    "neiderfüllt": {
+      "bedeutung": "Ganz von Neid erfüllt; stärker als neidisch.",
+      "beispiel": "Neiderfüllt verfolgte sie den Erfolg ihrer Kollegin."
+    },
+    "trotzig": {
+      "bedeutung": "Sich bewusst gegen etwas oder jemanden stellen, oft aus verletztem Stolz.",
+      "beispiel": "Trotzig verschränkte das Kind die Arme."
+    },
+    "bockig": {
+      "bedeutung": "Stur verweigernd, wie ein Kind, das nicht will.",
+      "beispiel": "Er war den ganzen Abend bockig und sagte kein Wort."
+    }
+  }
+}

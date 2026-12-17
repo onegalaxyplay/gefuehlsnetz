@@ -104,10 +104,13 @@
   // lose = hellgrau und halbtransparent
   // Die meisten Werte liegen zwischen 0,5 und 0,9: Die Skala ist auf 0,3–0,9
   // gespreizt, damit gerade dort die Unterschiede gut zu sehen sind.
+  // Dunkler Modus: enge Verwandte hell statt dunkel
+  const dunkelAbfrage = window.matchMedia('(prefers-color-scheme: dark)');
   function linienStil(w) {
     const t = Math.min(1, Math.max(0, (w - 0.3) / 0.6));
+    const hell = dunkelAbfrage.matches ? 30 + t * 52 : 78 - t * 56;
     return {
-      farbe: `hsl(40, 4%, ${Math.round(78 - t * 56)}%)`,
+      farbe: `hsl(40, 4%, ${Math.round(hell)}%)`,
       breite: (0.9 + t * t * 2.4).toFixed(2),
       deckkraft: (0.45 + t * 0.55).toFixed(2),
     };
@@ -229,6 +232,7 @@
     el.type = 'button';
     el.className = `knoten ebene-${Math.min(e.ebene, 4)} neu`;
     if (e.kinder.length) el.classList.add('hat-kinder');
+    if (merkliste.includes(e.wort)) el.classList.add('gemerkt');
     el.style.setProperty('--farbe', e.farbe);
 
     const pille = document.createElement('span');
@@ -645,11 +649,21 @@
   }
 
   let hinweisTimer = 0;
-  function zeigeHinweis(text) {
+  // Kurze Meldung unten; optional mit Knopf (z. B. „Rückgängig“)
+  function zeigeHinweis(text, knopfText, aktion) {
     hinweis.textContent = text;
+    if (knopfText) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hinweis-knopf';
+      b.textContent = knopfText;
+      b.addEventListener('click', () => { aktion(); hinweis.classList.remove('zeigen'); });
+      hinweis.append(' ', b);
+    }
+    hinweis.classList.toggle('mit-knopf', !!knopfText);
     hinweis.classList.add('zeigen');
     clearTimeout(hinweisTimer);
-    hinweisTimer = setTimeout(() => hinweis.classList.remove('zeigen'), 1800);
+    hinweisTimer = setTimeout(() => hinweis.classList.remove('zeigen'), knopfText ? 5000 : 1800);
   }
 
   function kopieren(wort, meldung = `„${wort}“ kopiert`) {
@@ -1057,7 +1071,10 @@
           Fährst du über eines davon, öffnet sich die nächste Ebene.</p>
           <p>Linien verbinden verwandte Wörter: je kräftiger und dunkler, desto enger verwandt.</p>
           <p>Ein Klick hält ein Wort fest: Es bleibt offen, auch wenn die Maus weiterwandert.
-          Hier in der Tafel kannst du es dann in Ruhe lesen und kopieren.</p>`}
+          Hier in der Tafel kannst du es dann in Ruhe lesen, kopieren und dir merken.</p>
+          <p class="tasten-hilfe"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> wandern durchs Netz ·
+          <kbd>Enter</kbd> hält fest · <kbd>⌫</kbd> eine Ebene hoch · <kbd>M</kbd> merken ·
+          <kbd>/</kbd> suchen · <kbd>Esc</kbd> einklappen</p>`}
         </div>`;
       return;
     }
@@ -1099,13 +1116,151 @@
       <div class="tafel-kategorie">${escapen(e.oberbegriff)} · Ebene ${e.ebene}</div>
       <div class="tafel-wort">${escapen(e.wort)}</div>
       <div class="tafel-pfad">${pfadHtml}<br>${genauer}</div>
+      ${erklaerungHtml(e)}
       <div class="tafel-knoepfe">
         <button type="button" class="tafel-knopf" data-aktion="kopieren">Wort kopieren</button>
         <button type="button" class="tafel-knopf" data-aktion="teilen">Link teilen</button>
+        <button type="button" class="tafel-knopf merken${merkliste.includes(e.wort) ? ' an' : ''}" data-aktion="merken"
+                aria-pressed="${merkliste.includes(e.wort)}">${merkliste.includes(e.wort) ? '★ Gemerkt' : '☆ Merken'}</button>
       </div>
       <div class="tafel-abschnitt">Verwandte Wörter (${verwandte.length})</div>
       <ul class="verwandte-liste">${zeilen || '<li class="ausgeblendet">keine</li>'}</ul>
       <div class="tafel-fuss">Hellgraue Wörter sind gerade nicht eingeblendet. Ein Klick auf ein Wort in der Liste springt dorthin.</div>`;
+  }
+
+  // ---------------------------------------------------------------
+  // Merkliste: Wörter beim Stöbern sammeln, bleibt im Browser gespeichert
+  // ---------------------------------------------------------------
+  const MERK_SCHLUESSEL = 'gefuehlsnetz-merkliste';
+  let merkliste = [];
+  try {
+    const roh = JSON.parse(localStorage.getItem(MERK_SCHLUESSEL) || '[]');
+    if (Array.isArray(roh)) merkliste = roh.filter((w) => typeof w === 'string');
+  } catch (_) { /* kaputter Eintrag: leer anfangen */ }
+  const merkRahmen = document.getElementById('merkliste');
+
+  function merklisteSpeichern() {
+    try { localStorage.setItem(MERK_SCHLUESSEL, JSON.stringify(merkliste)); } catch (_) { /* privat-Modus */ }
+  }
+
+  function merkenUmschalten(e) {
+    const i = merkliste.indexOf(e.wort);
+    if (i >= 0) merkliste.splice(i, 1); else merkliste.push(e.wort);
+    merklisteSpeichern();
+    merklisteZeigen();
+    if (tafelWort) tafelZeigen(tafelWort);
+    zeigeHinweis(i >= 0 ? `„${e.wort}“ aus der Merkliste entfernt` : `„${e.wort}“ gemerkt`);
+  }
+
+  function merklisteZeigen() {
+    // nur Wörter, die es (noch) gibt
+    merkliste = merkliste.filter((w) => woerter.has(w));
+    for (const k of knoten.values()) k.el.classList.toggle('gemerkt', merkliste.includes(k.e.wort));
+    if (!merkRahmen) return;
+    merkRahmen.hidden = merkliste.length === 0;
+    if (!merkliste.length) { merkRahmen.innerHTML = ''; return; }
+    const chips = merkliste.map((w) => {
+      const e = woerter.get(w);
+      return `<li style="--farbe:${e.farbe}">
+          <button type="button" class="merk-wort" data-wort="${escapen(w)}" title="Zu „${escapen(w)}“ springen">${escapen(w)}</button>
+          <button type="button" class="merk-weg" data-weg="${escapen(w)}" aria-label="„${escapen(w)}“ entfernen">×</button>
+        </li>`;
+    }).join('');
+    merkRahmen.innerHTML = `
+      <div class="merk-kopf">
+        <span>Merkliste <span class="merk-zahl">${merkliste.length}</span></span>
+        <span class="merk-aktionen">
+          <button type="button" class="tafel-knopf leise" data-merk="kopieren" title="Alle Wörter kopieren">Kopieren</button>
+          <button type="button" class="tafel-knopf leise" data-merk="leeren">Leeren</button>
+        </span>
+      </div>
+      <ul class="merk-liste">${chips}</ul>`;
+  }
+
+  function merklisteEinrichten() {
+    merklisteZeigen();
+    if (!merkRahmen) return;
+    merkRahmen.addEventListener('click', (ev) => {
+      const wort = ev.target.closest('.merk-wort');
+      if (wort) { springeZu(woerter.get(wort.dataset.wort)); return; }
+      const weg = ev.target.closest('.merk-weg');
+      if (weg) { const e = woerter.get(weg.dataset.weg); if (e) merkenUmschalten(e); return; }
+      const aktion = ev.target.closest('[data-merk]');
+      if (!aktion) return;
+      if (aktion.dataset.merk === 'kopieren') {
+        kopieren(merkliste.join(', '), `${merkliste.length} ${merkliste.length === 1 ? 'Wort' : 'Wörter'} kopiert`);
+      } else if (aktion.dataset.merk === 'leeren') {
+        const vorher = merkliste.slice();
+        merkliste = [];
+        merklisteSpeichern();
+        merklisteZeigen();
+        if (tafelWort) tafelZeigen(tafelWort);
+        zeigeHinweis('Merkliste geleert', 'Rückgängig', () => {
+          merkliste = vorher; merklisteSpeichern(); merklisteZeigen();
+          if (tafelWort) tafelZeigen(tafelWort);
+        });
+      }
+    });
+    // in anderem Tab geändert
+    window.addEventListener('storage', (ev) => {
+      if (ev.key !== MERK_SCHLUESSEL) return;
+      try { merkliste = JSON.parse(ev.newValue || '[]'); } catch (_) { merkliste = []; }
+      merklisteZeigen();
+      if (tafelWort) tafelZeigen(tafelWort);
+    });
+  }
+
+  // ---------------------------------------------------------------
+  // Tastatur: Pfeiltasten springen zum nächsten sichtbaren Wort in der Richtung.
+  // Das Fokussieren wirkt wie Hovern, also klappt das Wort auch auf.
+  // ---------------------------------------------------------------
+  const PFEILE = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+
+  function fokussiertesWort() {
+    const el = document.activeElement && document.activeElement.closest && document.activeElement.closest('.knoten');
+    if (!el) return null;
+    for (const k of knoten.values()) if (k.el === el) return k.e;
+    return null;
+  }
+
+  function pfeilWandern(dx, dy) {
+    const e = fokussiertesWort();
+    const von = e && knoten.get(e.wort);
+    if (!von) {
+      // noch nichts im Fokus: beim gewählten Wort oder beim ersten Oberbegriff anfangen
+      const start = knoten.get((fokus() || wurzeln[0]).wort);
+      if (start) start.el.focus();
+      return;
+    }
+    let beste = null;
+    let besterWert = Infinity;
+    for (const k of knoten.values()) {
+      if (k === von || k.geht) continue;
+      const vx = k.x - von.x;
+      const vy = k.y - von.y;
+      const entlang = vx * dx + vy * dy;
+      if (entlang <= 4) continue;
+      const quer = Math.abs(vx * dy - vy * dx);
+      if (quer > entlang * 1.8) continue; // etwa ±60° um die Richtung
+      const wert = entlang + quer * 2;
+      if (wert < besterWert) { besterWert = wert; beste = k; }
+    }
+    if (beste) beste.el.focus();
+  }
+
+  // Bedeutung und Beispielsatz (aus erklaerungen.json, nicht für jedes Wort vorhanden)
+  function erklaerungHtml(e) {
+    const x = (window.EMOTIONEN_ERKLAERUNGEN || {})[e.wort];
+    if (!x) return '';
+    // das Wort im Beispielsatz hervorheben (auch gebeugt: „bangem“, „gebrochener“)
+    const stamm = e.wort.replace(/(e|en|er|es|em)$/, '');
+    const beispiel = escapen(x.beispiel || '').replace(
+      new RegExp(`(^|[^\\p{L}])(${stamm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\p{L}*)`, 'iu'),
+      '$1<em>$2</em>');
+    return `<div class="tafel-erklaerung">
+        ${x.bedeutung ? `<p class="tafel-bedeutung">${escapen(x.bedeutung)}</p>` : ''}
+        ${x.beispiel ? `<p class="tafel-beispiel">„${beispiel}“</p>` : ''}
+      </div>`;
   }
 
   function escapen(s) {
@@ -1265,6 +1420,17 @@
   // ---------------------------------------------------------------
   // Start
   // ---------------------------------------------------------------
+  // Nach einem Wechsel zwischen hellem und dunklem Modus alle Linien neu einfärben
+  function linienNeuFaerben() {
+    for (const l of linien.values()) {
+      const stil = linienStil(wert(l.a, l.b));
+      l.el.style.stroke = stil.farbe;
+      l.el.style.strokeWidth = stil.breite;
+      l.el.style.setProperty('--o', stil.deckkraft);
+    }
+    legendeZeichnen();
+  }
+
   function legendeZeichnen() {
     for (const l of document.querySelectorAll('.legende line')) {
       const s = linienStil(parseFloat(l.dataset.wert));
@@ -1291,6 +1457,7 @@
       if (!knopf) return;
       if (knopf.dataset.aktion === 'kopieren' && tafelWort) kopieren(tafelWort.wort);
       if (knopf.dataset.aktion === 'teilen' && tafelWort) teilen(tafelWort);
+      if (knopf.dataset.aktion === 'merken' && tafelWort) merkenUmschalten(tafelWort);
       if (knopf.dataset.aktion === 'loesen' && gehalten) festhalten(gehalten);
     });
     tafel.addEventListener('click', (ev) => {
@@ -1299,7 +1466,9 @@
     });
     sucheEinrichten();
     leisteEinrichten();
+    merklisteEinrichten();
     window.addEventListener('hashchange', adresseLesen);
+    dunkelAbfrage.addEventListener('change', linienNeuFaerben);
     if (location.hash) adresseLesen();
     buehne.addEventListener('pointermove', (ev) => {
       if (!ev.target.closest('.knoten')) zeigerFrei();
@@ -1308,6 +1477,22 @@
     document.addEventListener('keydown', (ev) => {
       const imFeld = ev.target.closest && ev.target.closest('input, textarea');
       if (ev.key === 'Escape' && !imFeld) zuruecksetzen();
+      const mod = ev.metaKey || ev.ctrlKey || ev.altKey;
+      // Tastatur: Pfeile wandern zum nächsten Wort in dieser Richtung
+      const imNetz = ev.target === document.body || (ev.target.closest && ev.target.closest('.knoten'));
+      if (imNetz && !mod && PFEILE[ev.key]) {
+        ev.preventDefault();
+        pfeilWandern(...PFEILE[ev.key]);
+      }
+      if (imNetz && !mod && ev.key === 'Backspace') {
+        ev.preventDefault();
+        const e = fokussiertesWort() || gehalten;
+        if (e && e.eltern) knoten.get(e.eltern.wort)?.el.focus();
+      }
+      if (!imFeld && !mod && (ev.key === 'm' || ev.key === 'M')) {
+        const e = fokussiertesWort() || tafelWort;
+        if (e) merkenUmschalten(e);
+      }
       // Taste / springt ins Suchfeld
       if (ev.key === '/' && !imFeld && !ev.metaKey && !ev.ctrlKey) {
         ev.preventDefault();

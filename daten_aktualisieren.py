@@ -46,11 +46,25 @@ if unbekannt:
     print("Hinweis: verwandte Wörter ohne eigenen Eintrag (werden ignoriert):",
           ", ".join(sorted(unbekannt)))
 
+# Erklärungen und Beispielsätze (optional, eigene Datei)
+erklaerungen = {}
+erkl_datei = ordner / "erklaerungen.json"
+if erkl_datei.exists():
+    try:
+        erklaerungen = json.loads(erkl_datei.read_text(encoding="utf-8")).get("woerter", {})
+    except json.JSONDecodeError as fehler:
+        sys.exit(f"erklaerungen.json ist kein gültiges JSON: {fehler}")
+    ohne_eintrag = sorted(w for w in erklaerungen if w not in woerter)
+    if ohne_eintrag:
+        print("Hinweis: Erklärungen für unbekannte Wörter (werden ignoriert):", ", ".join(ohne_eintrag))
+
 inhalt = json.dumps(daten, ensure_ascii=False, separators=(",", ":"))
+erkl_inhalt = json.dumps(erklaerungen, ensure_ascii=False, separators=(",", ":"))
 ziel.write_text(
-    "// Automatisch erzeugt aus emotionen.json – nicht von Hand bearbeiten.\n"
+    "// Automatisch erzeugt aus emotionen.json und erklaerungen.json – nicht von Hand bearbeiten.\n"
     "// Neu erzeugen mit: python3 daten_aktualisieren.py\n"
-    f"window.EMOTIONEN_DATEN = {inhalt};\n",
+    f"window.EMOTIONEN_DATEN = {inhalt};\n"
+    f"window.EMOTIONEN_ERKLAERUNGEN = {erkl_inhalt};\n",
     encoding="utf-8",
 )
-print(f"data.js geschrieben: {len(woerter)} Wörter.")
+print(f"data.js geschrieben: {len(woerter)} Wörter, {len(erklaerungen)} mit Erklärung.")
