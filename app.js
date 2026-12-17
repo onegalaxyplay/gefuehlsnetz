@@ -1260,7 +1260,15 @@
     return `<div class="tafel-erklaerung">
         ${x.bedeutung ? `<p class="tafel-bedeutung">${escapen(x.bedeutung)}</p>` : ''}
         ${x.beispiel ? `<p class="tafel-beispiel">„${beispiel}“</p>` : ''}
-      </div>`;
+      </div>
+      ${x.hilfe ? `<div class="tafel-hilfe">
+        <p>${escapen(x.hilfe)}</p>
+        <p class="tafel-hilfe-wege">
+          <a href="tel:08001110111">0800 111 0 111</a> ·
+          <a href="tel:08001110222">0800 111 0 222</a> ·
+          <a href="https://online.telefonseelsorge.de" target="_blank" rel="noopener">Chat und Mail</a>
+        </p>
+      </div>` : ''}`;
   }
 
   function escapen(s) {

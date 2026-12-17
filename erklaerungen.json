@@ -113,6 +113,10 @@
       "bedeutung": "Voll Anerkennung für jemandes Können oder Wesen, mit etwas Aufblicken.",
       "beispiel": "Bewundernd sah er der Tänzerin zu."
     },
+    "begehrend": {
+      "bedeutung": "Körperliches oder sinnliches Verlangen nach jemandem; drängender als Zuneigung, nicht unbedingt mit Liebe verbunden.",
+      "beispiel": "Er warf ihr einen begehrenden Blick zu."
+    },
     "stolz": {
       "bedeutung": "Freude über eine eigene Leistung oder über jemanden, der einem nahesteht.",
       "beispiel": "Die Eltern waren stolz auf ihre Tochter."
@@ -214,8 +218,20 @@
       "beispiel": "Das verängstigte Kätzchen versteckte sich unter dem Sofa."
     },
     "phobisch": {
-      "bedeutung": "Übersteigerte, oft unbegründete Angst vor etwas Bestimmtem.",
+      "bedeutung": "Übersteigerte, oft unbegründete Angst vor etwas Bestimmtem. Eigentlich ein Fachbegriff für eine Erkrankung; im Alltag wird er oft locker für ein vorübergehendes Gefühl benutzt.",
       "beispiel": "Auf Spinnen reagiert sie phobisch."
+    },
+    "klaustrophobisch": {
+      "bedeutung": "Angst in engen, geschlossenen Räumen. Eigentlich ein Fachbegriff für eine Erkrankung; im Alltag wird er oft locker für ein vorübergehendes Gefühl benutzt.",
+      "beispiel": "Im vollen Aufzug wurde ihm klaustrophobisch zumute."
+    },
+    "neurotisch": {
+      "bedeutung": "Übertrieben ängstlich und angespannt, oft auf zwanghafte Weise. Eigentlich ein Fachbegriff für eine Erkrankung; im Alltag wird er oft locker für ein vorübergehendes Gefühl benutzt.",
+      "beispiel": "Er prüfte neurotisch zum dritten Mal, ob die Tür abgeschlossen war."
+    },
+    "hypochondrisch": {
+      "bedeutung": "Ständig in Sorge, ernsthaft krank zu sein. Eigentlich ein Fachbegriff für eine Erkrankung; im Alltag wird er oft locker für ein vorübergehendes Gefühl benutzt.",
+      "beispiel": "Bei jedem Kopfweh wird er hypochondrisch."
     },
     "panisch": {
       "bedeutung": "Angst, die überhandnimmt und klares Denken verhindert.",
@@ -232,6 +248,10 @@
     "kopflos": {
       "bedeutung": "Vor Angst oder Aufregung planlos und unüberlegt.",
       "beispiel": "Kopflos rannte sie durch das brennende Haus."
+    },
+    "traumatisiert": {
+      "bedeutung": "Von einem schlimmen Erlebnis seelisch tief verletzt, sodass es lange nachwirkt. Eigentlich ein Fachbegriff für eine Erkrankung; im Alltag wird er oft locker für ein vorübergehendes Gefühl benutzt.",
+      "beispiel": "Nach dem Unfall war er traumatisiert und mied jede Straße."
     },
     "erschrocken": {
       "bedeutung": "Ein plötzlicher Schreck über etwas Unerwartetes.",
@@ -317,6 +337,10 @@
       "bedeutung": "Man hegt einen konkreten Verdacht gegen jemanden.",
       "beispiel": "Argwöhnisch beobachtete der Wachmann die Gruppe."
     },
+    "paranoid": {
+      "bedeutung": "Überzeugt, dass andere einem schaden wollen, auch ohne Anlass. Eigentlich ein Fachbegriff für eine Erkrankung; im Alltag wird er oft locker für ein vorübergehendes Gefühl benutzt.",
+      "beispiel": "Nach dem Einbruch war sie fast paranoid."
+    },
     "hilflos": {
       "bedeutung": "Man weiß nicht, wie man sich selbst helfen kann.",
       "beispiel": "Hilflos musste er zusehen, wie das Boot abtrieb."
@@ -385,6 +409,11 @@
       "bedeutung": "Ohne jede Erwartung, dass es besser wird.",
       "beispiel": "Nach der dritten Absage fühlte er sich hoffnungslos."
     },
+    "lebensüberdrüssig": {
+      "bedeutung": "Das Leben nicht mehr ertragen wollen; ohne Kraft und Hoffnung, dass sich etwas ändert.",
+      "beispiel": "In der schwersten Zeit fühlte sie sich lebensüberdrüssig.",
+      "hilfe": "Wenn dich dieses Gefühl gerade selbst betrifft: Du musst damit nicht allein bleiben. Die Telefonseelsorge ist kostenlos, anonym und rund um die Uhr erreichbar."
+    },
     "resigniert": {
       "bedeutung": "Man hat aufgegeben und sich mit dem Schlechten abgefunden.",
       "beispiel": "Resigniert zuckte sie mit den Schultern."
@@ -400,6 +429,10 @@
     "schwermütig": {
       "bedeutung": "Tiefe, anhaltende und schwere Traurigkeit; dunkler als melancholisch.",
       "beispiel": "In den dunklen Wintermonaten wird er schwermütig."
+    },
+    "depressiv": {
+      "bedeutung": "Tief niedergedrückt, ohne Freude und Antrieb. Eigentlich ein Fachbegriff für eine Erkrankung; im Alltag wird er oft locker für ein vorübergehendes Gefühl benutzt.",
+      "beispiel": "In den Wintermonaten fühlt sie sich oft depressiv."
     },
     "wehmütig": {
       "bedeutung": "Leise Traurigkeit beim Erinnern an etwas Vergangenes, das nicht wiederkommt.",
@@ -625,6 +658,10 @@
       "bedeutung": "Ganz von Neid erfüllt; stärker als neidisch.",
       "beispiel": "Neiderfüllt verfolgte sie den Erfolg ihrer Kollegin."
     },
+    "eifersüchtig": {
+      "bedeutung": "Angst, jemanden, der einem wichtig ist, an eine andere Person zu verlieren – oft gemischt mit Wut. Anders als Neid geht es nicht um etwas, das man haben will, sondern um etwas, das man zu verlieren fürchtet.",
+      "beispiel": "Er wurde eifersüchtig, als sie mit ihrem Kollegen lachte."
+    },
     "trotzig": {
       "bedeutung": "Sich bewusst gegen etwas oder jemanden stellen, oft aus verletztem Stolz.",
       "beispiel": "Trotzig verschränkte das Kind die Arme."
@@ -632,6 +669,10 @@
     "bockig": {
       "bedeutung": "Stur verweigernd, wie ein Kind, das nicht will.",
       "beispiel": "Er war den ganzen Abend bockig und sagte kein Wort."
+    },
+    "ablehnend": {
+      "bedeutung": "Innerlich Nein sagen zu jemandem oder etwas und auf Abstand gehen.",
+      "beispiel": "Auf den Vorschlag reagierte sie ablehnend."
     }
   }
 }

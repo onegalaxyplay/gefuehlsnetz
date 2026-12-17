@@ -483,7 +483,8 @@ body {
   font-size: 30px;
   font-weight: 650;
   letter-spacing: -.01em;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto; /* lange Wörter mit Trennstrich an einer Silbe umbrechen */
 }
 
 .tafel-pfad {
@@ -877,3 +878,17 @@ body {
   color: var(--text-leise);
 }
 .tafel-beispiel em { font-style: italic; font-weight: 600; color: var(--text); }
+
+/* Hilfe-Hinweis bei Wörtern, die auf eine Krise deuten können */
+.tafel-hilfe {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--rand);
+  border-radius: 10px;
+  background: var(--flaeche);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.tafel-hilfe p { margin: 0; }
+.tafel-hilfe-wege { margin-top: 6px !important; font-weight: 600; }
+.tafel-hilfe a { color: var(--text); text-underline-offset: 3px; }
