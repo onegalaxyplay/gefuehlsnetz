@@ -555,7 +555,7 @@
 
   // Sprung zu einem Wort (aus der Suche oder der Infotafel): Der Weg dorthin
   // klappt auf, das Wort wird festgehalten und leuchtet kurz auf.
-  function springeZu(e) {
+  function springeZu(e, still = false) {
     if (!e) return;
     clearTimeout(aufklappTimer);
     clearTimeout(verlassenTimer);
@@ -574,7 +574,62 @@
       setTimeout(() => k.el.classList.remove('gefunden'), 1900);
     }
     leisteOeffnen(false);
-    if (!beruehrung && !touchGeraet) zeigeHinweis(`„${e.wort}“ festgehalten · nochmal klicken zum Lösen`);
+    if (!still && !beruehrung && !touchGeraet) zeigeHinweis(`„${e.wort}“ festgehalten · nochmal klicken zum Lösen`);
+  }
+
+  // ---------------------------------------------------------------
+  // Adresse: Das festgehaltene Wort steht in der URL (…/#wehmütig), so lässt
+  // sich jeder Zustand als Link teilen und nach dem Neuladen wiederherstellen.
+  // ---------------------------------------------------------------
+  let letzteAdresse = '';
+  function adresseAktualisieren() {
+    const ziel = gehalten ? '#' + encodeURIComponent(gehalten.wort) : '';
+    if (ziel === letzteAdresse) return;
+    letzteAdresse = ziel;
+    try {
+      // replaceState: kein neuer Eintrag im Verlauf, „Zurück“ verlässt die Seite wie gewohnt
+      history.replaceState(null, '', ziel || location.pathname + location.search);
+    } catch (_) { /* manche Browser erlauben das bei file:// nicht */ }
+  }
+
+  function wortAusAdresse() {
+    const roh = location.hash.slice(1);
+    if (!roh) return { e: null, roh: '' };
+    let w;
+    try { w = decodeURIComponent(roh); } catch (_) { w = roh; }
+    const klein = w.trim().toLowerCase();
+    // auch Oberbegriffe („#Freude“) und andere Großschreibung zulassen
+    const e = woerter.get(w) || woerter.get(klein) ||
+      wurzeln.find((r) => r.oberbegriff.toLowerCase() === klein) || null;
+    return { e, roh: w };
+  }
+
+  function adresseLesen() {
+    const { e, roh } = wortAusAdresse();
+    letzteAdresse = location.hash;
+    if (e) {
+      if (e !== gehalten) springeZu(e, true);
+    } else if (roh) {
+      zeigeHinweis(`„${roh}“ gibt es im Netz nicht`);
+      adresseAktualisieren();
+    } else if (gehalten) {
+      zuruecksetzen();
+    }
+  }
+
+  function linkFuer(e) {
+    return location.href.split('#')[0] + '#' + encodeURIComponent(e.wort);
+  }
+
+  // Teilen: auf dem Handy das Teilen-Menü des Systems, sonst Link kopieren
+  function teilen(e) {
+    const url = linkFuer(e);
+    if (touchGeraet && navigator.share) {
+      navigator.share({ title: `${e.wort} – Gefühlsnetz`, text: `„${e.wort}“ im Gefühlsnetz`, url })
+        .catch(() => { /* abgebrochen */ });
+      return;
+    }
+    kopieren(url, `Link zu „${e.wort}“ kopiert`);
   }
 
   function zuruecksetzen() {
@@ -597,8 +652,8 @@
     hinweisTimer = setTimeout(() => hinweis.classList.remove('zeigen'), 1800);
   }
 
-  function kopieren(wort) {
-    const fertig = () => zeigeHinweis(`„${wort}“ kopiert`);
+  function kopieren(wort, meldung = `„${wort}“ kopiert`) {
+    const fertig = () => zeigeHinweis(meldung);
     const ersatz = () => {
       const t = document.createElement('textarea');
       t.value = wort;
@@ -692,6 +747,7 @@
       const beteiligt = f && (l.a === f || l.b === f);
       l.el.classList.toggle('gedimmt', !!f && !beteiligt);
     }
+    adresseAktualisieren();
     anstossen(0);
   }
 
@@ -1043,7 +1099,10 @@
       <div class="tafel-kategorie">${escapen(e.oberbegriff)} · Ebene ${e.ebene}</div>
       <div class="tafel-wort">${escapen(e.wort)}</div>
       <div class="tafel-pfad">${pfadHtml}<br>${genauer}</div>
-      <button type="button" class="tafel-knopf" data-aktion="kopieren">Wort kopieren</button>
+      <div class="tafel-knoepfe">
+        <button type="button" class="tafel-knopf" data-aktion="kopieren">Wort kopieren</button>
+        <button type="button" class="tafel-knopf" data-aktion="teilen">Link teilen</button>
+      </div>
       <div class="tafel-abschnitt">Verwandte Wörter (${verwandte.length})</div>
       <ul class="verwandte-liste">${zeilen || '<li class="ausgeblendet">keine</li>'}</ul>
       <div class="tafel-fuss">Hellgraue Wörter sind gerade nicht eingeblendet. Ein Klick auf ein Wort in der Liste springt dorthin.</div>`;
@@ -1231,6 +1290,7 @@
       const knopf = ev.target.closest('[data-aktion]');
       if (!knopf) return;
       if (knopf.dataset.aktion === 'kopieren' && tafelWort) kopieren(tafelWort.wort);
+      if (knopf.dataset.aktion === 'teilen' && tafelWort) teilen(tafelWort);
       if (knopf.dataset.aktion === 'loesen' && gehalten) festhalten(gehalten);
     });
     tafel.addEventListener('click', (ev) => {
@@ -1239,6 +1299,8 @@
     });
     sucheEinrichten();
     leisteEinrichten();
+    window.addEventListener('hashchange', adresseLesen);
+    if (location.hash) adresseLesen();
     buehne.addEventListener('pointermove', (ev) => {
       if (!ev.target.closest('.knoten')) zeigerFrei();
     });

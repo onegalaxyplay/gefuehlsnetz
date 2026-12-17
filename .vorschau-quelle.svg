@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<defs><radialGradient id="g" cx="0.72" cy="0.5" r="0.55"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<filter id="s" x="-20%" y="-40%" width="140%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#28230f" flood-opacity=".07"/></filter></defs>
+<rect width="1200" height="1200" fill="#f6f5f1"/><g transform="translate(0,285)"><rect width="1200" height="630" fill="url(#g)"/>
+<path d="M735 138 Q 860 80 985 112" fill="none" stroke="hsl(40,4%,50%)" stroke-width="2.4" opacity=".55"/>
+<line x1="880" y1="318" x2="735" y2="138" stroke="hsl(40,4%,31%)" stroke-width="4.6" stroke-linecap="round" opacity="0.91"/>
+<line x1="880" y1="318" x2="985" y2="112" stroke="hsl(40,4%,41%)" stroke-width="3.5" stroke-linecap="round" opacity="0.82"/>
+<line x1="880" y1="318" x2="1070" y2="222" stroke="hsl(40,4%,31%)" stroke-width="4.6" stroke-linecap="round" opacity="0.91"/>
+<line x1="880" y1="318" x2="1080" y2="410" stroke="hsl(40,4%,50%)" stroke-width="2.7" stroke-linecap="round" opacity="0.73"/>
+<line x1="880" y1="318" x2="960" y2="520" stroke="hsl(40,4%,69%)" stroke-width="1.7" stroke-linecap="round" opacity="0.54"/>
+<line x1="880" y1="318" x2="740" y2="488" stroke="hsl(40,4%,59%)" stroke-width="2.1" stroke-linecap="round" opacity="0.63"/>
+<line x1="880" y1="318" x2="655" y2="318" stroke="hsl(40,4%,50%)" stroke-width="2.7" stroke-linecap="round" opacity="0.73"/>
+<g filter="url(#s)"><rect x="643" y="114.0" width="184" height="48" rx="24" fill="#fff" stroke="#e7d3a8" stroke-width="2"/></g>
+<text x="728" y="139" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#24231f" text-anchor="middle" dominant-baseline="central">glücklich</text>
+<circle cx="807" cy="139" r="4" fill="#d39318" opacity=".75"/>
+<rect x="797" y="100.0" width="44" height="24" rx="12" fill="#4a4842"/>
+<text x="819" y="113.0" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">0,8</text>
+<g filter="url(#s)"><rect x="914" y="88.0" width="142" height="48" rx="24" fill="#fff" stroke="#e4e1d9" stroke-width="2"/></g>
+<text x="978" y="113" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#24231f" text-anchor="middle" dominant-baseline="central">heiter</text>
+<circle cx="1036" cy="113" r="4" fill="#d39318" opacity=".75"/>
+<g filter="url(#s)"><rect x="971" y="198.0" width="198" height="48" rx="24" fill="#fff" stroke="#e7d3a8" stroke-width="2"/></g>
+<text x="1063" y="223" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#24231f" text-anchor="middle" dominant-baseline="central">begeistert</text>
+<circle cx="1149" cy="223" r="4" fill="#d39318" opacity=".75"/>
+<rect x="1139" y="184.0" width="44" height="24" rx="12" fill="#4a4842"/>
+<text x="1161" y="197.0" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="central">0,8</text>
+<g filter="url(#s)"><rect x="988" y="386.0" width="184" height="48" rx="24" fill="#fff" stroke="#e4e1d9" stroke-width="2"/></g>
+<text x="1073" y="411" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#24231f" text-anchor="middle" dominant-baseline="central">zufrieden</text>
+<circle cx="1152" cy="411" r="4" fill="#d39318" opacity=".75"/>
+<g filter="url(#s)"><rect x="875" y="496.0" width="170" height="48" rx="24" fill="#fff" stroke="#e4e1d9" stroke-width="2"/></g>
+<text x="953" y="521" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#24231f" text-anchor="middle" dominant-baseline="central">gelassen</text>
+<circle cx="1025" cy="521" r="4" fill="#d39318" opacity=".75"/>
+<g filter="url(#s)"><rect x="662" y="464.0" width="156" height="48" rx="24" fill="#fff" stroke="#e4e1d9" stroke-width="2"/></g>
+<text x="733" y="489" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#24231f" text-anchor="middle" dominant-baseline="central">dankbar</text>
+<circle cx="798" cy="489" r="4" fill="#d39318" opacity=".75"/>
+<g filter="url(#s)"><rect x="549" y="294.0" width="212" height="48" rx="24" fill="#fff" stroke="#e4e1d9" stroke-width="2"/></g>
+<text x="648" y="319" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" fill="#24231f" text-anchor="middle" dominant-baseline="central">erleichtert</text>
+<circle cx="741" cy="319" r="4" fill="#d39318" opacity=".75"/>
+<g filter="url(#s)"><rect x="780.0" y="272.0" width="200" height="92" rx="46" fill="#fcf6ea" stroke="#d39318" stroke-width="3"/></g>
+<rect x="772.0" y="264.0" width="216" height="108" rx="54" fill="none" stroke="#d39318" stroke-opacity=".22" stroke-width="8"/>
+<text x="880" y="306" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#24231f" text-anchor="middle" dominant-baseline="central">Freude</text>
+<text x="880" y="342" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#67645c" text-anchor="middle" dominant-baseline="central">freudig</text>
+<circle cx="88" cy="196" r="9" fill="#d39318"/>
+<circle cx="118" cy="196" r="9" fill="#7a64b8"/>
+<circle cx="148" cy="196" r="9" fill="#4a7fb5"/>
+<circle cx="178" cy="196" r="9" fill="#cf5540"/>
+<text x="78" y="292" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="88" font-weight="700" fill="#24231f" letter-spacing="-1">Gefühlsnetz</text>
+<text x="80" y="358" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="34" fill="#67645c">Das passende Adjektiv</text>
+<text x="80" y="402" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="34" fill="#67645c">für ein Gefühl finden</text>
+<text x="80" y="540" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="23" fill="#8a867c">Über 1000 Gefühlswörter · emotionen.samuel.tools</text>
+</g></svg>
