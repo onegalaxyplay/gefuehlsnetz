@@ -139,6 +139,10 @@
   const linien = new Map(); // "a|b" → Linie
   let pfad = []; // aufgeklappte Wörter, vom Oberbegriff bis zum zuletzt gewählten
   let hover = null; // Eintrag unter der Maus
+  let gehalten = null; // per Klick festgehaltenes Wort
+  // Worauf sich Hervorhebung, Querlinien und Werte beziehen: das Wort unter der
+  // Maus, sonst das festgehaltene.
+  const fokus = () => hover || gehalten;
   let tafelWort = null; // Eintrag in der Infotafel
   let aufklappTimer = 0;
   let verlassenTimer = 0;
@@ -242,7 +246,7 @@
     el.addEventListener('pointermove', () => { if (hover !== e) betreten(e); });
     el.addEventListener('focus', () => betreten(e));
     el.addEventListener('blur', () => verlassen(e));
-    el.addEventListener('click', () => kopieren(e.wort));
+    el.addEventListener('click', () => festhalten(e));
 
     requestAnimationFrame(() => el.classList.remove('neu'));
     einfliegen(k);
@@ -404,6 +408,12 @@
     zustandAktualisieren();
 
     const neu = kette(e);
+    // Ist ein Wort festgehalten, klappt Hovern nur innerhalb seines Zweigs etwas
+    // auf. Alles andere wird nur hervorgehoben, der Zweig bleibt offen.
+    if (gehalten && !neu.includes(gehalten)) {
+      clearTimeout(aufklappTimer);
+      return;
+    }
     const gleich = neu.length === pfad.length && neu.every((x, i) => x === pfad[i]);
     // Geht es nur tiefer (der bisherige Pfad bleibt erhalten), klappt es schnell auf.
     const nurTiefer = pfad.every((x, i) => neu[i] === x);
@@ -431,6 +441,11 @@
       if (hover === e) {
         hover = null;
         zustandAktualisieren();
+        // Infotafel kehrt zum festgehaltenen Wort zurück
+        if (gehalten && tafelWort !== gehalten) {
+          tafelWort = gehalten;
+          tafelZeigen(gehalten);
+        }
       }
     }, 90);
   }
@@ -441,8 +456,30 @@
     if (hover) verlassen(hover);
   }
 
+  // Klick: Wort festhalten. Es bleibt offen und im Fokus, auch wenn die Maus
+  // weiterwandert. Ein zweiter Klick auf dasselbe Wort löst es wieder.
+  function festhalten(e) {
+    clearTimeout(aufklappTimer);
+    if (gehalten === e) {
+      gehalten = null;
+      zeigeHinweis(`„${e.wort}“ gelöst`);
+    } else {
+      gehalten = e;
+      // Liegt das Wort schon im offenen Pfad, bleibt auch das Tiefere offen
+      if (!pfad.includes(e)) {
+        pfad = kette(e);
+        synchronisieren();
+      }
+      zeigeHinweis(`„${e.wort}“ festgehalten · nochmal klicken zum Lösen`);
+    }
+    tafelWort = e;
+    tafelZeigen(e);
+    zustandAktualisieren();
+  }
+
   function zuruecksetzen() {
     clearTimeout(aufklappTimer);
+    gehalten = null;
     hover = null;
     tafelWort = null;
     pfad = [];
@@ -452,13 +489,15 @@
   }
 
   let hinweisTimer = 0;
+  function zeigeHinweis(text) {
+    hinweis.textContent = text;
+    hinweis.classList.add('zeigen');
+    clearTimeout(hinweisTimer);
+    hinweisTimer = setTimeout(() => hinweis.classList.remove('zeigen'), 1800);
+  }
+
   function kopieren(wort) {
-    const fertig = () => {
-      hinweis.textContent = `„${wort}“ kopiert`;
-      hinweis.classList.add('zeigen');
-      clearTimeout(hinweisTimer);
-      hinweisTimer = setTimeout(() => hinweis.classList.remove('zeigen'), 1400);
-    };
+    const fertig = () => zeigeHinweis(`„${wort}“ kopiert`);
     const ersatz = () => {
       const t = document.createElement('textarea');
       t.value = wort;
@@ -481,14 +520,17 @@
   // ---------------------------------------------------------------
   function zustandAktualisieren() {
     const imPfad = new Set(pfad);
+    const f = fokus();
     for (const k of knoten.values()) {
       const e = k.e;
-      const aktiv = hover === e;
-      const w = hover && !aktiv ? hover.verwandte.get(e.wort) : undefined;
+      const aktiv = f === e;
+      const w = f && !aktiv ? f.verwandte.get(e.wort) : undefined;
       const verwandt = w !== undefined;
       k.el.classList.toggle('aktiv', aktiv);
+      k.el.classList.toggle('gehalten', gehalten === e);
+      k.el.setAttribute('aria-pressed', gehalten === e ? 'true' : 'false');
       k.el.classList.toggle('verwandt', verwandt);
-      k.el.classList.toggle('gedimmt', !!hover && !aktiv && !verwandt);
+      k.el.classList.toggle('gedimmt', !!f && !aktiv && !verwandt);
       k.el.classList.toggle('im-pfad', imPfad.has(e) && !aktiv);
       if (verwandt) k.marke.textContent = zahl(w);
     }
@@ -506,14 +548,15 @@
       if (k.geht || !k.e.eltern || !da(k.e.eltern)) continue;
       soll.set(`${k.e.eltern.wort}|${k.e.wort}`, { a: k.e.eltern, b: k.e, quer: false });
     }
-    // Querverbindungen: vom Wort unter der Maus zu allen sichtbaren Verwandten
-    if (hover && da(hover)) {
-      for (const [wort] of hover.verwandte) {
+    // Querverbindungen: vom Wort im Fokus zu allen sichtbaren Verwandten
+    const f = fokus();
+    if (f && da(f)) {
+      for (const [wort] of f.verwandte) {
         const v = woerter.get(wort);
         if (!v || !da(v)) continue;
-        const s1 = `${hover.wort}|${wort}`, s2 = `${wort}|${hover.wort}`;
+        const s1 = `${f.wort}|${wort}`, s2 = `${wort}|${f.wort}`;
         if (soll.has(s1) || soll.has(s2)) continue;
-        soll.set(s1, { a: hover, b: v, quer: true });
+        soll.set(s1, { a: f, b: v, quer: true });
       }
     }
 
@@ -545,8 +588,8 @@
         l.gehtSeit = performance.now();
         l.el.classList.remove('sichtbar');
       }
-      const beteiligt = hover && (l.a === hover || l.b === hover);
-      l.el.classList.toggle('gedimmt', !!hover && !beteiligt);
+      const beteiligt = f && (l.a === f || l.b === f);
+      l.el.classList.toggle('gedimmt', !!f && !beteiligt);
     }
     anstossen(0);
   }
@@ -786,7 +829,8 @@
           <p>Fahre mit der Maus über einen Oberbegriff. Darum herum erscheinen genauere Gefühlswörter.
           Fährst du über eines davon, öffnet sich die nächste Ebene.</p>
           <p>Linien verbinden verwandte Wörter: je kräftiger und dunkler, desto enger verwandt.</p>
-          <p>Ein Klick kopiert das Wort.</p>
+          <p>Ein Klick hält ein Wort fest: Es bleibt offen, auch wenn die Maus weiterwandert.
+          Hier in der Tafel kannst du es dann in Ruhe lesen und kopieren.</p>
         </div>`;
       return;
     }
@@ -807,13 +851,25 @@
       ? `${e.kinder.length} genauere Wörter`
       : 'keine weiteren Unterbegriffe';
 
+    const istGehalten = gehalten === e;
+    const status = istGehalten
+      ? `<div class="tafel-status gehalten">
+           <span>Festgehalten</span>
+           <button type="button" class="tafel-knopf leise" data-aktion="loesen">Lösen</button>
+         </div>`
+      : `<div class="tafel-status">${gehalten
+          ? `Festgehalten: <strong>${escapen(gehalten.wort)}</strong>`
+          : 'Klick auf das Wort hält es fest'}</div>`;
+
     tafel.innerHTML = `
+      ${status}
       <div class="tafel-kategorie">${escapen(e.oberbegriff)} · Ebene ${e.ebene}</div>
       <div class="tafel-wort">${escapen(e.wort)}</div>
       <div class="tafel-pfad">${escapen(pfadText)}<br>${genauer}</div>
+      <button type="button" class="tafel-knopf" data-aktion="kopieren">Wort kopieren</button>
       <div class="tafel-abschnitt">Verwandte Wörter (${verwandte.length})</div>
       <ul class="verwandte-liste">${zeilen || '<li class="ausgeblendet">keine</li>'}</ul>
-      <div class="tafel-fuss">Hellgraue Wörter sind gerade nicht eingeblendet. Ein Klick auf ein Wort im Netz kopiert es.</div>`;
+      <div class="tafel-fuss">Hellgraue Wörter sind gerade nicht eingeblendet.</div>`;
   }
 
   function escapen(s) {
@@ -844,6 +900,12 @@
     synchronisieren();
 
     document.getElementById('zuruecksetzen').addEventListener('click', zuruecksetzen);
+    tafel.addEventListener('click', (ev) => {
+      const knopf = ev.target.closest('[data-aktion]');
+      if (!knopf) return;
+      if (knopf.dataset.aktion === 'kopieren' && tafelWort) kopieren(tafelWort.wort);
+      if (knopf.dataset.aktion === 'loesen' && gehalten) festhalten(gehalten);
+    });
     buehne.addEventListener('pointermove', (ev) => {
       if (!ev.target.closest('.knoten')) zeigerFrei();
     });
