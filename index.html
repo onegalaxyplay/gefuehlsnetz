@@ -26,7 +26,20 @@
     <button id="zuruecksetzen" class="zuruecksetzen" type="button" title="Alles einklappen (Esc)">Einklappen</button>
   </main>
 
-  <aside id="infotafel" class="infotafel" aria-live="polite"></aside>
+  <aside class="infotafel">
+    <div class="suche" role="search">
+      <svg class="suche-lupe" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <input id="suche" type="search" placeholder="Wort suchen …" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="false" aria-controls="suche-liste" aria-autocomplete="list"
+             aria-label="Gefühlswort suchen">
+      <kbd class="suche-taste" title="Taste / springt ins Suchfeld">/</kbd>
+      <ul id="suche-liste" class="suche-liste" role="listbox" hidden></ul>
+    </div>
+    <div id="infotafel" class="tafel-inhalt" aria-live="polite"></div>
+  </aside>
 
   <div id="hinweis" class="hinweis" role="status"></div>
 

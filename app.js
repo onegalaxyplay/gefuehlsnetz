@@ -121,6 +121,8 @@
   const knotenEbene = document.getElementById('knoten');
   const tafel = document.getElementById('infotafel');
   const hinweis = document.getElementById('hinweis');
+  const sucheFeld = document.getElementById('suche');
+  const sucheListe = document.getElementById('suche-liste');
   const SVGNS = 'http://www.w3.org/2000/svg';
 
   let W = 0, H = 0;
@@ -475,6 +477,29 @@
     tafelWort = e;
     tafelZeigen(e);
     zustandAktualisieren();
+  }
+
+  // Sprung zu einem Wort (aus der Suche oder der Infotafel): Der Weg dorthin
+  // klappt auf, das Wort wird festgehalten und leuchtet kurz auf.
+  function springeZu(e) {
+    if (!e) return;
+    clearTimeout(aufklappTimer);
+    clearTimeout(verlassenTimer);
+    hover = null;
+    gehalten = e;
+    pfad = kette(e);
+    synchronisieren();
+    tafelWort = e;
+    tafelZeigen(e);
+    zustandAktualisieren();
+    const k = knoten.get(e.wort);
+    if (k) {
+      k.el.classList.remove('gefunden');
+      void k.el.offsetWidth; // Animation neu starten
+      k.el.classList.add('gefunden');
+      setTimeout(() => k.el.classList.remove('gefunden'), 1900);
+    }
+    zeigeHinweis(`„${e.wort}“ festgehalten · nochmal klicken zum Lösen`);
   }
 
   function zuruecksetzen() {
@@ -841,7 +866,8 @@
     const zeilen = verwandte.map(([wort, w]) => {
       const kn = knoten.get(wort);
       const sichtbar = kn && !kn.geht;
-      return `<li class="${sichtbar ? '' : 'ausgeblendet'}" title="${sichtbar ? '' : 'gerade nicht eingeblendet'}">
+      return `<li class="${sichtbar ? '' : 'ausgeblendet'}" data-wort="${escapen(wort)}"
+          title="${sichtbar ? 'Zu diesem Wort springen' : 'Gerade nicht eingeblendet · klicken, um dorthin zu springen'}">
           <span>${escapen(wort)}</span>
           <span class="balken"><span style="width:${Math.round(w * 100)}%"></span></span>
           <span class="zahl">${zahl(w)}</span>
@@ -869,11 +895,128 @@
       <button type="button" class="tafel-knopf" data-aktion="kopieren">Wort kopieren</button>
       <div class="tafel-abschnitt">Verwandte Wörter (${verwandte.length})</div>
       <ul class="verwandte-liste">${zeilen || '<li class="ausgeblendet">keine</li>'}</ul>
-      <div class="tafel-fuss">Hellgraue Wörter sind gerade nicht eingeblendet.</div>`;
+      <div class="tafel-fuss">Hellgraue Wörter sind gerade nicht eingeblendet. Ein Klick auf ein Wort in der Liste springt dorthin.</div>`;
   }
 
   function escapen(s) {
     return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+
+  // ---------------------------------------------------------------
+  // Suche
+  // ---------------------------------------------------------------
+  // Groß-/Kleinschreibung und Umlaute egal: „wehmutig“ findet „wehmütig“.
+  // (Die Zeichenzahl bleibt dabei gleich, das braucht die Hervorhebung.)
+  const normal = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const suchIndex = [];
+  const MAX_TREFFER = 8;
+  let treffer = [];
+  let markiert = 0;
+
+  function suchIndexBauen() {
+    for (const e of woerter.values()) suchIndex.push({ e, text: e.wort, n: normal(e.wort) });
+    // Oberbegriffe auch unter ihrem Namen („Freude“ → freudig)
+    for (const w of wurzeln) suchIndex.push({ e: w, text: w.oberbegriff, n: normal(w.oberbegriff) });
+  }
+
+  // Reihenfolge: genauer Treffer, dann Wortanfang, dann irgendwo im Wort;
+  // innerhalb davon allgemeinere Wörter (niedrigere Ebene) zuerst.
+  function suchen(eingabe) {
+    const q = normal(eingabe.trim());
+    if (!q) return { liste: [], gesamt: 0 };
+    const beste = new Map();
+    for (const s of suchIndex) {
+      const pos = s.n.indexOf(q);
+      if (pos < 0) continue;
+      const rang = s.n === q ? 0 : pos === 0 ? 1 : 2;
+      const alt = beste.get(s.e);
+      if (!alt || rang < alt.rang) beste.set(s.e, { e: s.e, text: s.text, pos, laenge: q.length, rang });
+    }
+    const alle = [...beste.values()].sort((a, b) =>
+      a.rang - b.rang || a.e.ebene - b.e.ebene || a.text.localeCompare(b.text, 'de'));
+    return { liste: alle.slice(0, MAX_TREFFER), gesamt: alle.length };
+  }
+
+  function trefferZeigen() {
+    const eingabe = sucheFeld.value;
+    if (!eingabe.trim()) return listeSchliessen();
+    const { liste, gesamt } = suchen(eingabe);
+    treffer = liste;
+    markiert = 0;
+    if (!liste.length) {
+      sucheListe.innerHTML = '<li class="leer">Kein passendes Wort gefunden</li>';
+    } else {
+      sucheListe.innerHTML = liste.map((t, i) => {
+        const vor = escapen(t.text.slice(0, t.pos));
+        const mitte = escapen(t.text.slice(t.pos, t.pos + t.laenge));
+        const nach = escapen(t.text.slice(t.pos + t.laenge));
+        const ort = t.e.ebene === 1
+          ? (t.text === t.e.oberbegriff ? `Oberbegriff · ${escapen(t.e.wort)}` : 'Oberbegriff')
+          : `${escapen(t.e.oberbegriff)} · Ebene ${t.e.ebene}`;
+        return `<li role="option" id="treffer-${i}" data-i="${i}" style="--farbe:${t.e.farbe}">
+            <span class="treffer-wort">${vor}<mark>${mitte}</mark>${nach}</span>
+            <span class="treffer-ort">${ort}</span>
+          </li>`;
+      }).join('') + (gesamt > liste.length
+        ? `<li class="mehr">… und ${gesamt - liste.length} weitere, genauer tippen</li>` : '');
+    }
+    sucheListe.hidden = false;
+    sucheFeld.setAttribute('aria-expanded', 'true');
+    markierungSetzen(0);
+  }
+
+  function markierungSetzen(i) {
+    if (!treffer.length) return;
+    markiert = (i + treffer.length) % treffer.length;
+    for (const li of sucheListe.querySelectorAll('li[data-i]')) {
+      li.classList.toggle('markiert', Number(li.dataset.i) === markiert);
+    }
+    sucheFeld.setAttribute('aria-activedescendant', `treffer-${markiert}`);
+  }
+
+  function listeSchliessen() {
+    sucheListe.hidden = true;
+    sucheListe.innerHTML = '';
+    treffer = [];
+    sucheFeld.setAttribute('aria-expanded', 'false');
+    sucheFeld.removeAttribute('aria-activedescendant');
+  }
+
+  function trefferWaehlen(i) {
+    const t = treffer[i];
+    if (!t) return;
+    sucheFeld.value = '';
+    listeSchliessen();
+    sucheFeld.blur();
+    springeZu(t.e);
+  }
+
+  function sucheEinrichten() {
+    suchIndexBauen();
+    sucheFeld.addEventListener('input', trefferZeigen);
+    sucheFeld.addEventListener('focus', () => { if (sucheFeld.value.trim()) trefferZeigen(); });
+    sucheFeld.addEventListener('blur', () => setTimeout(listeSchliessen, 120));
+    sucheFeld.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); markierungSetzen(markiert + 1); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); markierungSetzen(markiert - 1); }
+      else if (ev.key === 'Enter') { ev.preventDefault(); trefferWaehlen(markiert); }
+      else if (ev.key === 'Escape') {
+        // Esc leert erst das Feld, beim zweiten Mal verlässt es die Suche
+        ev.stopPropagation();
+        if (sucheFeld.value) { sucheFeld.value = ''; listeSchliessen(); } else sucheFeld.blur();
+      }
+    });
+    // mousedown statt click, damit das Feld nicht vorher den Fokus verliert
+    sucheListe.addEventListener('mousedown', (ev) => {
+      const li = ev.target.closest('li[data-i]');
+      if (!li) return;
+      ev.preventDefault();
+      trefferWaehlen(Number(li.dataset.i));
+    });
+    sucheListe.addEventListener('mousemove', (ev) => {
+      const li = ev.target.closest('li[data-i]');
+      if (li && Number(li.dataset.i) !== markiert) markierungSetzen(Number(li.dataset.i));
+    });
   }
 
   // ---------------------------------------------------------------
@@ -906,12 +1049,23 @@
       if (knopf.dataset.aktion === 'kopieren' && tafelWort) kopieren(tafelWort.wort);
       if (knopf.dataset.aktion === 'loesen' && gehalten) festhalten(gehalten);
     });
+    tafel.addEventListener('click', (ev) => {
+      const zeile = ev.target.closest('li[data-wort]');
+      if (zeile) springeZu(woerter.get(zeile.dataset.wort));
+    });
+    sucheEinrichten();
     buehne.addEventListener('pointermove', (ev) => {
       if (!ev.target.closest('.knoten')) zeigerFrei();
     });
     buehne.addEventListener('pointerleave', zeigerFrei);
     document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') zuruecksetzen();
+      const imFeld = ev.target.closest && ev.target.closest('input, textarea');
+      if (ev.key === 'Escape' && !imFeld) zuruecksetzen();
+      // Taste / springt ins Suchfeld
+      if (ev.key === '/' && !imFeld && !ev.metaKey && !ev.ctrlKey) {
+        ev.preventDefault();
+        sucheFeld.focus();
+      }
     });
     window.addEventListener('resize', () => {
       masseLesen();
