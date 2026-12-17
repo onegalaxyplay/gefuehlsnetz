@@ -2,7 +2,7 @@
   --hintergrund: #f6f5f1;
   --flaeche: #ffffff;
   --text: #24231f;
-  --text-leise: #7b7870;
+  --text-leise: #67645c;
   --rand: #e4e1d9;
   --tafel-breite: 300px;
 
@@ -198,7 +198,7 @@ body {
   border-color: color-mix(in srgb, var(--farbe) 40%, var(--rand));
   background: color-mix(in srgb, var(--farbe) 5%, var(--flaeche));
 }
-.knoten.gedimmt .pille { opacity: .32; }
+.knoten.gedimmt .pille { opacity: .5; }
 .knoten.im-pfad.gedimmt .pille { opacity: .7; }
 
 /* Ein- und Ausblenden (steht nach den Zuständen, damit es Vorrang hat) */
@@ -303,7 +303,7 @@ body {
   padding: 5px 0;
   font-size: 14px;
 }
-.verwandte-liste li.ausgeblendet { color: #a8a49b; }
+.verwandte-liste li.ausgeblendet { color: #8a867c; }
 .balken {
   height: 4px;
   border-radius: 2px;

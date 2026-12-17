@@ -16,6 +16,10 @@
     maxEbene: null,
     // So lange (ms) muss die Maus auf einem Wort ruhen, bis es aufklappt.
     aufklappVerzoegerung: 110,
+    // Würde das Aufklappen einen offenen Zweig schließen (Wechsel zu einem
+    // Geschwisterwort oder zurück nach oben), muss die Maus länger verweilen.
+    // So klappt nichts zu, wenn man auf dem Weg ein anderes Wort nur streift.
+    wechselVerzoegerung: 350,
   };
 
   // Zum Ausprobieren ohne Code-Änderung, z. B.:
@@ -98,12 +102,14 @@
 
   // Linienstil aus dem Verwandtschaftswert: eng = kräftig grau und deckend,
   // lose = hellgrau und halbtransparent
+  // Die meisten Werte liegen zwischen 0,5 und 0,9: Die Skala ist auf 0,3–0,9
+  // gespreizt, damit gerade dort die Unterschiede gut zu sehen sind.
   function linienStil(w) {
-    const t = Math.min(1, Math.max(0, (w - 0.2) / 0.7));
+    const t = Math.min(1, Math.max(0, (w - 0.3) / 0.6));
     return {
-      farbe: `hsl(40, 4%, ${Math.round(80 - t * 50)}%)`,
-      breite: (1 + t * 1.6).toFixed(2),
-      deckkraft: (0.4 + t * 0.6).toFixed(2),
+      farbe: `hsl(40, 4%, ${Math.round(78 - t * 56)}%)`,
+      breite: (0.9 + t * t * 2.4).toFixed(2),
+      deckkraft: (0.45 + t * 0.55).toFixed(2),
     };
   }
 
@@ -301,6 +307,14 @@
     const n = kinder.length;
     if (!pk || !n) return;
 
+    // Bei vielen Wörtern in zwei oder drei Ringen versetzt anordnen
+    const ringe = n > 12 ? 3 : n > 6 ? 2 : 1;
+    const LUECKE = 24; // Mindestabstand zwischen Nachbarn im Fächer
+    // Platz, den ein Wort quer zur Richtung t braucht (entlang des Fächerbogens)
+    const quer = (k, t) => k.w * Math.abs(Math.sin(t)) + k.h * Math.abs(Math.cos(t));
+    const grundAbstand = (k) => (ABSTAND[Math.min(k.e.ebene, 4)] || 44) +
+      (1 - wert(p, k.e)) * ABSTAND_LOSE;
+
     let mitte, bogen;
     if (!p.eltern) {
       // der aufgeklappte Oberbegriff steht in der Mitte: voller Kreis
@@ -310,9 +324,25 @@
       const gk = knoten.get(p.eltern.wort);
       const weg = gk ? Math.atan2(pk.y - gk.y, pk.x - gk.x) : 0;
       mitte = freieRichtung(pk, weg, new Set(kinder), n);
-      bogen = n > 12
-        ? Math.min(1.25 * Math.PI, n * 0.2)
-        : Math.min(1.2 * Math.PI, Math.max(1.0, n * 0.38));
+      // Fächer so breit, dass die Wörter nebeneinander passen statt sich zu stapeln
+      const ux = Math.cos(mitte), uy = Math.sin(mitte);
+      let platz = 0, radius = 0;
+      for (const k of kinder) {
+        platz += quer(k, mitte) + LUECKE;
+        radius += freiAbstand(pk, k, ux, uy, 0, 0) + grundAbstand(k);
+      }
+      platz /= ringe;
+      radius /= n;
+      const maxBogen = (n > 12 ? 1.25 : 1.2) * Math.PI;
+      bogen = Math.min(maxBogen, Math.max(0.9, platz / radius));
+      // Der Fächer darf sich nicht zurück zum Elternwort öffnen, sonst drängen sich
+      // die Wörter dort mit dem Elternzweig und Linien laufen unter fremden Wörtern.
+      const maxHalb = Math.PI - 0.9;
+      bogen = Math.min(bogen, 2 * maxHalb);
+      let abw = Math.atan2(Math.sin(mitte - weg), Math.cos(mitte - weg));
+      const erlaubt = maxHalb - bogen / 2;
+      if (Math.abs(abw) > erlaubt) abw = Math.sign(abw) * erlaubt;
+      mitte = weg + abw;
     }
 
     // Reihenfolge: bei vollem Kreis wie in den Daten, sonst engste in die Mitte
@@ -333,10 +363,16 @@
     reihe.forEach((k, i) => {
       const anteil = voll ? i / n : (i + 0.5) / n;
       k.winkel = mitte - (voll ? 0 : bogen / 2) + bogen * anteil;
-      // bei vielen Wörtern in zwei oder drei Ringen versetzt anordnen
-      const stufe = n > 12 ? (i % 3) * 34 : n > 6 && i % 2 ? 32 : 0;
-      k.abstand = (ABSTAND[Math.min(k.e.ebene, 4)] || 44) +
-        (1 - wert(p, k.e)) * ABSTAND_LOSE + stufe;
+    });
+    // Reicht der Bogen nicht (er ist nach oben begrenzt), rücken alle weiter nach außen
+    let platz = 0;
+    for (const k of reihe) platz += quer(k, k.winkel) + LUECKE;
+    const mindestRadius = platz / ringe / bogen;
+
+    reihe.forEach((k, i) => {
+      const stufe = ringe > 1 ? (i % ringe) * 42 : 0;
+      k.abstand = grundAbstand(k) + stufe;
+      k.mindestAbstand = mindestRadius + stufe;
       // Startpunkt leicht in Zielrichtung, damit sich der Fächer sauber öffnet
       if (k.el.classList.contains('neu')) {
         k.x = pk.x + Math.cos(k.winkel) * 6;
@@ -367,16 +403,21 @@
     tafelZeigen(e);
     zustandAktualisieren();
 
+    const neu = kette(e);
+    const gleich = neu.length === pfad.length && neu.every((x, i) => x === pfad[i]);
+    // Geht es nur tiefer (der bisherige Pfad bleibt erhalten), klappt es schnell auf.
+    const nurTiefer = pfad.every((x, i) => neu[i] === x);
+    const warten = !nurTiefer
+      ? KONFIG.wechselVerzoegerung
+      : KONFIG.aufklappVerzoegerung * (e.eltern ? 1 : 2);
+
     clearTimeout(aufklappTimer);
+    if (gleich) return;
     aufklappTimer = setTimeout(() => {
       if (hover !== e) return;
-      const neu = kette(e);
-      const gleich = neu.length === pfad.length && neu.every((x, i) => x === pfad[i]);
-      if (!gleich) {
-        pfad = neu;
-        synchronisieren();
-      }
-    }, KONFIG.aufklappVerzoegerung * (e.eltern ? 1 : 2));
+      pfad = neu;
+      synchronisieren();
+    }, warten);
   }
 
   function verlassen(e) {
@@ -570,8 +611,16 @@
       if (a1 > r1) return r1 - a1;
       return 0;
     };
-    const dx = noetig(x0, x1, links, rechts);
-    const dy = noetig(y0, y1, oben, unten);
+    let dx = noetig(x0, x1, links, rechts);
+    let dy = noetig(y0, y1, oben, unten);
+    // Passt der Zweig, gleitet das Netz zurück Richtung Mitte, aber nur so weit,
+    // dass der Zweig im Bild bleibt.
+    const zurueck = (v, a0, a1, r0, r1) => {
+      const schritt = -v * 0.6; // wird unten noch mit 0.05 multipliziert
+      return schritt < 0 ? Math.max(schritt, (r0 - a0) / 0.05) : Math.min(schritt, (r1 - a1) / 0.05);
+    };
+    if (dx === 0) dx = zurueck(verschiebung.x, x0, x1, links, rechts);
+    if (dy === 0) dy = zurueck(verschiebung.y, y0, y1, oben, unten);
     const alt = { ...verschiebung };
     verschiebung.x = Math.max(-W * 0.32, Math.min(W * 0.32, verschiebung.x + dx * 0.05));
     verschiebung.y = Math.max(-H * 0.32, Math.min(H * 0.32, verschiebung.y + dy * 0.05));
@@ -605,7 +654,7 @@
         tx = h.x; ty = h.y; kraft = 0.06;
       } else {
         const ux = Math.cos(k.winkel), uy = Math.sin(k.winkel);
-        const d = freiAbstand(p, k, ux, uy, 0, 0) + k.abstand;
+        const d = Math.max(freiAbstand(p, k, ux, uy, 0, 0) + k.abstand, k.mindestAbstand || 0);
         tx = p.x + ux * d; ty = p.y + uy * d; kraft = 0.07;
       }
       k.tx = tx; k.ty = ty;
