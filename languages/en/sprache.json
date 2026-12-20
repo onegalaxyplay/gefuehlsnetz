@@ -18,7 +18,7 @@
     "og_locale": "en_US",
     "og_titel": "Feelings Web – find the right word for a feeling",
     "og_beschreibung": "An interactive web of over 1,000 emotion words around joy, fear, sadness and anger.",
-    "basis_url": "",
+    "basis_url": "https://feelings.samuel.tools/",
     "vorschau_alt": "Feelings Web: the word Joy, surrounded by related emotion words",
     "buehne_label": "Web of emotion words",
     "kopf_maus": "Hover over a word to fan out more specific feelings. Click to pin it.",

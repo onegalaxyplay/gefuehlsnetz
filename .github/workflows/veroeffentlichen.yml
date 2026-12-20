@@ -1,6 +1,8 @@
-# Baut bei jedem Push auf main beide Sprachen (prüft dabei die Daten)
-# und veröffentlicht die deutsche Seite (dist/de) auf GitHub Pages.
-name: Deutsche Seite veröffentlichen
+# Baut bei jedem Push auf main beide Sprachen (prüft dabei die Daten) und veröffentlicht
+#   - die deutsche Seite (dist/de) auf GitHub Pages dieses Repositorys → emotionen.samuel.tools
+#   - die englische Seite (dist/en) im Repository onegalaxyplay/feelings-web → feelings.samuel.tools
+#     (Zugang über den Deploy-Key im Secret FEELINGS_DEPLOY_KEY, der nur dort schreiben darf)
+name: Seiten veröffentlichen
 
 on:
   push:
@@ -40,3 +42,37 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  englisch:
+    needs: bauen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Englische Seite bauen
+        run: python3 build.py en
+      - name: In feelings-web übertragen
+        env:
+          DEPLOY_KEY: ${{ secrets.FEELINGS_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes"
+          git clone git@github.com:onegalaxyplay/feelings-web.git ziel
+          cd ziel
+          git checkout -B main
+          # Inhalt komplett durch den neuen Build ersetzen (.git bleibt)
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a ../dist/en/. .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Englische Seite unverändert"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Build aus gefuehlsnetz@${GITHUB_SHA::7}"
+          git push origin main
