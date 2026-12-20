@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Vorlage: Platzhalter {{…}} füllt build.py aus languages/<sprache>/sprache.json -->
+<html lang="{{sprache}}">
+<head>
+  <meta charset="utf-8">
+  <title>{{titel}}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{beschreibung}}">
+  <meta name="author" content="{{autor}}">
+  <meta name="copyright" content="{{copyright}}">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+
+  <!-- Vorschau beim Teilen (Messenger, soziale Netzwerke) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{og_locale}}">
+  <meta property="og:site_name" content="{{titel}}">
+  <meta property="og:title" content="{{og_titel}}">
+  <meta property="og:description" content="{{og_beschreibung}}">
+{{og_adresse_html}}
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="buehne" aria-label="{{buehne_label}}">
+    <svg id="linien" aria-hidden="true"></svg>
+    <div id="knoten"></div>
+
+    <header class="kopf">
+      <h1>{{titel}}</h1>
+      <p class="nur-maus">{{kopf_maus}}</p>
+      <p class="nur-touch">{{kopf_touch}}</p>
+    </header>
+
+    <div class="legende" aria-label="{{legende_label}}">
+      <span class="legende-titel">{{legende_titel}}</span>
+      <span class="legende-eintrag"><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" data-wert="0.9"/></svg>{{legende_eng}}</span>
+      <span class="legende-eintrag"><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" data-wert="0.6"/></svg>{{legende_mittel}}</span>
+      <span class="legende-eintrag"><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" data-wert="0.3"/></svg>{{legende_lose}}</span>
+    </div>
+
+    <button id="zuruecksetzen" class="zuruecksetzen" type="button" title="{{einklappen_titel}}">{{einklappen}}</button>
+  </main>
+
+  <aside id="tafel-rahmen" class="infotafel">
+    <button id="leiste-griff" class="leiste-griff" type="button" aria-expanded="false"
+            aria-controls="infotafel" aria-label="{{griff_label}}"><span></span></button>
+    <div class="suche" role="search">
+      <svg class="suche-lupe" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <input id="suche" type="search" placeholder="{{suche_platzhalter}}" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="false" aria-controls="suche-liste" aria-autocomplete="list"
+             aria-label="{{suche_label}}">
+      <kbd class="suche-taste" title="{{suche_taste_titel}}">/</kbd>
+      <ul id="suche-liste" class="suche-liste" role="listbox" hidden></ul>
+    </div>
+    <div id="infotafel" class="tafel-inhalt" aria-live="polite"></div>
+    <section id="merkliste" class="merkliste" aria-label="{{merkliste_label}}" hidden></section>
+    <footer class="fusszeile"><span>{{copyright}}</span> <span>· {{rechte}}</span></footer>
+  </aside>
+
+  <div id="hinweis" class="hinweis" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

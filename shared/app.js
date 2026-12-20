@@ -31,12 +31,18 @@
   if (url.get('ebenen')) KONFIG.maxEbene = parseInt(url.get('ebenen'), 10) || null;
   if (url.get('oberbegriffe')) KONFIG.oberbegriffe = url.get('oberbegriffe').split(',').map((x) => x.trim());
 
-  const FARBEN = {
-    Freude: 'var(--freude)',
-    Angst: 'var(--angst)',
-    Trauer: 'var(--trauer)',
-    Wut: 'var(--wut)',
-  };
+  // Sprache: Oberflächentexte und Farben kommen aus languages/<sprache>/sprache.json
+  // (vom Build in data.js geschrieben). t('schluessel', { wort }) setzt Werte in {wort} ein.
+  const SPRACHE = window.SEITEN_SPRACHE || { texte: {}, farben: {} };
+  const text = (...a) => t(...a); // für Stellen, an denen „t“ schon eine Variable ist
+  function t(schluessel, werte = {}) {
+    const vorlage = SPRACHE.texte[schluessel];
+    if (vorlage == null) { console.warn('Text fehlt:', schluessel); return schluessel; }
+    return vorlage.replace(/\{(\w+)\}/g, (_, n) => (n in werte ? werte[n] : ''));
+  }
+  // Farbe je Oberbegriff, z. B. { "Freude": "freude" } → var(--freude)
+  const FARBEN = Object.fromEntries(
+    Object.entries(SPRACHE.farben || {}).map(([name, v]) => [name, `var(--${v})`]));
   const ERSATZFARBEN = ['#4f9a7a', '#b0679c', '#8a8a3a', '#3f8f9d'];
 
   // Abstände der Kinder zum Elternwort je Ebene des Kindes (in px, zusätzlich
@@ -98,7 +104,8 @@
     return k;
   }
 
-  const zahl = (w) => w.toLocaleString('de-DE', { maximumFractionDigits: 2 });
+  // Zahlen im Format der Sprache: 0,8 (de) bzw. 0.8 (en)
+  const zahl = (w) => w.toLocaleString(SPRACHE.sprache || 'de', { maximumFractionDigits: 2 });
 
   // Linienstil aus dem Verwandtschaftswert: eng = kräftig grau und deckend,
   // lose = hellgrau und halbtransparent
@@ -511,7 +518,7 @@
     clearTimeout(aufklappTimer);
     if (gehalten === e) {
       gehalten = null;
-      zeigeHinweis(`„${e.wort}“ gelöst`);
+      zeigeHinweis(t('hinweis_geloest', { wort: e.wort }));
     } else {
       gehalten = e;
       // Liegt das Wort schon im offenen Pfad, bleibt auch das Tiefere offen
@@ -519,7 +526,7 @@
         pfad = kette(e);
         synchronisieren();
       }
-      zeigeHinweis(`„${e.wort}“ festgehalten · nochmal klicken zum Lösen`);
+      zeigeHinweis(t('hinweis_festgehalten', { wort: e.wort }));
     }
     tafelWort = e;
     tafelZeigen(e);
@@ -578,7 +585,7 @@
       setTimeout(() => k.el.classList.remove('gefunden'), 1900);
     }
     leisteOeffnen(false);
-    if (!still && !beruehrung && !touchGeraet) zeigeHinweis(`„${e.wort}“ festgehalten · nochmal klicken zum Lösen`);
+    if (!still && !beruehrung && !touchGeraet) zeigeHinweis(t('hinweis_festgehalten', { wort: e.wort }));
   }
 
   // ---------------------------------------------------------------
@@ -614,7 +621,7 @@
     if (e) {
       if (e !== gehalten) springeZu(e, true);
     } else if (roh) {
-      zeigeHinweis(`„${roh}“ gibt es im Netz nicht`);
+      zeigeHinweis(t('hinweis_unbekannt', { wort: roh }));
       adresseAktualisieren();
     } else if (gehalten) {
       zuruecksetzen();
@@ -629,11 +636,11 @@
   function teilen(e) {
     const url = linkFuer(e);
     if (touchGeraet && navigator.share) {
-      navigator.share({ title: `${e.wort} – Gefühlsnetz`, text: `„${e.wort}“ im Gefühlsnetz`, url })
+      navigator.share({ title: t('teilen_titel', { wort: e.wort }), text: t('teilen_text', { wort: e.wort }), url })
         .catch(() => { /* abgebrochen */ });
       return;
     }
-    kopieren(url, `Link zu „${e.wort}“ kopiert`);
+    kopieren(url, t('link_kopiert', { wort: e.wort }));
   }
 
   function zuruecksetzen() {
@@ -666,7 +673,7 @@
     hinweisTimer = setTimeout(() => hinweis.classList.remove('zeigen'), knopfText ? 5000 : 1800);
   }
 
-  function kopieren(wort, meldung = `„${wort}“ kopiert`) {
+  function kopieren(wort, meldung = t('wort_kopiert', { wort })) {
     const fertig = () => zeigeHinweis(meldung);
     const ersatz = () => {
       const t = document.createElement('textarea');
@@ -1061,20 +1068,8 @@
     if (!e) {
       tafel.innerHTML = `
         <div class="tafel-leer">
-          <h2>So funktioniert’s</h2>
-          ${touchGeraet ? `
-          <p>Tippe einen Oberbegriff an. Darum herum erscheinen genauere Gefühlswörter.
-          Tippst du eines davon an, öffnet sich die nächste Ebene.</p>
-          <p>Linien verbinden verwandte Wörter: je kräftiger und dunkler, desto enger verwandt.</p>
-          <p>Tippst du ein gewähltes Wort noch einmal an, öffnen sich hier seine Details.</p>` : `
-          <p>Fahre mit der Maus über einen Oberbegriff. Darum herum erscheinen genauere Gefühlswörter.
-          Fährst du über eines davon, öffnet sich die nächste Ebene.</p>
-          <p>Linien verbinden verwandte Wörter: je kräftiger und dunkler, desto enger verwandt.</p>
-          <p>Ein Klick hält ein Wort fest: Es bleibt offen, auch wenn die Maus weiterwandert.
-          Hier in der Tafel kannst du es dann in Ruhe lesen, kopieren und dir merken.</p>
-          <p class="tasten-hilfe"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> wandern durchs Netz ·
-          <kbd>Enter</kbd> hält fest · <kbd>⌫</kbd> eine Ebene hoch · <kbd>M</kbd> merken ·
-          <kbd>/</kbd> suchen · <kbd>Esc</kbd> einklappen</p>`}
+          <h2>${t('hilfe_titel')}</h2>
+          ${touchGeraet ? t('hilfe_touch_html') : t('hilfe_maus_html')}
         </div>`;
       return;
     }
@@ -1091,47 +1086,47 @@
       const kn = knoten.get(wort);
       const sichtbar = kn && !kn.geht;
       return `<li class="${sichtbar ? '' : 'ausgeblendet'}" data-wort="${escapen(wort)}"
-          title="${sichtbar ? 'Zu diesem Wort springen' : 'Gerade nicht eingeblendet · klicken, um dorthin zu springen'}">
+          title="${sichtbar ? t('liste_springen') : t('liste_ausgeblendet')}">
           <span>${escapen(wort)}</span>
           <span class="balken"><span style="width:${Math.round(w * 100)}%"></span></span>
           <span class="zahl">${zahl(w)}</span>
         </li>`;
     }).join('');
     const genauer = e.kinder.length
-      ? `${e.kinder.length} genauere Wörter`
-      : 'keine weiteren Unterbegriffe';
+      ? t(e.kinder.length === 1 ? 'genauer_eins' : 'genauer_viele', { n: e.kinder.length })
+      : t('genauer_keine');
 
     const istGehalten = gehalten === e;
     const status = touchGeraet ? '' : istGehalten
       ? `<div class="tafel-status gehalten">
-           <span>Festgehalten</span>
-           <button type="button" class="tafel-knopf leise" data-aktion="loesen">Lösen</button>
+           <span>${t('status_festgehalten')}</span>
+           <button type="button" class="tafel-knopf leise" data-aktion="loesen">${t('knopf_loesen')}</button>
          </div>`
       : `<div class="tafel-status">${gehalten
-          ? `Festgehalten: <strong>${escapen(gehalten.wort)}</strong>`
-          : 'Klick auf das Wort hält es fest'}</div>`;
+          ? t('status_gehalten_html', { wort: escapen(gehalten.wort) })
+          : t('status_klick')}</div>`;
 
     tafel.innerHTML = `
       ${status}
-      <div class="tafel-kategorie">${escapen(e.oberbegriff)} · Ebene ${e.ebene}</div>
+      <div class="tafel-kategorie">${t('kategorie', { oberbegriff: escapen(e.oberbegriff), ebene: e.ebene })}</div>
       <div class="tafel-wort">${escapen(e.wort)}</div>
       <div class="tafel-pfad">${pfadHtml}<br>${genauer}</div>
       ${erklaerungHtml(e)}
       <div class="tafel-knoepfe">
-        <button type="button" class="tafel-knopf" data-aktion="kopieren">Wort kopieren</button>
-        <button type="button" class="tafel-knopf" data-aktion="teilen">Link teilen</button>
+        <button type="button" class="tafel-knopf" data-aktion="kopieren">${t('knopf_kopieren')}</button>
+        <button type="button" class="tafel-knopf" data-aktion="teilen">${t('knopf_teilen')}</button>
         <button type="button" class="tafel-knopf merken${merkliste.includes(e.wort) ? ' an' : ''}" data-aktion="merken"
-                aria-pressed="${merkliste.includes(e.wort)}">${merkliste.includes(e.wort) ? '★ Gemerkt' : '☆ Merken'}</button>
+                aria-pressed="${merkliste.includes(e.wort)}">${merkliste.includes(e.wort) ? t('knopf_gemerkt') : t('knopf_merken')}</button>
       </div>
-      <div class="tafel-abschnitt">Verwandte Wörter (${verwandte.length})</div>
-      <ul class="verwandte-liste">${zeilen || '<li class="ausgeblendet">keine</li>'}</ul>
-      <div class="tafel-fuss">Hellgraue Wörter sind gerade nicht eingeblendet. Ein Klick auf ein Wort in der Liste springt dorthin.</div>`;
+      <div class="tafel-abschnitt">${t('verwandte_titel', { n: verwandte.length })}</div>
+      <ul class="verwandte-liste">${zeilen || `<li class="ausgeblendet">${t('verwandte_keine')}</li>`}</ul>
+      <div class="tafel-fuss">${t('tafel_fuss')}</div>`;
   }
 
   // ---------------------------------------------------------------
   // Merkliste: Wörter beim Stöbern sammeln, bleibt im Browser gespeichert
   // ---------------------------------------------------------------
-  const MERK_SCHLUESSEL = 'gefuehlsnetz-merkliste';
+  const MERK_SCHLUESSEL = SPRACHE.speicher_schluessel || 'gefuehlsnetz-merkliste';
   let merkliste = [];
   try {
     const roh = JSON.parse(localStorage.getItem(MERK_SCHLUESSEL) || '[]');
@@ -1149,7 +1144,7 @@
     merklisteSpeichern();
     merklisteZeigen();
     if (tafelWort) tafelZeigen(tafelWort);
-    zeigeHinweis(i >= 0 ? `„${e.wort}“ aus der Merkliste entfernt` : `„${e.wort}“ gemerkt`);
+    zeigeHinweis(t(i >= 0 ? 'merk_entfernt' : 'merk_gemerkt', { wort: e.wort }));
   }
 
   function merklisteZeigen() {
@@ -1162,16 +1157,16 @@
     const chips = merkliste.map((w) => {
       const e = woerter.get(w);
       return `<li style="--farbe:${e.farbe}">
-          <button type="button" class="merk-wort" data-wort="${escapen(w)}" title="Zu „${escapen(w)}“ springen">${escapen(w)}</button>
-          <button type="button" class="merk-weg" data-weg="${escapen(w)}" aria-label="„${escapen(w)}“ entfernen">×</button>
+          <button type="button" class="merk-wort" data-wort="${escapen(w)}" title="${t('merk_springen', { wort: escapen(w) })}">${escapen(w)}</button>
+          <button type="button" class="merk-weg" data-weg="${escapen(w)}" aria-label="${t('merk_entfernen', { wort: escapen(w) })}">×</button>
         </li>`;
     }).join('');
     merkRahmen.innerHTML = `
       <div class="merk-kopf">
-        <span>Merkliste <span class="merk-zahl">${merkliste.length}</span></span>
+        <span>${t('merk_titel')} <span class="merk-zahl">${merkliste.length}</span></span>
         <span class="merk-aktionen">
-          <button type="button" class="tafel-knopf leise" data-merk="kopieren" title="Alle Wörter kopieren">Kopieren</button>
-          <button type="button" class="tafel-knopf leise" data-merk="leeren">Leeren</button>
+          <button type="button" class="tafel-knopf leise" data-merk="kopieren" title="${t('merk_kopieren_titel')}">${t('merk_kopieren')}</button>
+          <button type="button" class="tafel-knopf leise" data-merk="leeren">${t('merk_leeren')}</button>
         </span>
       </div>
       <ul class="merk-liste">${chips}</ul>`;
@@ -1188,14 +1183,14 @@
       const aktion = ev.target.closest('[data-merk]');
       if (!aktion) return;
       if (aktion.dataset.merk === 'kopieren') {
-        kopieren(merkliste.join(', '), `${merkliste.length} ${merkliste.length === 1 ? 'Wort' : 'Wörter'} kopiert`);
+        kopieren(merkliste.join(', '), t(merkliste.length === 1 ? 'merk_kopiert_eins' : 'merk_kopiert_viele', { n: merkliste.length }));
       } else if (aktion.dataset.merk === 'leeren') {
         const vorher = merkliste.slice();
         merkliste = [];
         merklisteSpeichern();
         merklisteZeigen();
         if (tafelWort) tafelZeigen(tafelWort);
-        zeigeHinweis('Merkliste geleert', 'Rückgängig', () => {
+        zeigeHinweis(t('merk_geleert'), t('rueckgaengig'), () => {
           merkliste = vorher; merklisteSpeichern(); merklisteZeigen();
           if (tafelWort) tafelZeigen(tafelWort);
         });
@@ -1259,15 +1254,11 @@
       '$1<em>$2</em>');
     return `<div class="tafel-erklaerung">
         ${x.bedeutung ? `<p class="tafel-bedeutung">${escapen(x.bedeutung)}</p>` : ''}
-        ${x.beispiel ? `<p class="tafel-beispiel">„${beispiel}“</p>` : ''}
+        ${x.beispiel ? `<p class="tafel-beispiel">${t('zitat', { text: beispiel })}</p>` : ''}
       </div>
       ${x.hilfe ? `<div class="tafel-hilfe">
         <p>${escapen(x.hilfe)}</p>
-        <p class="tafel-hilfe-wege">
-          <a href="tel:08001110111">0800 111 0 111</a> ·
-          <a href="tel:08001110222">0800 111 0 222</a> ·
-          <a href="https://online.telefonseelsorge.de" target="_blank" rel="noopener">Chat und Mail</a>
-        </p>
+        ${t('hilfe_wege_html') ? `<p class="tafel-hilfe-wege">${t('hilfe_wege_html')}</p>` : ''}
       </div>` : ''}`;
   }
 
@@ -1317,15 +1308,15 @@
     treffer = liste;
     markiert = 0;
     if (!liste.length) {
-      sucheListe.innerHTML = '<li class="leer">Kein passendes Wort gefunden</li>';
+      sucheListe.innerHTML = `<li class="leer">${t('suche_leer')}</li>`;
     } else {
       sucheListe.innerHTML = liste.map((t, i) => {
         const vor = escapen(t.text.slice(0, t.pos));
         const mitte = escapen(t.text.slice(t.pos, t.pos + t.laenge));
         const nach = escapen(t.text.slice(t.pos + t.laenge));
         const ort = t.e.ebene === 1
-          ? (t.text === t.e.oberbegriff ? `Oberbegriff · ${escapen(t.e.wort)}` : 'Oberbegriff')
-          : `${escapen(t.e.oberbegriff)} · Ebene ${t.e.ebene}`;
+          ? (t.text === t.e.oberbegriff ? text('suche_oberbegriff_wort', { wort: escapen(t.e.wort) }) : text('suche_oberbegriff'))
+          : text('kategorie', { oberbegriff: escapen(t.e.oberbegriff), ebene: t.e.ebene });
         return `<li role="option" id="treffer-${i}" data-i="${i}" style="--farbe:${t.e.farbe}">
             <span class="treffer-wort">${vor}<mark>${mitte}</mark>${nach}</span>
             <span class="treffer-ort">${ort}</span>
@@ -1450,7 +1441,7 @@
 
   function start() {
     if (!window.EMOTIONEN_DATEN) {
-      tafel.innerHTML = '<div class="tafel-leer"><h2>Keine Daten</h2><p>data.js fehlt. Bitte <code>python3 daten_aktualisieren.py</code> ausführen.</p></div>';
+      tafel.innerHTML = '<div class="tafel-leer"><h2>Keine Daten · No data</h2><p>data.js fehlt / is missing: <code>npm run build</code></p></div>';
       return;
     }
     datenEinlesen(window.EMOTIONEN_DATEN);

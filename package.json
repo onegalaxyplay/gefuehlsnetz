@@ -1,0 +1,10 @@
+{
+  "name": "gefuehlsnetz",
+  "private": true,
+  "description": "Gefühlsnetz / Feelings Web – zwei Websites (de, en) aus einem gemeinsamen Code",
+  "scripts": {
+    "build": "python3 build.py",
+    "build:de": "python3 build.py de",
+    "build:en": "python3 build.py en"
+  }
+}
