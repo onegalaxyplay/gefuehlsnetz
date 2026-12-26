@@ -2729,6 +2729,1370 @@
     "unwillig": {
       "bedeutung": "Man hat keine Lust auf etwas und zeigt es.",
       "beispiel": "Unwillig schüttelte sie den Kopf."
+    },
+    "glückselig": {
+      "bedeutung": "Vollkommen glücklich, als gäbe es nichts mehr zu wünschen; leicht gehoben.",
+      "beispiel": "Glückselig hielt sie ihr neugeborenes Kind im Arm."
+    },
+    "beseligt": {
+      "bedeutung": "Von einem stillen, tiefen Glück erfüllt; gehoben und selten.",
+      "beispiel": "Beseligt lauschte er den letzten Tönen der Geige."
+    },
+    "beseelt": {
+      "bedeutung": "Innerlich erfüllt von etwas, das Kraft und Leben gibt; gehoben.",
+      "beispiel": "Beseelt von der Idee, arbeitete sie die ganze Nacht."
+    },
+    "verklärt": {
+      "bedeutung": "Man strahlt vor Glück und sieht alles schöner, als es ist.",
+      "beispiel": "Mit verklärtem Blick erzählte er von seiner Jugend."
+    },
+    "entrückt": {
+      "bedeutung": "In Gedanken weit weg von der Wirklichkeit, wie in einer anderen Welt; gehoben.",
+      "beispiel": "Entrückt saß sie im Konzert und hörte nur noch die Musik."
+    },
+    "wonnevoll": {
+      "bedeutung": "Voller Genuss und Glück; gehoben, heute oft scherzhaft.",
+      "beispiel": "Mit einem wonnevollen Seufzer sank er in die Badewanne."
+    },
+    "wonnig": {
+      "bedeutung": "Zum Dahinschmelzen süß und behaglich; meist über Babys, etwas altmodisch.",
+      "beispiel": "Das Baby gähnte wonnig in seinem Körbchen."
+    },
+    "überselig": {
+      "bedeutung": "So glücklich, dass es kaum noch zu steigern ist; gehoben.",
+      "beispiel": "Überselig fiel sie ihm nach dem Antrag um den Hals."
+    },
+    "freudestrahlend": {
+      "bedeutung": "Das ganze Gesicht leuchtet vor Freude.",
+      "beispiel": "Freudestrahlend zeigte er uns sein Zeugnis."
+    },
+    "glückstrahlend": {
+      "bedeutung": "Man sieht einem das Glück sofort an.",
+      "beispiel": "Glückstrahlend kam das Paar aus dem Standesamt."
+    },
+    "strahlend": {
+      "bedeutung": "Man lacht über das ganze Gesicht.",
+      "beispiel": "Strahlend nahm sie den Pokal entgegen."
+    },
+    "freudetrunken": {
+      "bedeutung": "Vor Freude wie berauscht; gehoben.",
+      "beispiel": "Freudetrunken lagen sich die Fans in den Armen."
+    },
+    "glückstrunken": {
+      "bedeutung": "Vom eigenen Glück wie berauscht; gehoben.",
+      "beispiel": "Glückstrunken tanzten sie durch die leeren Straßen."
+    },
+    "himmelhochjauchzend": {
+      "bedeutung": "In überschwänglicher Hochstimmung, die schnell kippen kann; nach einem Goethe-Zitat.",
+      "beispiel": "Gestern war er himmelhochjauchzend, heute will er niemanden sehen."
+    },
+    "erfreut": {
+      "bedeutung": "Man freut sich über etwas Bestimmtes; höflich und eher maßvoll.",
+      "beispiel": "Über den unerwarteten Besuch war sie sichtlich erfreut."
+    },
+    "hocherfreut": {
+      "bedeutung": "Man freut sich sehr; klingt förmlich oder leicht feierlich.",
+      "beispiel": "Die hocherfreuten Großeltern verschickten sofort Fotos."
+    },
+    "beschwingt": {
+      "bedeutung": "Leicht und voller Schwung, als würde man gleich lostanzen.",
+      "beispiel": "Beschwingt ging sie nach dem Konzert nach Hause."
+    },
+    "beflügelt": {
+      "bedeutung": "Etwas Schönes gibt einem Kraft und lässt vieles leichter gelingen.",
+      "beispiel": "Vom Lob der Lehrerin beflügelt, schrieb er gleich die nächste Geschichte."
+    },
+    "sorglos": {
+      "bedeutung": "Man macht sich keine Gedanken über Schwieriges; manchmal auch leichtsinnig.",
+      "beispiel": "Als Kinder spielten wir sorglos am Fluss."
+    },
+    "sorgenfrei": {
+      "bedeutung": "Es gibt gerade nichts, was einen bedrückt, oft auch finanziell.",
+      "beispiel": "Mit der Rente können die beiden sorgenfrei leben."
+    },
+    "unbekümmert": {
+      "bedeutung": "Man lässt sich nicht von Bedenken bremsen.",
+      "beispiel": "Unbekümmert sprang sie als Erste ins kalte Wasser."
+    },
+    "leichtherzig": {
+      "bedeutung": "Man nimmt das Leben nicht schwer und ist frohen Mutes; eher selten.",
+      "beispiel": "Leichtherzig packte er seinen Rucksack und zog los."
+    },
+    "froh": {
+      "bedeutung": "Man freut sich still über etwas, oft mit etwas Erleichterung.",
+      "beispiel": "Ich bin froh, dass du gut angekommen bist."
+    },
+    "frohgemut": {
+      "bedeutung": "Guter Dinge und voller Zuversicht; gehoben.",
+      "beispiel": "Frohgemut machten sich die Wanderer auf den Weg."
+    },
+    "wohlgemut": {
+      "bedeutung": "Guten Mutes und ohne Sorge; gehoben und leicht altmodisch.",
+      "beispiel": "Wohlgemut trat er seine Reise an."
+    },
+    "frohsinnig": {
+      "bedeutung": "Von Natur aus heiter; veraltend.",
+      "beispiel": "Mein Großvater war ein frohsinniger Mensch, der viel sang."
+    },
+    "frohgestimmt": {
+      "bedeutung": "In guter, heller Stimmung; leicht gehoben.",
+      "beispiel": "Frohgestimmt versammelten sich die Gäste im Garten."
+    },
+    "gutgelaunt": {
+      "bedeutung": "In guter Stimmung; das neutrale Alltagswort.",
+      "beispiel": "Gutgelaunt pfiff er beim Abwaschen vor sich hin."
+    },
+    "wohlgelaunt": {
+      "bedeutung": "In angenehmer Stimmung; klingt gewählter und etwas altmodisch.",
+      "beispiel": "Wohlgelaunt begrüßte der Wirt jeden Gast mit Handschlag."
+    },
+    "aufgeräumt": {
+      "bedeutung": "In gelöster, umgänglicher Stimmung; leicht gehoben.",
+      "beispiel": "Beim Essen war der sonst so ernste Chef richtig aufgeräumt."
+    },
+    "munter": {
+      "bedeutung": "Wach, lebhaft und guter Dinge.",
+      "beispiel": "Nach dem Mittagsschlaf war die Kleine wieder munter."
+    },
+    "putzmunter": {
+      "bedeutung": "Hellwach und voller Energie; umgangssprachlich.",
+      "beispiel": "Um Mitternacht waren die Kinder noch putzmunter."
+    },
+    "quicklebendig": {
+      "bedeutung": "Voller Leben und ständig in Bewegung, oft trotz Alter oder Krankheit.",
+      "beispiel": "Mit neunzig ist die alte Dame noch quicklebendig."
+    },
+    "lebhaft": {
+      "bedeutung": "Voller Bewegung und Ausdruck, nie lange still.",
+      "beispiel": "Beim Abendessen erzählte er lebhaft von seiner Reise."
+    },
+    "quietschvergnügt": {
+      "bedeutung": "Rundum lustig und zufrieden, wie ein spielendes Kind; umgangssprachlich.",
+      "beispiel": "Quietschvergnügt planschten die Kinder im Becken."
+    },
+    "kreuzfidel": {
+      "bedeutung": "Sehr lustig und guter Dinge; umgangssprachlich und etwas altmodisch.",
+      "beispiel": "Kreuzfidel saß die Runde bis spät in die Nacht zusammen."
+    },
+    "fidel": {
+      "bedeutung": "Lustig und gut aufgelegt; umgangssprachlich, oft über ältere Leute.",
+      "beispiel": "Unser Nachbar ist ein fideler alter Herr."
+    },
+    "sonnig": {
+      "bedeutung": "Von heller, warmer Wesensart, die andere ansteckt.",
+      "beispiel": "Mit ihrem sonnigen Gemüt bringt sie jeden zum Lächeln."
+    },
+    "lebensfroh": {
+      "bedeutung": "Man hat grundsätzlich Freude am Dasein.",
+      "beispiel": "Trotz ihrer Krankheit blieb sie ein lebensfroher Mensch."
+    },
+    "lebenslustig": {
+      "bedeutung": "Man will das Leben genießen und viel erleben.",
+      "beispiel": "Die lebenslustige Witwe lernte mit siebzig Tango."
+    },
+    "unternehmungslustig": {
+      "bedeutung": "Man hat Lust, etwas zu machen und rauszugehen.",
+      "beispiel": "Am Samstag waren wir alle unternehmungslustig und fuhren ans Meer."
+    },
+    "abenteuerlustig": {
+      "bedeutung": "Man sucht das Neue und Aufregende, auch wenn es riskant ist.",
+      "beispiel": "Abenteuerlustig buchte sie nur den Hinflug."
+    },
+    "lebenshungrig": {
+      "bedeutung": "Man will möglichst viel vom Leben haben, oft nach einer Zeit des Verzichts.",
+      "beispiel": "Nach der langen Genesung war er lebenshungrig wie nie."
+    },
+    "lustig": {
+      "bedeutung": "Zu Späßen aufgelegt; auch für Dinge, über die man lacht.",
+      "beispiel": "Auf der Feier ging es laut und lustig zu."
+    },
+    "amüsiert": {
+      "bedeutung": "Man findet etwas unterhaltsam und lächelt darüber.",
+      "beispiel": "Amüsiert beobachtete sie die beiden Dackel im Park."
+    },
+    "belustigt": {
+      "bedeutung": "Etwas bringt einen zum Schmunzeln, manchmal mit leichtem Spott.",
+      "beispiel": "Belustigt hörte er sich ihre Ausreden an."
+    },
+    "erheitert": {
+      "bedeutung": "Etwas hat einem die Stimmung aufgehellt; eher schriftsprachlich.",
+      "beispiel": "Von dem Versprecher erheitert, fing der ganze Saal an zu lachen."
+    },
+    "schmunzelnd": {
+      "bedeutung": "Man lächelt still in sich hinein.",
+      "beispiel": "Schmunzelnd las sie seinen alten Liebesbrief."
+    },
+    "neckisch": {
+      "bedeutung": "Man zieht jemanden spielerisch auf, oft auch ein wenig flirtend.",
+      "beispiel": "Neckisch zwinkerte sie ihm über den Tisch zu."
+    },
+    "schelmisch": {
+      "bedeutung": "Man hat einen kleinen Streich im Sinn, und das sieht man.",
+      "beispiel": "Mit schelmischem Grinsen versteckte er Omas Brille."
+    },
+    "verschmitzt": {
+      "bedeutung": "Man lächelt pfiffig, als wüsste man etwas, das die anderen nicht wissen.",
+      "beispiel": "Der alte Fischer lächelte verschmitzt und schwieg."
+    },
+    "spitzbübisch": {
+      "bedeutung": "Frech und liebenswert zugleich, wie ein Junge, der etwas angestellt hat.",
+      "beispiel": "Sein spitzbübisches Lachen machte jede Strafe unmöglich."
+    },
+    "verspielt": {
+      "bedeutung": "Man hat Lust zu spielen und nimmt nicht alles ernst.",
+      "beispiel": "Der verspielte Welpe jagte jedem Blatt hinterher."
+    },
+    "launig": {
+      "bedeutung": "Witzig und gut aufgelegt, besonders beim Reden; etwas altmodisch.",
+      "beispiel": "Der Brautvater hielt eine launige Rede."
+    },
+    "übermütig": {
+      "bedeutung": "Vor lauter Freude wird man leichtsinnig.",
+      "beispiel": "Übermütig balancierte er auf der Mauer und fiel prompt herunter."
+    },
+    "unbändig": {
+      "bedeutung": "So stark, dass es sich nicht zügeln lässt.",
+      "beispiel": "Ihre Freude über den Sieg war unbändig."
+    },
+    "wild": {
+      "bedeutung": "Ungestüm und ohne Regeln, man tobt sich aus.",
+      "beispiel": "Die Kinder tanzten wild durchs Wohnzimmer."
+    },
+    "aufgedreht": {
+      "bedeutung": "Voller Energie und kaum zur Ruhe zu bringen.",
+      "beispiel": "Vor dem Geburtstag war sie so aufgedreht, dass sie nicht schlafen konnte."
+    },
+    "überdreht": {
+      "bedeutung": "Zu lebhaft, oft schon vor Müdigkeit; für andere anstrengend.",
+      "beispiel": "Nach dem langen Tag waren die Kinder völlig überdreht."
+    },
+    "aufgekratzt": {
+      "bedeutung": "Auffallend gut gelaunt und redselig; umgangssprachlich.",
+      "beispiel": "Aufgekratzt kam er von seinem ersten Date zurück."
+    },
+    "quirlig": {
+      "bedeutung": "Ständig in Bewegung, flink und lebendig.",
+      "beispiel": "Die quirlige Verkäuferin bediente drei Kunden gleichzeitig."
+    },
+    "jauchzend": {
+      "bedeutung": "Man stößt vor Freude helle Rufe aus.",
+      "beispiel": "Jauchzend sauste das Mädchen die Rutsche hinunter."
+    },
+    "jubelnd": {
+      "bedeutung": "Man zeigt seine Freude laut, oft gemeinsam mit anderen.",
+      "beispiel": "Jubelnd rannten die Spielerinnen aufeinander zu."
+    },
+    "albern": {
+      "bedeutung": "Man macht Unsinn und lacht über Kleinigkeiten.",
+      "beispiel": "Spät am Abend wurden wir richtig albern."
+    },
+    "kindisch": {
+      "bedeutung": "Man benimmt sich unreif; meist abwertend.",
+      "beispiel": "Es war kindisch, aber wir warfen trotzdem mit Schneebällen."
+    },
+    "kichernd": {
+      "bedeutung": "Man lacht leise und hoch, oft hinter vorgehaltener Hand.",
+      "beispiel": "Kichernd steckten die Mädchen die Köpfe zusammen."
+    },
+    "euphorisiert": {
+      "bedeutung": "Durch etwas in ein starkes Hochgefühl versetzt; bildungssprachlich.",
+      "beispiel": "Vom Applaus euphorisiert, spielte die Band drei Zugaben."
+    },
+    "ekstatisch": {
+      "bedeutung": "Außer sich vor Hingabe oder Freude, wie in Trance.",
+      "beispiel": "Ekstatisch tanzte die Menge bis zum Morgen."
+    },
+    "rauschhaft": {
+      "bedeutung": "Wie in einem Rausch, in dem man Zeit und Maß vergisst.",
+      "beispiel": "Sie erlebten einen rauschhaften Sommer."
+    },
+    "berauscht": {
+      "bedeutung": "Von einem Erlebnis überwältigt, wie nach zu viel Wein.",
+      "beispiel": "Berauscht vom Erfolg, plante er schon das nächste Projekt."
+    },
+    "trunken": {
+      "bedeutung": "Von einem Gefühl ganz erfüllt und nicht mehr nüchtern im Denken; gehoben.",
+      "beispiel": "Trunken vor Glück liefen sie durch den Regen."
+    },
+    "entfesselt": {
+      "bedeutung": "Alle Hemmungen sind gefallen, man gibt alles.",
+      "beispiel": "In der zweiten Halbzeit spielte die Mannschaft wie entfesselt."
+    },
+    "überschwänglich": {
+      "bedeutung": "Man zeigt seine Freude oder sein Lob beinahe übertrieben.",
+      "beispiel": "Überschwänglich bedankte sie sich für die Blumen."
+    },
+    "exaltiert": {
+      "bedeutung": "Übertrieben aufgeregt und theatralisch; bildungssprachlich, oft abwertend.",
+      "beispiel": "Der exaltierte Regisseur fuchtelte mit beiden Armen."
+    },
+    "aufgeputscht": {
+      "bedeutung": "Künstlich hochgetrieben und wach, etwa durch Kaffee oder Stimmung.",
+      "beispiel": "Von vier Tassen Kaffee aufgeputscht, putzte er nachts die Küche."
+    },
+    "elektrisiert": {
+      "bedeutung": "Plötzlich hellwach und begeistert, wie von Strom durchzuckt.",
+      "beispiel": "Als ihr Name fiel, war sie wie elektrisiert."
+    },
+    "eifrig": {
+      "bedeutung": "Mit viel Fleiß und Lust bei der Sache.",
+      "beispiel": "Eifrig meldete sich der Junge bei jeder Frage."
+    },
+    "passioniert": {
+      "bedeutung": "Man betreibt etwas mit großer Hingabe; meist über Hobbys.",
+      "beispiel": "Als passionierter Angler steht er um vier Uhr auf."
+    },
+    "leidenschaftlich": {
+      "bedeutung": "Mit starkem Gefühl und vollem Einsatz.",
+      "beispiel": "Leidenschaftlich verteidigte sie ihre Idee."
+    },
+    "entflammt": {
+      "bedeutung": "Plötzlich begeistert oder verliebt; gehoben.",
+      "beispiel": "Schon nach der ersten Stunde war er für das Klettern entflammt."
+    },
+    "glühend": {
+      "bedeutung": "Mit größter innerer Hitze für jemanden oder etwas eingenommen.",
+      "beispiel": "Sie ist eine glühende Verehrerin von Mozart."
+    },
+    "inbrünstig": {
+      "bedeutung": "Mit ganzer Seele und tiefem Ernst, etwa beim Beten oder Singen.",
+      "beispiel": "Inbrünstig sang der ganze Saal die letzte Strophe mit."
+    },
+    "feurig": {
+      "bedeutung": "Voller Glut und Temperament.",
+      "beispiel": "Mit einer feurigen Rede riss sie alle mit."
+    },
+    "temperamentvoll": {
+      "bedeutung": "Lebhaft und gefühlsstark, man zeigt offen, was man empfindet.",
+      "beispiel": "Die temperamentvolle Köchin redet mit Händen und Füßen."
+    },
+    "schwärmerisch": {
+      "bedeutung": "Man verehrt etwas gefühlvoll und sieht nur das Schöne daran.",
+      "beispiel": "Schwärmerisch erzählte er von seiner Zeit in Paris."
+    },
+    "verzückt": {
+      "bedeutung": "Vor Begeisterung über etwas Schönes ganz hin und weg, fast wie im Traum.",
+      "beispiel": "Verzückt betrachteten sie das schlafende Kätzchen."
+    },
+    "hingerissen": {
+      "bedeutung": "So begeistert, dass man sich nicht wehren kann.",
+      "beispiel": "Von ihrer Stimme war das Publikum hingerissen."
+    },
+    "bezaubert": {
+      "bedeutung": "Vom Charme einer Person oder Sache gewonnen.",
+      "beispiel": "Bezaubert von der kleinen Stadt, blieben wir drei Tage länger."
+    },
+    "verzaubert": {
+      "bedeutung": "Wie durch Magie in eine andere Stimmung versetzt.",
+      "beispiel": "Verzaubert schauten die Kinder in die Lichter am Baum."
+    },
+    "angetan": {
+      "bedeutung": "Man findet jemanden oder etwas sympathisch; eher zurückhaltend.",
+      "beispiel": "Von dem Vorschlag war die Chefin sehr angetan."
+    },
+    "betört": {
+      "bedeutung": "Durch Reiz oder Schönheit um den klaren Verstand gebracht; gehoben.",
+      "beispiel": "Betört vom Duft der Rosen, blieb sie stehen."
+    },
+    "bezirzt": {
+      "bedeutung": "Mit Charme um den Finger gewickelt; umgangssprachlich, oft scherzhaft.",
+      "beispiel": "Von ihrem Lächeln bezirzt, trug er ihr alle Koffer hoch."
+    },
+    "überwältigt": {
+      "bedeutung": "Ein Eindruck ist so stark, dass man ihn kaum fassen kann.",
+      "beispiel": "Überwältigt stand er vor dem Bergpanorama."
+    },
+    "wohlig": {
+      "bedeutung": "Angenehm warm und entspannt im ganzen Körper.",
+      "beispiel": "Unter der Decke breitete sich eine wohlige Wärme aus."
+    },
+    "gemütlich": {
+      "bedeutung": "Entspannt und ohne Eile, in angenehmer Umgebung.",
+      "beispiel": "Am Sonntag frühstücken wir immer ganz gemütlich."
+    },
+    "wohl": {
+      "bedeutung": "Es geht einem gut, körperlich und seelisch.",
+      "beispiel": "Bei euch fühle ich mich immer wohl."
+    },
+    "pudelwohl": {
+      "bedeutung": "Rundum gut und zufrieden; umgangssprachlich.",
+      "beispiel": "In der neuen Wohnung fühlt sie sich pudelwohl."
+    },
+    "genießerisch": {
+      "bedeutung": "Man kostet etwas ganz bewusst aus.",
+      "beispiel": "Genießerisch schloss er beim ersten Bissen die Augen."
+    },
+    "genüsslich": {
+      "bedeutung": "Man tut etwas langsam und mit sichtlichem Vergnügen, manchmal boshaft.",
+      "beispiel": "Genüsslich löffelte sie ihr Eis."
+    },
+    "sinnenfroh": {
+      "bedeutung": "Man genießt, was es zu schmecken, fühlen und sehen gibt; gehoben.",
+      "beispiel": "Der Maler war ein sinnenfroher Mensch, der gutes Essen liebte."
+    },
+    "ausgefüllt": {
+      "bedeutung": "Man hat genug Sinnvolles zu tun und vermisst nichts.",
+      "beispiel": "Mit Garten und Enkeln ist sie völlig ausgefüllt."
+    },
+    "sinnerfüllt": {
+      "bedeutung": "Man weiß, wofür man etwas tut.",
+      "beispiel": "Seit er im Hospiz arbeitet, erlebt er seine Tage als sinnerfüllt."
+    },
+    "befriedigt": {
+      "bedeutung": "Ein Wunsch oder Bedürfnis ist gestillt.",
+      "beispiel": "Befriedigt betrachtete sie das fertige Regal."
+    },
+    "zufriedengestellt": {
+      "bedeutung": "Man hat bekommen, was man verlangt hat; eher sachlich.",
+      "beispiel": "Mit dem Umtausch war der Kunde zufriedengestellt."
+    },
+    "gesättigt": {
+      "bedeutung": "Man hat genug bekommen, nicht nur beim Essen; eher sachlich.",
+      "beispiel": "Gesättigt lehnten sich die Gäste zurück."
+    },
+    "satt": {
+      "bedeutung": "Man hat genug; über Gefühle oft schon im Sinn von zu viel.",
+      "beispiel": "Nach dem dritten Teller war ich endlich satt."
+    },
+    "saturiert": {
+      "bedeutung": "Man hat alles erreicht und strengt sich nicht mehr an; bildungssprachlich, abwertend.",
+      "beispiel": "Die saturierte Firma verschlief jede Neuerung."
+    },
+    "selbstzufrieden": {
+      "bedeutung": "Man ist mit sich im Reinen, oft ein wenig zu sehr; meist abwertend.",
+      "beispiel": "Selbstzufrieden strich er sich über den Bauch."
+    },
+    "wunschlos": {
+      "bedeutung": "Es fehlt einem gerade an nichts; meist mit dem Wort glücklich verbunden.",
+      "beispiel": "Mit einem Buch am See bin ich wunschlos glücklich."
+    },
+    "entspannt": {
+      "bedeutung": "Körper und Kopf sind frei von Druck.",
+      "beispiel": "Nach der Massage war sie herrlich entspannt."
+    },
+    "locker": {
+      "bedeutung": "Man sieht die Dinge nicht so eng.",
+      "beispiel": "Mein Lehrer nahm die Verspätung ganz locker."
+    },
+    "ungezwungen": {
+      "bedeutung": "Man gibt sich natürlich, ohne auf Förmlichkeiten zu achten.",
+      "beispiel": "Beim Grillen unterhielten sich alle ungezwungen."
+    },
+    "zwanglos": {
+      "bedeutung": "Ohne feste Regeln oder Verpflichtungen; meist über Treffen.",
+      "beispiel": "Wir treffen uns einmal im Monat zwanglos im Café."
+    },
+    "lässig": {
+      "bedeutung": "Man wirkt entspannt und kümmert sich nicht um die Wirkung.",
+      "beispiel": "Lässig lehnte er am Türrahmen."
+    },
+    "cool": {
+      "bedeutung": "Man bleibt ruhig und souverän; umgangssprachlich.",
+      "beispiel": "Trotz der Panne blieb die Moderatorin cool."
+    },
+    "gelöst": {
+      "bedeutung": "Die Anspannung ist abgefallen, man ist frei und heiter.",
+      "beispiel": "Nach der Prüfung war die Stimmung gelöst."
+    },
+    "tiefenentspannt": {
+      "bedeutung": "Durch nichts aus der Ruhe zu bringen; oft scherzhaft.",
+      "beispiel": "Tiefenentspannt lag der Kater mitten im Trubel."
+    },
+    "seelenruhig": {
+      "bedeutung": "Ganz gelassen, obwohl andere längst nervös wären.",
+      "beispiel": "Der Zug fuhr gleich ab, und er kaufte seelenruhig noch eine Brezel."
+    },
+    "still": {
+      "bedeutung": "Man redet wenig und ist ganz bei sich.",
+      "beispiel": "Still saßen sie nebeneinander und schauten aufs Meer."
+    },
+    "besinnlich": {
+      "bedeutung": "Man kommt zur Ruhe und denkt nach; oft über die Weihnachtszeit.",
+      "beispiel": "Bei Kerzenlicht wurde es ein besinnlicher Abend."
+    },
+    "beschaulich": {
+      "bedeutung": "Ruhig und ohne Hektik, man betrachtet die Welt in Muße.",
+      "beispiel": "Auf dem Land führen sie ein beschauliches Leben."
+    },
+    "friedlich": {
+      "bedeutung": "Ohne Streit und Unruhe.",
+      "beispiel": "Das Baby schlief friedlich in seinem Bett."
+    },
+    "friedvoll": {
+      "bedeutung": "Von tiefer Ruhe erfüllt; gehoben.",
+      "beispiel": "Friedvoll lag der See im Abendlicht."
+    },
+    "friedfertig": {
+      "bedeutung": "Man vermeidet Streit und will mit allen gut auskommen.",
+      "beispiel": "Der Hund ist groß, aber völlig friedfertig."
+    },
+    "sanftmütig": {
+      "bedeutung": "Von ruhigem, mildem Wesen, man wird kaum je zornig.",
+      "beispiel": "Ihr sanftmütiger Vater wurde nie laut."
+    },
+    "harmonisch": {
+      "bedeutung": "In gutem Einklang miteinander.",
+      "beispiel": "Die beiden führen eine harmonische Ehe."
+    },
+    "einträchtig": {
+      "bedeutung": "Man ist sich einig und tut etwas friedlich gemeinsam.",
+      "beispiel": "Hund und Katze lagen einträchtig auf dem Sofa."
+    },
+    "beruhigt": {
+      "bedeutung": "Eine Sorge ist genommen, man kann wieder durchatmen.",
+      "beispiel": "Als sie seine Stimme hörte, war sie beruhigt."
+    },
+    "erholt": {
+      "bedeutung": "Man hat neue Kraft geschöpft.",
+      "beispiel": "Erholt kam er aus dem Urlaub zurück."
+    },
+    "gefestigt": {
+      "bedeutung": "Innerlich stabil, auch durch überstandene Krisen.",
+      "beispiel": "Nach dem schweren Jahr wirkt sie gefestigt."
+    },
+    "gefasst": {
+      "bedeutung": "Man bewahrt Haltung, obwohl etwas Schlimmes passiert ist.",
+      "beispiel": "Gefasst nahm er die Nachricht auf."
+    },
+    "beherrscht": {
+      "bedeutung": "Man hat seine Gefühle im Griff und zeigt sie nicht.",
+      "beispiel": "Obwohl er innerlich kochte, antwortete er beherrscht."
+    },
+    "kontrolliert": {
+      "bedeutung": "Man steuert genau, was man tut und zeigt; wirkt manchmal steif.",
+      "beispiel": "Sie sprach ruhig und kontrolliert."
+    },
+    "gesammelt": {
+      "bedeutung": "Man ist innerlich geordnet und ganz bei der Sache; leicht gehoben.",
+      "beispiel": "Ruhig und gesammelt trat die Pianistin auf die Bühne."
+    },
+    "besonnen": {
+      "bedeutung": "Man denkt nach, bevor man handelt, auch in Gefahr.",
+      "beispiel": "Der Busfahrer reagierte besonnen und rettete alle."
+    },
+    "bedächtig": {
+      "bedeutung": "Langsam und überlegt in allem, was man tut.",
+      "beispiel": "Bedächtig stopfte der Großvater seine Pfeife."
+    },
+    "achtsam": {
+      "bedeutung": "Man nimmt bewusst wahr, was gerade ist, und geht sorgsam damit um.",
+      "beispiel": "Achtsam setzte sie einen Fuß vor den anderen."
+    },
+    "abgeklärt": {
+      "bedeutung": "Durch Erfahrung ruhig geworden, man regt sich nicht mehr leicht auf.",
+      "beispiel": "Die junge Torhüterin spielte schon erstaunlich abgeklärt."
+    },
+    "stoisch": {
+      "bedeutung": "Man erträgt alles mit unerschütterlicher Ruhe.",
+      "beispiel": "Stoisch wartete er zwei Stunden im Regen."
+    },
+    "unerschütterlich": {
+      "bedeutung": "Durch nichts von seiner Haltung abzubringen.",
+      "beispiel": "Ihr Glaube an das Gute ist unerschütterlich."
+    },
+    "unbeirrbar": {
+      "bedeutung": "Man geht grundsätzlich seinen Weg, egal was andere sagen.",
+      "beispiel": "Mit unbeirrbarer Geduld übte er jeden Tag."
+    },
+    "unbeirrt": {
+      "bedeutung": "Man macht weiter, ohne sich ablenken zu lassen.",
+      "beispiel": "Trotz der Zwischenrufe sprach sie unbeirrt weiter."
+    },
+    "standhaft": {
+      "bedeutung": "Man gibt nicht nach, auch wenn der Druck groß ist.",
+      "beispiel": "Standhaft lehnte er jede Zigarette ab."
+    },
+    "gleichmütig": {
+      "bedeutung": "Man nimmt Gutes und Schlechtes mit derselben Ruhe hin.",
+      "beispiel": "Gleichmütig zuckte sie mit den Schultern."
+    },
+    "abgebrüht": {
+      "bedeutung": "Durch viel Erlebtes so hart, dass einen nichts mehr berührt; umgangssprachlich.",
+      "beispiel": "Selbst der abgebrühte Kommissar musste schlucken."
+    },
+    "behütet": {
+      "bedeutung": "Man wächst oder lebt geschützt vor allem Schlimmen auf.",
+      "beispiel": "Sie hatte eine behütete Kindheit auf dem Land."
+    },
+    "beschützt": {
+      "bedeutung": "Jemand passt auf, dass einem nichts passiert.",
+      "beispiel": "Neben ihrem großen Bruder fühlte sie sich beschützt."
+    },
+    "aufgehoben": {
+      "bedeutung": "Man ist in guten Händen; meist mit dem Wort gut verbunden.",
+      "beispiel": "In dieser Klinik sind Sie gut aufgehoben."
+    },
+    "umsorgt": {
+      "bedeutung": "Jemand kümmert sich liebevoll um alles, was man braucht.",
+      "beispiel": "Als ich krank war, wurde ich rührend umsorgt."
+    },
+    "sicher": {
+      "bedeutung": "Man weiß, dass keine Gefahr droht.",
+      "beispiel": "Hinter der dicken Tür waren wir sicher."
+    },
+    "vertrauensvoll": {
+      "bedeutung": "Man glaubt fest, dass der andere es gut meint.",
+      "beispiel": "Vertrauensvoll legte das Kind seine Hand in ihre."
+    },
+    "arglos": {
+      "bedeutung": "Man rechnet mit nichts Bösem.",
+      "beispiel": "Arglos öffnete er dem Fremden die Tür."
+    },
+    "unbefangen": {
+      "bedeutung": "Man ist frei von Scheu und Vorurteilen.",
+      "beispiel": "Kinder gehen meist unbefangen aufeinander zu."
+    },
+    "gutgläubig": {
+      "bedeutung": "Man glaubt anderen zu leicht; oft leicht abwertend.",
+      "beispiel": "Gutgläubig überwies sie das Geld im Voraus."
+    },
+    "vertrauensselig": {
+      "bedeutung": "Man vertraut anderen allzu schnell; leicht abwertend.",
+      "beispiel": "Sei nicht so vertrauensselig, du kennst ihn doch kaum."
+    },
+    "angenommen": {
+      "bedeutung": "Man darf so sein, wie man ist.",
+      "beispiel": "In der neuen Klasse fühlte er sich gleich angenommen."
+    },
+    "akzeptiert": {
+      "bedeutung": "Andere lassen einen gelten, auch wenn man anders ist.",
+      "beispiel": "Es dauerte, bis die neue Trainerin im Team akzeptiert war."
+    },
+    "verstanden": {
+      "bedeutung": "Jemand begreift, was in einem vorgeht.",
+      "beispiel": "Zum ersten Mal fühlte sie sich wirklich verstanden."
+    },
+    "willkommen": {
+      "bedeutung": "Andere freuen sich, dass man da ist.",
+      "beispiel": "Bei meiner Tante ist jeder willkommen."
+    },
+    "aufgenommen": {
+      "bedeutung": "Eine Gruppe hat einen in ihre Mitte geholt.",
+      "beispiel": "Im Chor wurde ich sofort herzlich aufgenommen."
+    },
+    "zugehörig": {
+      "bedeutung": "Man empfindet sich als Teil einer Gruppe.",
+      "beispiel": "Nach einem Jahr fühlte er sich dem Dorf zugehörig."
+    },
+    "heimisch": {
+      "bedeutung": "Ein Ort ist einem so vertraut geworden wie das eigene Zuhause.",
+      "beispiel": "In Hamburg wurde sie schnell heimisch."
+    },
+    "angekommen": {
+      "bedeutung": "Man hat seinen Platz im Leben gefunden.",
+      "beispiel": "Mit vierzig fühlte er sich endlich angekommen."
+    },
+    "getragen": {
+      "bedeutung": "Andere geben einem Halt, wenn man selbst keine Kraft hat.",
+      "beispiel": "In der Trauer fühlte sie sich von ihren Freunden getragen."
+    },
+    "gesehen": {
+      "bedeutung": "Jemand nimmt einen wirklich wahr, mit allem, was einen ausmacht.",
+      "beispiel": "Durch seine Frage fühlte sie sich zum ersten Mal gesehen."
+    },
+    "vernarrt": {
+      "bedeutung": "So angetan, dass man alle Vernunft vergisst; oft über Tiere, Kinder oder Dinge.",
+      "beispiel": "Opa ist ganz vernarrt in seine Enkelin."
+    },
+    "besessen": {
+      "bedeutung": "Man kann an nichts anderes mehr denken; kann ungesund werden.",
+      "beispiel": "Er war besessen von der Idee, den Rekord zu brechen."
+    },
+    "verschossen": {
+      "bedeutung": "Heftig und plötzlich verliebt; umgangssprachlich, etwas älter.",
+      "beispiel": "In der achten Klasse war ich in den Schulsprecher verschossen."
+    },
+    "verknallt": {
+      "bedeutung": "Frisch und heftig verliebt; umgangssprachlich, vor allem unter Jugendlichen.",
+      "beispiel": "Seit der Klassenfahrt ist sie in Jonas verknallt."
+    },
+    "liebestrunken": {
+      "bedeutung": "Vor Verliebtheit wie berauscht; gehoben.",
+      "beispiel": "Liebestrunken schrieb er ihr jeden Tag ein Gedicht."
+    },
+    "liebestoll": {
+      "bedeutung": "Vor Verliebtheit nicht mehr bei Verstand; oft scherzhaft.",
+      "beispiel": "Der liebestolle Kater miaute die ganze Nacht."
+    },
+    "schmachtend": {
+      "bedeutung": "Man sehnt sich leidend nach jemandem; heute meist ironisch.",
+      "beispiel": "Mit schmachtendem Blick sah er zu ihrem Fenster hinauf."
+    },
+    "hingebungsvoll": {
+      "bedeutung": "Man widmet sich jemandem oder etwas mit ganzem Herzen.",
+      "beispiel": "Hingebungsvoll pflegte sie ihren kranken Mann."
+    },
+    "romantisch": {
+      "bedeutung": "Voller Gefühl und Sinn für schöne, zarte Momente zu zweit.",
+      "beispiel": "Zum Jahrestag plante er ein romantisches Essen bei Kerzenschein."
+    },
+    "innig": {
+      "bedeutung": "Tief und herzlich miteinander verbunden.",
+      "beispiel": "Zum Abschied umarmten sie sich innig."
+    },
+    "herzlich": {
+      "bedeutung": "Man zeigt offen und ehrlich, dass man jemanden mag.",
+      "beispiel": "Die Nachbarn haben uns herzlich begrüßt."
+    },
+    "offenherzig": {
+      "bedeutung": "Man spricht frei über das, was man denkt und fühlt.",
+      "beispiel": "Offenherzig erzählte sie von ihren Fehlern."
+    },
+    "warmherzig": {
+      "bedeutung": "Man ist voller Güte und Mitgefühl für andere.",
+      "beispiel": "Unsere warmherzige Nachbarin kocht für das halbe Haus."
+    },
+    "warm": {
+      "bedeutung": "Voller Freundlichkeit, die anderen guttut.",
+      "beispiel": "Ihr warmes Lächeln nahm mir die Nervosität."
+    },
+    "sanft": {
+      "bedeutung": "Ruhig und ohne jede Härte, in Stimme oder Berührung.",
+      "beispiel": "Sanft strich er ihr über die Wange."
+    },
+    "behutsam": {
+      "bedeutung": "Man geht sehr vorsichtig mit jemandem oder etwas um.",
+      "beispiel": "Behutsam hob sie den Vogel vom Boden auf."
+    },
+    "zart": {
+      "bedeutung": "Fein und kaum spürbar, voller Rücksicht.",
+      "beispiel": "Mit zarter Hand deckte er das Kind zu."
+    },
+    "liebkosend": {
+      "bedeutung": "Man streichelt oder berührt jemanden voller Zuneigung; gehoben.",
+      "beispiel": "Liebkosend fuhr sie dem Pferd über die Mähne."
+    },
+    "schmusig": {
+      "bedeutung": "Man möchte gern gestreichelt und im Arm gehalten werden; umgangssprachlich.",
+      "beispiel": "Morgens ist unsere Katze besonders schmusig."
+    },
+    "anschmiegsam": {
+      "bedeutung": "Man sucht die körperliche Nähe und passt sich weich an.",
+      "beispiel": "Das anschmiegsame Kind schlief auf ihrem Schoß ein."
+    },
+    "anhänglich": {
+      "bedeutung": "Man hängt sehr an jemandem und bleibt gern in der Nähe.",
+      "beispiel": "Der anhängliche Hund folgt ihm sogar ins Bad."
+    },
+    "kuschelig": {
+      "bedeutung": "Weich und warm, sodass man sich gern hineinlegt oder anlehnt; umgangssprachlich.",
+      "beispiel": "Auf dem Sofa war es warm und kuschelig."
+    },
+    "fürsorglich": {
+      "bedeutung": "Man achtet darauf, dass es anderen gut geht.",
+      "beispiel": "Fürsorglich packte er ihr ein Brot für die Fahrt ein."
+    },
+    "feinfühlig": {
+      "bedeutung": "Man spürt, was andere empfinden, und nimmt Rücksicht darauf.",
+      "beispiel": "Feinfühlig wechselte sie das Thema."
+    },
+    "zugetan": {
+      "bedeutung": "Man hat jemanden gern; gehoben.",
+      "beispiel": "Dem alten Lehrer war sie bis zuletzt zugetan."
+    },
+    "gewogen": {
+      "bedeutung": "Man ist jemandem freundlich gesinnt; gehoben.",
+      "beispiel": "Bleiben Sie uns gewogen!"
+    },
+    "wohlgesinnt": {
+      "bedeutung": "Man wünscht jemandem nur Gutes.",
+      "beispiel": "Nicht alle im Rat waren ihm wohlgesinnt."
+    },
+    "wohlwollend": {
+      "bedeutung": "Man urteilt freundlich und meint es gut, oft von höherer Stelle aus.",
+      "beispiel": "Der Prüfer nickte wohlwollend."
+    },
+    "selbstlos": {
+      "bedeutung": "Man denkt an andere und nicht an den eigenen Vorteil.",
+      "beispiel": "Selbstlos gab er seinen Platz im Rettungsboot her."
+    },
+    "aufopfernd": {
+      "bedeutung": "Man tut für andere mehr, als man eigentlich kann.",
+      "beispiel": "Aufopfernd kümmerte sie sich um ihre alten Eltern."
+    },
+    "gutherzig": {
+      "bedeutung": "Man hat ein weiches Herz und hilft gern.",
+      "beispiel": "Der gutherzige Bäcker schenkte den Kindern oft Brezeln."
+    },
+    "gutmütig": {
+      "bedeutung": "Man ist geduldig und nimmt kaum etwas übel; wird manchmal ausgenutzt.",
+      "beispiel": "Gutmütig ließ er sich die Späße der anderen gefallen."
+    },
+    "nachsichtig": {
+      "bedeutung": "Man verzeiht kleine Fehler, statt sie zu bestrafen.",
+      "beispiel": "Mit den Anfängern war die Trainerin nachsichtig."
+    },
+    "mild": {
+      "bedeutung": "Man ist nicht streng, obwohl man es sein könnte.",
+      "beispiel": "Der Richter sprach ein mildes Urteil."
+    },
+    "verständnisvoll": {
+      "bedeutung": "Man versetzt sich in andere und verurteilt sie nicht.",
+      "beispiel": "Meine Chefin reagierte sehr verständnisvoll auf meine Bitte."
+    },
+    "großherzig": {
+      "bedeutung": "Man gibt und verzeiht ohne Berechnung; gehoben.",
+      "beispiel": "Großherzig teilte sie den Gewinn mit allen."
+    },
+    "großmütig": {
+      "bedeutung": "Man zeigt sich edel gegenüber Schwächeren oder Besiegten; gehoben.",
+      "beispiel": "Großmütig verzieh er seinem alten Rivalen."
+    },
+    "großzügig": {
+      "bedeutung": "Man gibt gern und viel, ohne kleinlich zu rechnen.",
+      "beispiel": "Der Gast gab ein großzügiges Trinkgeld."
+    },
+    "vergebend": {
+      "bedeutung": "Man trägt jemandem seine Schuld nicht länger nach; gehoben.",
+      "beispiel": "Vergebend reichte sie ihm die Hand."
+    },
+    "nett": {
+      "bedeutung": "Angenehm und hilfsbereit; ein eher schwaches Alltagswort.",
+      "beispiel": "Es ist nett von dir, dass du mich abholst."
+    },
+    "liebenswürdig": {
+      "bedeutung": "Besonders höflich und voller Aufmerksamkeit; leicht gehoben.",
+      "beispiel": "Der liebenswürdige Portier trug uns die Taschen."
+    },
+    "freundschaftlich": {
+      "bedeutung": "Wie unter Freunden, ohne mehr zu wollen.",
+      "beispiel": "Freundschaftlich legte er ihr den Arm um die Schulter."
+    },
+    "ergeben": {
+      "bedeutung": "Man ist jemandem treu bis zum Gehorsam; gehoben, etwas altmodisch.",
+      "beispiel": "Der Butler war der Familie treu ergeben."
+    },
+    "verbunden": {
+      "bedeutung": "Man spürt ein festes Band zu jemandem.",
+      "beispiel": "Auch nach vielen Jahren fühlen sie sich einander verbunden."
+    },
+    "vertraut": {
+      "bedeutung": "Man kennt sich so gut, dass es keine Fremdheit gibt.",
+      "beispiel": "Nach wenigen Minuten waren wir wieder so vertraut wie früher."
+    },
+    "sympathisierend": {
+      "bedeutung": "Man steht einer Person oder Idee freundlich nahe, ohne selbst dazuzugehören.",
+      "beispiel": "Sympathisierende Zuschauer klatschten den Streikenden zu."
+    },
+    "menschenfreundlich": {
+      "bedeutung": "Man meint es gut mit allen Menschen und hilft gern.",
+      "beispiel": "Die menschenfreundliche Ärztin behandelte Arme umsonst."
+    },
+    "versöhnlich": {
+      "bedeutung": "Man ist bereit, einen Streit zu beenden.",
+      "beispiel": "Nach dem Krach schlug er versöhnliche Töne an."
+    },
+    "versöhnt": {
+      "bedeutung": "Der Streit ist vorbei, man hat Frieden geschlossen.",
+      "beispiel": "Endlich versöhnt, saßen die Brüder wieder an einem Tisch."
+    },
+    "befriedet": {
+      "bedeutung": "Wo Streit oder Unruhe war, ist nun Ruhe; meist über Länder und Konflikte.",
+      "beispiel": "Nach der Aussprache wirkte die Familie befriedet."
+    },
+    "anerkennend": {
+      "bedeutung": "Man zeigt, dass man eine Leistung gut findet.",
+      "beispiel": "Anerkennend klopfte sie ihm auf die Schulter."
+    },
+    "wertschätzend": {
+      "bedeutung": "Man lässt andere spüren, dass man sie achtet.",
+      "beispiel": "Im Team gehen alle wertschätzend miteinander um."
+    },
+    "lobend": {
+      "bedeutung": "Man sagt ausdrücklich, dass etwas gut war.",
+      "beispiel": "Lobend erwähnte die Rektorin die Theatergruppe."
+    },
+    "respektvoll": {
+      "bedeutung": "Man achtet den anderen und seine Grenzen.",
+      "beispiel": "Respektvoll ließ er die alte Dame ausreden."
+    },
+    "ehrerbietig": {
+      "bedeutung": "Man zeigt tiefe Achtung vor Höhergestellten oder Älteren; gehoben.",
+      "beispiel": "Ehrerbietig verbeugte er sich vor dem Kaiser."
+    },
+    "verehrend": {
+      "bedeutung": "Man blickt voller Achtung zu jemandem auf; gehoben.",
+      "beispiel": "Verehrend sprach sie von ihrer ersten Lehrerin."
+    },
+    "anbetend": {
+      "bedeutung": "Man verehrt jemanden wie einen Gott.",
+      "beispiel": "Mit anbetendem Blick schaute er zu ihr auf."
+    },
+    "vergötternd": {
+      "bedeutung": "Man hebt jemanden in den Himmel und sieht keine Fehler mehr.",
+      "beispiel": "Vergötternd hingen die Fans an seinen Lippen."
+    },
+    "lustvoll": {
+      "bedeutung": "Man gibt sich einem Genuss ganz hin; nicht nur körperlich gemeint.",
+      "beispiel": "Lustvoll biss er in die reife Mango."
+    },
+    "erregt": {
+      "bedeutung": "In starker innerer Spannung, vor Verlangen, aber auch vor Wut oder Aufregung.",
+      "beispiel": "Erregt ging er im Zimmer auf und ab."
+    },
+    "sinnlich": {
+      "bedeutung": "Empfänglich für das, was man spürt, riecht und schmeckt; oft auch erotisch.",
+      "beispiel": "Ihre tiefe Stimme hatte etwas Sinnliches."
+    },
+    "lüstern": {
+      "bedeutung": "Voller unverhohlener Begierde; meist abwertend.",
+      "beispiel": "Der lüsterne Graf ist die Witzfigur der Oper."
+    },
+    "selbstsicher": {
+      "bedeutung": "Man zweifelt nicht an sich und tritt entsprechend auf.",
+      "beispiel": "Selbstsicher betrat sie den Raum."
+    },
+    "souverän": {
+      "bedeutung": "Man meistert auch Schwieriges ruhig und überlegen.",
+      "beispiel": "Souverän beantwortete er jede Frage."
+    },
+    "überlegen": {
+      "bedeutung": "Man weiß, dass man besser oder stärker ist als der andere.",
+      "beispiel": "Am Schachbrett war sie ihm klar überlegen."
+    },
+    "siegessicher": {
+      "bedeutung": "Man zweifelt nicht daran, dass man gewinnt.",
+      "beispiel": "Siegessicher ballte er schon vor dem Lauf die Faust."
+    },
+    "siegesgewiss": {
+      "bedeutung": "Man ist vom eigenen Erfolg fest überzeugt; leicht gehoben.",
+      "beispiel": "Siegesgewiss lächelte die Kandidatin in die Kameras."
+    },
+    "mutig": {
+      "bedeutung": "Man tut etwas, obwohl man Angst hat.",
+      "beispiel": "Mutig stellte sie sich vor den bedrohten Jungen."
+    },
+    "tapfer": {
+      "bedeutung": "Man hält Schmerz oder Gefahr aus, ohne zu klagen.",
+      "beispiel": "Beim Zahnarzt war der Kleine sehr tapfer."
+    },
+    "beherzt": {
+      "bedeutung": "Man greift entschlossen ein, ohne lange zu zögern.",
+      "beispiel": "Beherzt zog er den Schwimmer aus dem Wasser."
+    },
+    "kühn": {
+      "bedeutung": "Man wagt etwas, das andere für unmöglich halten.",
+      "beispiel": "Es war ein kühner Plan, die Wüste zu Fuß zu durchqueren."
+    },
+    "wagemutig": {
+      "bedeutung": "Man geht gern ein Risiko ein.",
+      "beispiel": "Die wagemutige Pilotin überquerte allein den Ozean."
+    },
+    "waghalsig": {
+      "bedeutung": "Man riskiert zu viel, manchmal das eigene Leben.",
+      "beispiel": "Bei dem waghalsigen Sprung hielten alle den Atem an."
+    },
+    "verwegen": {
+      "bedeutung": "Draufgängerisch und ein wenig wild.",
+      "beispiel": "Mit Hut und Narbe sah der Pirat verwegen aus."
+    },
+    "tollkühn": {
+      "bedeutung": "So furchtlos, dass es schon unvernünftig ist.",
+      "beispiel": "Tollkühn sprang er von der Brücke in den Fluss."
+    },
+    "furchtlos": {
+      "bedeutung": "Man kennt keine Angst oder zeigt sie nicht.",
+      "beispiel": "Furchtlos ging sie auf den bellenden Hund zu."
+    },
+    "unerschrocken": {
+      "bedeutung": "Man lässt sich von Gefahr oder Drohungen nicht einschüchtern.",
+      "beispiel": "Die unerschrockene Reporterin fragte trotzdem weiter."
+    },
+    "angstfrei": {
+      "bedeutung": "Man muss sich vor nichts fürchten; eher sachlich.",
+      "beispiel": "Kinder sollen angstfrei lernen können."
+    },
+    "unverzagt": {
+      "bedeutung": "Man verliert auch bei Schwierigkeiten nicht den Mut; gehoben.",
+      "beispiel": "Unverzagt begann er nach dem Brand von vorn."
+    },
+    "ermutigt": {
+      "bedeutung": "Jemand oder etwas hat einem Mut gemacht.",
+      "beispiel": "Durch ihren Zuspruch ermutigt, bewarb er sich doch."
+    },
+    "bestärkt": {
+      "bedeutung": "Man fühlt sich in dem, was man denkt oder tut, unterstützt.",
+      "beispiel": "Das Gespräch hat mich in meiner Entscheidung bestärkt."
+    },
+    "siegestrunken": {
+      "bedeutung": "Vom Sieg wie berauscht; gehoben.",
+      "beispiel": "Siegestrunken zog die Mannschaft durch die Innenstadt."
+    },
+    "frohlockend": {
+      "bedeutung": "Man jubelt innerlich, oft über das Pech eines Gegners; gehoben.",
+      "beispiel": "Frohlockend rieb sie sich die Hände."
+    },
+    "auftrumpfend": {
+      "bedeutung": "Man zeigt anderen deutlich, dass man recht hat oder besser ist.",
+      "beispiel": "Auftrumpfend legte er die letzte Karte auf den Tisch."
+    },
+    "hochgestimmt": {
+      "bedeutung": "In festlicher, gehobener Stimmung; gehoben.",
+      "beispiel": "Hochgestimmt verließen die Gäste das Opernhaus."
+    },
+    "erhaben": {
+      "bedeutung": "Man fühlt sich über alles Kleinliche hinausgehoben; gehoben.",
+      "beispiel": "Oben auf dem Gipfel überkam ihn ein erhabenes Gefühl."
+    },
+    "gebauchpinselt": {
+      "bedeutung": "Man freut sich über eine Schmeichelei; umgangssprachlich und scherzhaft.",
+      "beispiel": "Bei so viel Lob fühlte er sich richtig gebauchpinselt."
+    },
+    "umschmeichelt": {
+      "bedeutung": "Andere sagen einem ständig Nettes, oft mit einer Absicht.",
+      "beispiel": "Von allen Seiten umschmeichelt, wurde der Star leichtsinnig."
+    },
+    "umworben": {
+      "bedeutung": "Andere bemühen sich sehr um einen, privat oder im Beruf.",
+      "beispiel": "Als Informatikerin wird sie von vielen Firmen umworben."
+    },
+    "begehrt": {
+      "bedeutung": "Viele wollen einen haben oder kennenlernen.",
+      "beispiel": "Auf dem Ball war er der begehrteste Tänzer."
+    },
+    "beliebt": {
+      "bedeutung": "Viele mögen einen gern.",
+      "beispiel": "Die Hausärztin ist im ganzen Ort beliebt."
+    },
+    "geehrt": {
+      "bedeutung": "Man empfindet es als Auszeichnung, wie andere einen behandeln.",
+      "beispiel": "Durch die Einladung fühlte er sich geehrt."
+    },
+    "gewürdigt": {
+      "bedeutung": "Andere erkennen ausdrücklich an, was man geleistet hat.",
+      "beispiel": "Nach dreißig Jahren wurde ihre Arbeit endlich gewürdigt."
+    },
+    "wertgeschätzt": {
+      "bedeutung": "Man spürt, dass man anderen etwas bedeutet.",
+      "beispiel": "Ein ehrliches Danke reicht, damit ich mich wertgeschätzt fühle."
+    },
+    "geschätzt": {
+      "bedeutung": "Andere halten viel von einem; etwas förmlicher als beliebt.",
+      "beispiel": "Als Ratgeber war er im ganzen Dorf geschätzt."
+    },
+    "anerkannt": {
+      "bedeutung": "Andere sehen das eigene Können und lassen es gelten.",
+      "beispiel": "Sie ist eine anerkannte Expertin für alte Handschriften."
+    },
+    "respektiert": {
+      "bedeutung": "Andere nehmen einen ernst und achten die eigenen Grenzen.",
+      "beispiel": "Der neue Lehrer wird von allen respektiert."
+    },
+    "bestätigt": {
+      "bedeutung": "Es zeigt sich, dass man richtiglag.",
+      "beispiel": "Durch das Ergebnis sah sie sich bestätigt."
+    },
+    "optimistisch": {
+      "bedeutung": "Man erwartet grundsätzlich, dass die Dinge gut ausgehen.",
+      "beispiel": "Der Arzt ist optimistisch, dass sie bald wieder laufen kann."
+    },
+    "positiv": {
+      "bedeutung": "Man richtet den Blick auf das Gute.",
+      "beispiel": "Trotz allem versuche ich, positiv zu denken."
+    },
+    "lebensbejahend": {
+      "bedeutung": "Man sagt grundsätzlich Ja zum Leben, mit allen Höhen und Tiefen.",
+      "beispiel": "Ihre lebensbejahende Art steckt an."
+    },
+    "getrost": {
+      "bedeutung": "Man kann etwas ohne Bedenken tun.",
+      "beispiel": "Du kannst getrost nach Hause gehen, ich mache das fertig."
+    },
+    "unbesorgt": {
+      "bedeutung": "Man bleibt ruhig, weil es keinen Grund zur Beunruhigung gibt.",
+      "beispiel": "Seien Sie unbesorgt, der Hund tut nichts."
+    },
+    "hoffnungsfroh": {
+      "bedeutung": "Voll heiterer Zuversicht; gehoben.",
+      "beispiel": "Hoffnungsfroh begannen sie das neue Jahr."
+    },
+    "vorfreudig": {
+      "bedeutung": "Der Gedanke an etwas Schönes, das bald kommt, macht schon jetzt gute Laune.",
+      "beispiel": "Vorfreudig strich sie die Tage bis zur Reise im Kalender ab."
+    },
+    "erwartungsfroh": {
+      "bedeutung": "Heiter gestimmt, weil man mit etwas Schönem rechnet; leicht gehoben.",
+      "beispiel": "Erwartungsfroh nahm das Publikum seine Plätze ein."
+    },
+    "hoffend": {
+      "bedeutung": "Man wünscht sich, dass etwas gut wird, ohne es zu wissen.",
+      "beispiel": "Hoffend blickte sie auf die Tür."
+    },
+    "kribbelig": {
+      "bedeutung": "Vor Aufregung unruhig, als liefen Ameisen durch den Körper; umgangssprachlich.",
+      "beispiel": "Je näher der Abflug kam, desto kribbeliger wurde ich."
+    },
+    "hibbelig": {
+      "bedeutung": "Man kann vor Ungeduld nicht stillhalten; umgangssprachlich.",
+      "beispiel": "Vor der Bescherung waren die Kinder ganz hibbelig."
+    },
+    "zappelig": {
+      "bedeutung": "Man bewegt sich ständig, weil man nicht zur Ruhe kommt; umgangssprachlich.",
+      "beispiel": "Nach einer Stunde auf dem Stuhl wurde er zappelig."
+    },
+    "motiviert": {
+      "bedeutung": "Man hat einen Grund und Lust, sich anzustrengen.",
+      "beispiel": "Motiviert startete sie in die erste Trainingswoche."
+    },
+    "angespornt": {
+      "bedeutung": "Etwas treibt einen an, sich noch mehr anzustrengen.",
+      "beispiel": "Von den Zurufen angespornt, lief er noch schneller."
+    },
+    "tatkräftig": {
+      "bedeutung": "Man packt an, statt nur zu reden.",
+      "beispiel": "Beim Umzug halfen alle tatkräftig mit."
+    },
+    "tatendurstig": {
+      "bedeutung": "Man brennt darauf, endlich etwas zu tun; leicht gehoben.",
+      "beispiel": "Tatendurstig krempelte sie die Ärmel hoch."
+    },
+    "energiegeladen": {
+      "bedeutung": "Voller Kraft, die herauswill.",
+      "beispiel": "Energiegeladen sprang der Sänger auf die Bühne."
+    },
+    "schwungvoll": {
+      "bedeutung": "Mit Tempo, Energie und guter Laune bei der Sache.",
+      "beispiel": "Schwungvoll setzte er seine Unterschrift unter den Vertrag."
+    },
+    "vital": {
+      "bedeutung": "Voller Lebenskraft, oft über ältere Menschen; bildungssprachlich.",
+      "beispiel": "Für seine achtzig Jahre ist er erstaunlich vital."
+    },
+    "lebendig": {
+      "bedeutung": "Man spürt sich selbst und das Leben ganz deutlich.",
+      "beispiel": "Nach dem Bad im eiskalten See fühlte sie sich richtig lebendig."
+    },
+    "kraftvoll": {
+      "bedeutung": "Mit spürbarer Stärke, körperlich oder im Ausdruck.",
+      "beispiel": "Mit kraftvollen Zügen schwamm er ans andere Ufer."
+    },
+    "inspiriert": {
+      "bedeutung": "Etwas hat einen auf neue Ideen gebracht.",
+      "beispiel": "Von der Ausstellung inspiriert, fing sie wieder an zu malen."
+    },
+    "angeregt": {
+      "bedeutung": "Lebhaft und geistig wach, etwa durch ein gutes Gespräch.",
+      "beispiel": "Bis Mitternacht unterhielten sie sich angeregt."
+    },
+    "schaffensfroh": {
+      "bedeutung": "Man arbeitet mit Freude und bringt gern etwas hervor; gehoben.",
+      "beispiel": "Auch im Alter blieb die Bildhauerin schaffensfroh."
+    },
+    "belebt": {
+      "bedeutung": "Man hat neue Frische und Kraft bekommen.",
+      "beispiel": "Vom kurzen Spaziergang belebt, setzte er sich wieder an den Schreibtisch."
+    },
+    "bewegt": {
+      "bedeutung": "Etwas geht einem nahe und klingt in einem nach.",
+      "beispiel": "Bewegt dankte der Jubilar seinen Gästen."
+    },
+    "berührt": {
+      "bedeutung": "Etwas hat einen im Inneren erreicht, oft ganz leise.",
+      "beispiel": "Seine einfachen Worte haben mich tief berührt."
+    },
+    "ergriffen": {
+      "bedeutung": "Tief und fast feierlich bewegt; leicht gehoben.",
+      "beispiel": "Ergriffen lauschte die Gemeinde dem Chor."
+    },
+    "verpflichtet": {
+      "bedeutung": "Man meint, jemandem etwas schuldig zu sein.",
+      "beispiel": "Nach all der Hilfe fühlte er sich ihr verpflichtet."
+    },
+    "beschenkt": {
+      "bedeutung": "Man hat etwas Gutes bekommen, ohne es verdienen zu müssen.",
+      "beispiel": "Nach diesem Tag mit den Enkeln fühlte sie sich reich beschenkt."
+    },
+    "gesegnet": {
+      "bedeutung": "Man empfindet das Gute im Leben als Geschenk von oben; oft religiös.",
+      "beispiel": "Mit drei gesunden Kindern fühlen wir uns gesegnet."
+    },
+    "ehrfürchtig": {
+      "bedeutung": "Voller Achtung und Staunen vor etwas Großem.",
+      "beispiel": "Ehrfürchtig betraten sie den riesigen Dom."
+    },
+    "ehrfurchtsvoll": {
+      "bedeutung": "Mit großer, spürbarer Achtung; leicht gehoben.",
+      "beispiel": "Ehrfurchtsvoll blätterte er in der alten Handschrift."
+    },
+    "andächtig": {
+      "bedeutung": "Still und ganz versunken, wie im Gebet.",
+      "beispiel": "Andächtig lauschten die Kinder dem Märchen."
+    },
+    "feierlich": {
+      "bedeutung": "Ernst und festlich zugleich, weil der Moment besonders ist.",
+      "beispiel": "Feierlich überreichte die Bürgermeisterin die Urkunde."
+    },
+    "weihevoll": {
+      "bedeutung": "Sehr ernst und würdevoll, wie bei einer heiligen Handlung; gehoben.",
+      "beispiel": "In weihevoller Stille wurden die Kerzen entzündet."
+    },
+    "aufmerksam": {
+      "bedeutung": "Man ist mit allen Sinnen dabei und bekommt vieles mit.",
+      "beispiel": "Aufmerksam folgte die Klasse dem Experiment."
+    },
+    "wissbegierig": {
+      "bedeutung": "Man will möglichst viel wissen und fragt nach.",
+      "beispiel": "Die wissbegierige Schülerin löcherte den Museumsführer mit Fragen."
+    },
+    "lernbegierig": {
+      "bedeutung": "Man will unbedingt Neues können.",
+      "beispiel": "Lernbegierig besucht er mit siebzig noch einen Spanischkurs."
+    },
+    "wissensdurstig": {
+      "bedeutung": "Man kann vom Wissen nie genug bekommen.",
+      "beispiel": "Wissensdurstig las sie sich durch die halbe Bibliothek."
+    },
+    "forschend": {
+      "bedeutung": "Man schaut genau hin, um etwas herauszufinden.",
+      "beispiel": "Mit forschendem Blick musterte sie sein Gesicht."
+    },
+    "fragend": {
+      "bedeutung": "Man möchte eine Antwort, oft ohne es auszusprechen.",
+      "beispiel": "Fragend hob er die Augenbrauen."
+    },
+    "aufgeschlossen": {
+      "bedeutung": "Man lässt sich gern auf Neues und auf andere Menschen ein.",
+      "beispiel": "Die neue Kollegin ist sehr aufgeschlossen."
+    },
+    "offen": {
+      "bedeutung": "Man ist bereit für andere Meinungen und neue Erfahrungen.",
+      "beispiel": "Für Vorschläge bin ich immer offen."
+    },
+    "empfänglich": {
+      "bedeutung": "Man lässt sich leicht von etwas erreichen oder beeinflussen.",
+      "beispiel": "Für Komplimente war er schon immer empfänglich."
+    },
+    "fiebernd": {
+      "bedeutung": "Man wartet in höchster Anspannung; bildlich gebraucht.",
+      "beispiel": "Fiebernd verfolgten die Fans das Elfmeterschießen."
+    },
+    "atemlos": {
+      "bedeutung": "So gebannt, dass man fast die Luft anhält.",
+      "beispiel": "Atemlos hörten alle der Zeugin zu."
+    },
+    "gefesselt": {
+      "bedeutung": "Man kann sich von etwas nicht losreißen.",
+      "beispiel": "Von dem Krimi gefesselt, vergaß sie das Essen auf dem Herd."
+    },
+    "gebannt": {
+      "bedeutung": "Man starrt wie unter einem Zauber auf etwas.",
+      "beispiel": "Gebannt blickten alle auf die Leinwand."
+    },
+    "versunken": {
+      "bedeutung": "Ganz in etwas aufgegangen, sodass man die Umgebung nicht mehr bemerkt.",
+      "beispiel": "Versunken in sein Spiel, hörte der Junge das Rufen nicht."
+    },
+    "vertieft": {
+      "bedeutung": "Man beschäftigt sich sehr konzentriert mit etwas.",
+      "beispiel": "In ihre Zeitung vertieft, verpasste sie die Haltestelle."
+    },
+    "weltvergessen": {
+      "bedeutung": "Man hat alles ringsum vergessen; gehoben.",
+      "beispiel": "Weltvergessen saßen die beiden auf der Parkbank."
+    },
+    "verträumt": {
+      "bedeutung": "Man ist mit den Gedanken in einer schöneren, stillen Welt.",
+      "beispiel": "Verträumt schaute sie aus dem Fenster."
+    },
+    "träumerisch": {
+      "bedeutung": "In sanfte, ferne Gedanken versponnen; leicht gehoben.",
+      "beispiel": "Mit träumerischem Lächeln hörte er dem Regen zu."
+    },
+    "gedankenverloren": {
+      "bedeutung": "Man denkt so sehr nach, dass man nicht merkt, was man tut.",
+      "beispiel": "Gedankenverloren rührte sie in ihrem Tee."
+    },
+    "abwesend": {
+      "bedeutung": "Man ist da, aber mit dem Kopf ganz woanders.",
+      "beispiel": "Er nickte abwesend und hatte kein Wort gehört."
+    },
+    "erstaunt": {
+      "bedeutung": "Etwas ist anders, als man gedacht hätte.",
+      "beispiel": "Erstaunt stellte sie fest, dass es schon hell wurde."
+    },
+    "verwundert": {
+      "bedeutung": "Etwas passt nicht zu dem, was man kennt, und man sucht nach einer Erklärung.",
+      "beispiel": "Verwundert las er den Brief ein zweites Mal."
+    },
+    "überrascht": {
+      "bedeutung": "Man hat mit etwas nicht gerechnet, im Guten oder Schlechten.",
+      "beispiel": "Von der Feier war sie völlig überrascht."
+    },
+    "verblüfft": {
+      "bedeutung": "So erstaunt, dass man kurz nicht weiß, was man sagen soll.",
+      "beispiel": "Verblüfft sah er zu, wie die Münze verschwand."
+    },
+    "baff": {
+      "bedeutung": "Sehr erstaunt und kurz ohne Worte; umgangssprachlich.",
+      "beispiel": "Als sie plötzlich fließend Japanisch sprach, war ich baff."
+    },
+    "platt": {
+      "bedeutung": "Vor Erstaunen ganz überrumpelt; umgangssprachlich.",
+      "beispiel": "Da bin ich aber platt, das hätte ich dir nie zugetraut!"
+    },
+    "perplex": {
+      "bedeutung": "Überrascht und zugleich verwirrt.",
+      "beispiel": "Perplex starrte er auf den leeren Parkplatz."
+    },
+    "verdutzt": {
+      "bedeutung": "Kurz verwirrt, weil etwas Unerwartetes passiert ist.",
+      "beispiel": "Verdutzt schaute der Hund dem Ball hinterher."
+    },
+    "sprachlos": {
+      "bedeutung": "Etwas hat einem die Worte genommen, vor Freude oder vor Entsetzen.",
+      "beispiel": "Beim Anblick des Geschenks war sie sprachlos."
+    },
+    "beeindruckt": {
+      "bedeutung": "Etwas oder jemand hinterlässt eine starke Wirkung.",
+      "beispiel": "Von ihrem Klavierspiel waren alle beeindruckt."
+    },
+    "erlöst": {
+      "bedeutung": "Ein langes Leiden oder Warten ist endlich vorbei.",
+      "beispiel": "Als der Anruf kam, atmete er erlöst auf."
+    },
+    "gerettet": {
+      "bedeutung": "Eine Gefahr oder Not ist im letzten Moment abgewendet.",
+      "beispiel": "Mit deinem Ersatzschlüssel bin ich gerettet!"
+    },
+    "entlastet": {
+      "bedeutung": "Jemand hat einem Arbeit oder Schuld abgenommen.",
+      "beispiel": "Seit die Oma hilft, fühlen sich die Eltern sehr entlastet."
+    },
+    "unbelastet": {
+      "bedeutung": "Man trägt nichts Schweres aus der Vergangenheit mit sich.",
+      "beispiel": "Nach der Aussprache konnten sie unbelastet neu anfangen."
+    },
+    "aufatmend": {
+      "bedeutung": "Man holt erleichtert tief Luft.",
+      "beispiel": "Aufatmend legte sie den Hörer auf."
+    },
+    "frei": {
+      "bedeutung": "Nichts hält einen fest, man kann selbst entscheiden.",
+      "beispiel": "Auf dem Fahrrad fühle ich mich frei."
+    },
+    "leicht": {
+      "bedeutung": "Als wäre ein Gewicht von einem abgefallen.",
+      "beispiel": "Nach dem Geständnis war ihm ganz leicht ums Herz."
+    },
+    "aufgemuntert": {
+      "bedeutung": "Jemand hat einem wieder bessere Laune gemacht.",
+      "beispiel": "Dein Anruf hat mich richtig aufgemuntert."
+    },
+    "aufgeheitert": {
+      "bedeutung": "Man war bedrückt und kann wieder lächeln.",
+      "beispiel": "Von den Späßen des Clowns aufgeheitert, vergaß das Kind sein Heimweh."
+    },
+    "gestärkt": {
+      "bedeutung": "Man hat neue Kraft gewonnen, oft durch eine Krise.",
+      "beispiel": "Aus dem schweren Jahr ging sie gestärkt hervor."
+    },
+    "besänftigt": {
+      "bedeutung": "Der Ärger oder die Aufregung hat sich gelegt, weil jemand gut zugeredet hat.",
+      "beispiel": "Von der Entschuldigung besänftigt, setzte er sich wieder."
+    },
+    "beschwichtigt": {
+      "bedeutung": "Man wurde beruhigt, manchmal ohne dass sich etwas geändert hat.",
+      "beispiel": "Nur halb beschwichtigt, ließ sie das Thema fallen."
     }
   }
 }
