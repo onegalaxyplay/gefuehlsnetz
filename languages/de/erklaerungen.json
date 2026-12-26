@@ -2105,6 +2105,630 @@
     "gequält": {
       "bedeutung": "Etwas Schmerzhaftes lässt einen nicht los.",
       "beispiel": "Mit gequältem Lächeln winkte er ab."
+    },
+    "tobend": {
+      "bedeutung": "Man schreit und schlägt um sich; die Wut ist laut und für alle sichtbar.",
+      "beispiel": "Tobend lief er durch die Wohnung und knallte jede Tür zu."
+    },
+    "schäumend": {
+      "bedeutung": "Die Wut kocht über und lässt sich kaum noch zurückhalten.",
+      "beispiel": "Schäumend vor Wut legte sie den Hörer auf."
+    },
+    "wutschäumend": {
+      "bedeutung": "So wütend, dass man sich kaum noch im Griff hat; bildlich vom Schaum vor dem Mund.",
+      "beispiel": "Wutschäumend stürmte der Trainer auf den Schiedsrichter zu."
+    },
+    "wutschnaubend": {
+      "bedeutung": "Man ist so wütend, dass man hörbar schnauft.",
+      "beispiel": "Wutschnaubend verließ er die Sitzung."
+    },
+    "wutentbrannt": {
+      "bedeutung": "Die Wut ist plötzlich aufgeflammt und treibt einen sofort zum Handeln.",
+      "beispiel": "Wutentbrannt zerriss sie den Brief."
+    },
+    "zornentbrannt": {
+      "bedeutung": "Plötzlich von heftigem Zorn gepackt; gehoben.",
+      "beispiel": "Zornentbrannt schlug der König mit der Faust auf den Tisch."
+    },
+    "zornbebend": {
+      "bedeutung": "Man zittert am ganzen Körper vor Zorn; gehoben.",
+      "beispiel": "Mit zornbebender Stimme verlangte sie eine Erklärung."
+    },
+    "wuterfüllt": {
+      "bedeutung": "Ganz von Wut ausgefüllt, sodass für nichts anderes Platz ist.",
+      "beispiel": "Er warf ihr einen wuterfüllten Blick zu."
+    },
+    "fuchsteufelswild": {
+      "bedeutung": "Außer sich vor Wut; umgangssprachlich, klingt leicht komisch.",
+      "beispiel": "Meine Oma wird fuchsteufelswild, wenn jemand durch ihre Beete läuft."
+    },
+    "stinkwütend": {
+      "bedeutung": "Sehr wütend; umgangssprachlich und deutlich.",
+      "beispiel": "Sie ist stinkwütend, weil er schon wieder abgesagt hat."
+    },
+    "stinksauer": {
+      "bedeutung": "Sehr verärgert, meist auf eine bestimmte Person; umgangssprachlich.",
+      "beispiel": "Papa ist stinksauer wegen der Beule im Auto."
+    },
+    "stocksauer": {
+      "bedeutung": "Sehr verärgert und nicht bereit, darüber hinwegzusehen; umgangssprachlich.",
+      "beispiel": "Seit dem Streit ist er stocksauer auf seinen Bruder."
+    },
+    "fuchsig": {
+      "bedeutung": "Gereizt und wütend, weil etwas nicht klappt oder einer nervt; umgangssprachlich.",
+      "beispiel": "Dieses ewige Warten macht mich ganz fuchsig."
+    },
+    "erbost": {
+      "bedeutung": "Sehr verärgert über das Verhalten anderer; eher schriftsprachlich.",
+      "beispiel": "Erboste Anwohner beschwerten sich über den Lärm."
+    },
+    "ergrimmt": {
+      "bedeutung": "Von tiefem, hartem Zorn gepackt; gehoben und veraltend.",
+      "beispiel": "Ergrimmt über den Verrat, schwor er, nie zurückzukehren."
+    },
+    "grimmig": {
+      "bedeutung": "Die Wut steht einem hart und finster ins Gesicht geschrieben.",
+      "beispiel": "Der Türsteher musterte uns mit grimmiger Miene."
+    },
+    "ingrimmig": {
+      "bedeutung": "Voll Zorn, den man in sich hineinfrisst; gehoben.",
+      "beispiel": "Ingrimmig schwieg er zu den Vorwürfen."
+    },
+    "furios": {
+      "bedeutung": "Wild und leidenschaftlich; heute oft lobend für etwas Mitreißendes.",
+      "beispiel": "Nach der Pause legte die Mannschaft furios los."
+    },
+    "ungestüm": {
+      "bedeutung": "Man handelt stürmisch und ohne Zurückhaltung; nicht immer aus Wut.",
+      "beispiel": "Ungestüm fiel sie ihm ins Wort."
+    },
+    "jähzornig": {
+      "bedeutung": "Man neigt zu plötzlichen Wutausbrüchen, die andere erschrecken.",
+      "beispiel": "Vor dem jähzornigen Nachbarn hatten alle Kinder Angst."
+    },
+    "hitzig": {
+      "bedeutung": "Man gerät schnell in Erregung und redet oder handelt dann unüberlegt.",
+      "beispiel": "Am Stammtisch kam es zu einer hitzigen Diskussion."
+    },
+    "heißblütig": {
+      "bedeutung": "Vom Temperament her leidenschaftlich und leicht erregbar.",
+      "beispiel": "Mein heißblütiger Onkel streitet und versöhnt sich am selben Abend."
+    },
+    "unbeherrscht": {
+      "bedeutung": "Man lässt seinen Gefühlen freien Lauf, statt sich zu zügeln.",
+      "beispiel": "Seine unbeherrschte Reaktion tat ihm später leid."
+    },
+    "explosiv": {
+      "bedeutung": "So angespannt, dass ein kleiner Anlass für einen Ausbruch reicht.",
+      "beispiel": "Nach der Niederlage war die Stimmung in der Kabine explosiv."
+    },
+    "tobsüchtig": {
+      "bedeutung": "Man rast in blinder Wut und ist nicht mehr zu bremsen; auch übertreibend gebraucht.",
+      "beispiel": "Er wurde fast tobsüchtig, als der Computer zum dritten Mal abstürzte."
+    },
+    "kratzbürstig": {
+      "bedeutung": "Man wehrt jede Annäherung mit spitzen Bemerkungen ab; umgangssprachlich.",
+      "beispiel": "Vor dem ersten Kaffee ist sie ziemlich kratzbürstig."
+    },
+    "bissig": {
+      "bedeutung": "Man sagt scharfe Dinge, die treffen sollen.",
+      "beispiel": "Auf die harmlose Frage kam nur ein bissiger Kommentar."
+    },
+    "schnippisch": {
+      "bedeutung": "Man antwortet kurz, frech und von oben herab.",
+      "beispiel": "Schnippisch erklärte sie, das gehe ihn gar nichts an."
+    },
+    "spitz": {
+      "bedeutung": "Kleine, gezielte Stiche in der Wortwahl; höflich im Ton, aber verletzend.",
+      "beispiel": "Ihre spitze Bemerkung über das Essen war nicht zu überhören."
+    },
+    "patzig": {
+      "bedeutung": "Man gibt eine freche, unfreundliche Antwort, oft aus Trotz.",
+      "beispiel": "Der Junge wurde patzig, als er sein Handy weglegen sollte."
+    },
+    "pampig": {
+      "bedeutung": "Man reagiert frech und grob auf eine normale Frage; umgangssprachlich.",
+      "beispiel": "Der Kellner wurde pampig, als wir nach der Rechnung fragten."
+    },
+    "barsch": {
+      "bedeutung": "Man spricht kurz, laut und unfreundlich, fast wie im Befehlston.",
+      "beispiel": "In barschem Ton schickte er uns vom Hof."
+    },
+    "schroff": {
+      "bedeutung": "Man weist jemanden hart und ohne Erklärung ab.",
+      "beispiel": "Meine Bitte lehnte sie schroff ab."
+    },
+    "ruppig": {
+      "bedeutung": "Man ist grob im Ton oder im Umgang, ohne Rücksicht auf andere.",
+      "beispiel": "Beim Einsteigen ging es ziemlich ruppig zu."
+    },
+    "unwirsch": {
+      "bedeutung": "Man reagiert kurz und ungehalten, weil man gestört wird.",
+      "beispiel": "Unwirsch winkte er ab und las weiter."
+    },
+    "unleidlich": {
+      "bedeutung": "Schlecht gelaunt und für andere schwer auszuhalten.",
+      "beispiel": "Wenn sie Hunger hat, wird sie unleidlich."
+    },
+    "quengelig": {
+      "bedeutung": "Man jammert und bettelt in weinerlichem Ton; meist über Kinder.",
+      "beispiel": "Nach drei Stunden Autofahrt wurden die Kleinen quengelig."
+    },
+    "nörglerisch": {
+      "bedeutung": "Man findet an allem etwas auszusetzen; abwertend.",
+      "beispiel": "Sein nörglerischer Ton verdarb allen die Freude am Ausflug."
+    },
+    "meckernd": {
+      "bedeutung": "Man beschwert sich laut über Kleinigkeiten; umgangssprachlich.",
+      "beispiel": "Meckernd räumte er die Spülmaschine aus."
+    },
+    "motzig": {
+      "bedeutung": "Man zeigt seinen Unmut offen und unfreundlich; umgangssprachlich.",
+      "beispiel": "Sei nicht so motzig, ich kann nichts für das Wetter."
+    },
+    "maulig": {
+      "bedeutung": "Man ist beleidigt und beschwert sich halblaut; umgangssprachlich.",
+      "beispiel": "Etwas maulig kam er dann doch mit zum Spaziergang."
+    },
+    "griesgrämig": {
+      "bedeutung": "Man ist dauerhaft schlecht gelaunt und hat an nichts Freude.",
+      "beispiel": "Der griesgrämige Hausmeister grüßt nie zurück."
+    },
+    "grantig": {
+      "bedeutung": "Schlecht gelaunt und kurz angebunden; vor allem in Süddeutschland und Österreich.",
+      "beispiel": "Ohne Frühstück ist der Opa grantig."
+    },
+    "grummelig": {
+      "bedeutung": "Leicht verstimmt, man brummt vor sich hin; umgangssprachlich und eher harmlos.",
+      "beispiel": "Sonntags um sieben bin ich noch etwas grummelig."
+    },
+    "brummig": {
+      "bedeutung": "Wortkarg und unfreundlich im Ton, oft ohne es böse zu meinen.",
+      "beispiel": "Hinter seiner brummigen Art steckt ein weiches Herz."
+    },
+    "knurrig": {
+      "bedeutung": "Man antwortet kurz und gereizt, als wolle man in Ruhe gelassen werden.",
+      "beispiel": "Ein knurriger Gruß war alles, was er herausbrachte."
+    },
+    "muffig": {
+      "bedeutung": "Man zieht ein unfreundliches Gesicht und sagt wenig; umgangssprachlich.",
+      "beispiel": "Die muffige Verkäuferin sah nicht einmal auf."
+    },
+    "miesepetrig": {
+      "bedeutung": "Man ist missmutig und steckt andere damit an; umgangssprachlich.",
+      "beispiel": "Mit deiner miesepetrigen Laune verdirbst du uns den Abend."
+    },
+    "sauertöpfisch": {
+      "bedeutung": "Man wirkt humorlos und ständig missvergnügt; abwertend.",
+      "beispiel": "Mit sauertöpfischer Miene sah er den Kindern beim Spielen zu."
+    },
+    "verbiestert": {
+      "bedeutung": "Man hat sich in seinen Ärger verrannt und ist hart geworden; umgangssprachlich.",
+      "beispiel": "Verbiestert hielt sie an ihrer Meinung fest."
+    },
+    "verdrießlich": {
+      "bedeutung": "Man ist lustlos und missgestimmt, weil einem etwas nicht passt; leicht gehoben.",
+      "beispiel": "Verdrießlich starrte er in den Regen hinaus."
+    },
+    "verdrossen": {
+      "bedeutung": "Man hat die Lust verloren, weil sich trotz allem nichts bessert.",
+      "beispiel": "Verdrossen gab sie nach der zehnten Absage die Suche auf."
+    },
+    "missmutig": {
+      "bedeutung": "Unzufrieden und schlecht gelaunt, was man einem auch ansieht.",
+      "beispiel": "Missmutig stocherte er in seinem Essen herum."
+    },
+    "übellaunig": {
+      "bedeutung": "In schlechter Stimmung, die andere zu spüren bekommen.",
+      "beispiel": "Montags ist unser Chef oft übellaunig."
+    },
+    "schlechtgelaunt": {
+      "bedeutung": "Man ist in schlechter Stimmung; das neutrale Alltagswort dafür.",
+      "beispiel": "Schlechtgelaunt schleppte sie sich ins Büro."
+    },
+    "missgelaunt": {
+      "bedeutung": "In schlechter Stimmung; klingt etwas gewählter.",
+      "beispiel": "Missgelaunt blätterte er in der Zeitung."
+    },
+    "missgestimmt": {
+      "bedeutung": "Etwas hat einem die Laune verdorben; gehoben.",
+      "beispiel": "Die Nachricht ließ ihn missgestimmt zurück."
+    },
+    "entnervt": {
+      "bedeutung": "Die Nerven sind am Ende, man gibt auf.",
+      "beispiel": "Entnervt klappte sie nach dem fünften Versuch die Anleitung zu."
+    },
+    "angenervt": {
+      "bedeutung": "Leicht gereizt, weil etwas lästig ist; umgangssprachlich.",
+      "beispiel": "Angenervt verdrehte sie die Augen."
+    },
+    "unausgeglichen": {
+      "bedeutung": "Es fehlt die innere Ruhe, die Stimmung schwankt.",
+      "beispiel": "Ohne Sport bin ich schnell unausgeglichen."
+    },
+    "ungeduldig": {
+      "bedeutung": "Man kann nicht ruhig abwarten.",
+      "beispiel": "Ungeduldig trommelte er mit den Fingern auf den Tisch."
+    },
+    "sauer": {
+      "bedeutung": "Man nimmt jemandem etwas übel; das häufigste Alltagswort für verärgert.",
+      "beispiel": "Bist du noch sauer wegen gestern?"
+    },
+    "angesäuert": {
+      "bedeutung": "Ein wenig beleidigt oder verärgert; umgangssprachlich.",
+      "beispiel": "Leicht angesäuert reagierte er auf den Scherz."
+    },
+    "angefressen": {
+      "bedeutung": "Verärgert und in seinem Stolz getroffen; umgangssprachlich.",
+      "beispiel": "Der Stürmer war nach seiner Auswechslung sichtlich angefressen."
+    },
+    "vergrätzt": {
+      "bedeutung": "Man ist verärgert, weil man sich schlecht behandelt fühlt; umgangssprachlich.",
+      "beispiel": "Die vergrätzten Kunden kauften lieber woanders."
+    },
+    "verschnupft": {
+      "bedeutung": "Leicht beleidigt, ohne es offen zu sagen; umgangssprachlich.",
+      "beispiel": "Dass wir ihn nicht gefragt hatten, nahm er verschnupft zur Kenntnis."
+    },
+    "eingeschnappt": {
+      "bedeutung": "Wegen einer Kleinigkeit beleidigt; umgangssprachlich.",
+      "beispiel": "Jetzt sei nicht gleich eingeschnappt, das war ein Witz."
+    },
+    "schmollend": {
+      "bedeutung": "Man zieht sich beleidigt zurück und schweigt, bis sich jemand kümmert.",
+      "beispiel": "Schmollend saß sie auf der Treppe und wollte nicht mitspielen."
+    },
+    "verstimmt": {
+      "bedeutung": "Leicht verärgert über jemanden; zurückhaltend ausgedrückt.",
+      "beispiel": "Über die späte Absage waren die Gastgeber verstimmt."
+    },
+    "ungehalten": {
+      "bedeutung": "Man zeigt deutlich seinen Unmut, bleibt aber in der Form; gehoben.",
+      "beispiel": "Der Richter wurde ungehalten, als erneut ein Handy klingelte."
+    },
+    "ungnädig": {
+      "bedeutung": "Schlecht gelaunt und nicht bereit zur Nachsicht; oft leicht ironisch.",
+      "beispiel": "Ungnädig nahm sie seine Entschuldigung entgegen."
+    },
+    "indigniert": {
+      "bedeutung": "Peinlich berührt und empört über schlechtes Benehmen; bildungssprachlich.",
+      "beispiel": "Indigniert zog sie die Augenbrauen hoch."
+    },
+    "pikiert": {
+      "bedeutung": "Leicht gekränkt über etwas Unpassendes; man lässt es sich vornehm anmerken.",
+      "beispiel": "Als er sie duzte, blickte sie pikiert zur Seite."
+    },
+    "erhitzt": {
+      "bedeutung": "Man hat sich in Erregung geredet, besonders im Streit.",
+      "beispiel": "Der Moderator versuchte, die erhitzten Gemüter zu beruhigen."
+    },
+    "geladen": {
+      "bedeutung": "Voller aufgestauter Wut, kurz vor dem Ausbruch; umgangssprachlich.",
+      "beispiel": "Sprich ihn besser nicht an, er ist heute geladen."
+    },
+    "aufgestachelt": {
+      "bedeutung": "Andere haben einen gezielt gereizt und in Wut gebracht.",
+      "beispiel": "Von seinen Freunden aufgestachelt, warf er den ersten Stein."
+    },
+    "aufgehetzt": {
+      "bedeutung": "Durch Hetze gegen jemanden aufgebracht.",
+      "beispiel": "Die aufgehetzte Menge zog vor das Rathaus."
+    },
+    "ausgebremst": {
+      "bedeutung": "Man kommt gut voran und wird dann von außen gestoppt.",
+      "beispiel": "Durch die neue Vorschrift fühlte sich das Team ausgebremst."
+    },
+    "blockiert": {
+      "bedeutung": "Man will, aber es geht nichts mehr, innerlich oder von außen.",
+      "beispiel": "Sie saß vor dem leeren Blatt und war völlig blockiert."
+    },
+    "gegängelt": {
+      "bedeutung": "Man wird ständig mit kleinen Vorschriften gelenkt; abwertend.",
+      "beispiel": "Viele Lehrkräfte fühlen sich von den Behörden gegängelt."
+    },
+    "bevormundet": {
+      "bedeutung": "Andere entscheiden für einen, als könnte man es nicht selbst.",
+      "beispiel": "Mit achtzehn wollte er nicht mehr bevormundet werden."
+    },
+    "eingeschränkt": {
+      "bedeutung": "Man kann weniger tun oder entscheiden, als man möchte.",
+      "beispiel": "Mit dem Gipsbein fühlte sie sich im Alltag stark eingeschränkt."
+    },
+    "unterdrückt": {
+      "bedeutung": "Jemand mit mehr Macht hält einen klein und unfrei.",
+      "beispiel": "Das unterdrückte Volk wehrte sich."
+    },
+    "provoziert": {
+      "bedeutung": "Man fühlt sich absichtlich gereizt und zu einer Reaktion gedrängt.",
+      "beispiel": "Durch sein Grinsen fühlte sie sich provoziert."
+    },
+    "brüskiert": {
+      "bedeutung": "Schroff und unhöflich behandelt, oft vor anderen; gehoben.",
+      "beispiel": "Brüskiert verließ der Botschafter den Empfang."
+    },
+    "vorwurfsvoll": {
+      "bedeutung": "Man zeigt jemandem, dass man ihm die Schuld gibt.",
+      "beispiel": "Der Hund sah mich vorwurfsvoll an, weil ich ohne ihn ging."
+    },
+    "anklagend": {
+      "bedeutung": "Man macht jemanden offen für etwas verantwortlich; stärker als ein leiser Vorwurf.",
+      "beispiel": "Anklagend zeigte sie auf die zerbrochene Vase."
+    },
+    "streitbar": {
+      "bedeutung": "Man scheut keinen Streit, wenn es um die eigene Überzeugung geht; oft anerkennend.",
+      "beispiel": "Sie war eine streitbare Kämpferin für das Frauenwahlrecht."
+    },
+    "aufsässig": {
+      "bedeutung": "Man widersetzt sich ständig denen, die etwas zu sagen haben.",
+      "beispiel": "Der aufsässige Schüler flog zum dritten Mal aus dem Unterricht."
+    },
+    "renitent": {
+      "bedeutung": "Man widersetzt sich hartnäckig jeder Anordnung; bildungssprachlich.",
+      "beispiel": "Ein renitenter Fahrgast weigerte sich, auszusteigen."
+    },
+    "aufmüpfig": {
+      "bedeutung": "Man widerspricht frech Höhergestellten; umgangssprachlich, oft mit Sympathie.",
+      "beispiel": "Die aufmüpfige Praktikantin stellte den ganzen Plan infrage."
+    },
+    "rebellisch": {
+      "bedeutung": "Man lehnt sich gegen Regeln oder Autoritäten auf.",
+      "beispiel": "In ihrer rebellischen Phase färbte sie sich die Haare grün."
+    },
+    "aufbegehrend": {
+      "bedeutung": "Man wehrt sich gegen etwas, das man lange hingenommen hat; gehoben.",
+      "beispiel": "Aufbegehrend schlug er mit der Hand auf den Tisch."
+    },
+    "protestierend": {
+      "bedeutung": "Man sagt oder zeigt offen, dass man nicht einverstanden ist.",
+      "beispiel": "Protestierend hob sie die Hände."
+    },
+    "nachtragend": {
+      "bedeutung": "Man verzeiht schwer und erinnert sich lange an Kränkungen.",
+      "beispiel": "Zum Glück ist meine Schwester nicht nachtragend."
+    },
+    "unversöhnlich": {
+      "bedeutung": "Man ist zu keinem Frieden bereit, egal was der andere anbietet.",
+      "beispiel": "Die beiden Familien standen sich unversöhnlich gegenüber."
+    },
+    "unnachgiebig": {
+      "bedeutung": "Man rückt keinen Schritt von seiner Haltung ab.",
+      "beispiel": "In der Lohnfrage blieb die Gewerkschaft unnachgiebig."
+    },
+    "bitter": {
+      "bedeutung": "Voller Schmerz und Groll über etwas, das man als ungerecht erlebt.",
+      "beispiel": "Bitter lachte er auf, als er das Urteil hörte."
+    },
+    "erbittert": {
+      "bedeutung": "Voll zäher, tiefer Wut; oft über Kämpfe, in denen keiner nachgibt.",
+      "beispiel": "Um das Erbe führten sie einen erbitterten Streit."
+    },
+    "verbissen": {
+      "bedeutung": "Man hält mit zusammengebissenen Zähnen an etwas fest, ohne Leichtigkeit.",
+      "beispiel": "Verbissen kämpfte er um jeden Punkt."
+    },
+    "rachedurstig": {
+      "bedeutung": "Man sehnt sich heftig nach Rache; gehoben, oft in Geschichten.",
+      "beispiel": "Der rachedurstige Ritter verfolgte seinen Feind durch das ganze Land."
+    },
+    "vergeltungssüchtig": {
+      "bedeutung": "Man ist davon besessen, Gleiches mit Gleichem heimzuzahlen; selten.",
+      "beispiel": "Vergeltungssüchtig wartete er jahrelang auf seine Gelegenheit."
+    },
+    "rachelüstern": {
+      "bedeutung": "Man freut sich schon gierig darauf, es jemandem heimzuzahlen; gehoben.",
+      "beispiel": "Rachelüstern schmiedete sie ihren Plan."
+    },
+    "hassend": {
+      "bedeutung": "Man empfindet in diesem Moment Hass; selten allein gebraucht.",
+      "beispiel": "Einander hassend, lebten sie jahrelang Tür an Tür."
+    },
+    "feindlich": {
+      "bedeutung": "Man behandelt jemanden als Gegner.",
+      "beispiel": "Die Neuen im Dorf spürten die feindlichen Blicke."
+    },
+    "gehässig": {
+      "bedeutung": "Man will mit kleinen Gemeinheiten verletzen und freut sich daran.",
+      "beispiel": "Hinter ihrem Rücken fielen gehässige Bemerkungen."
+    },
+    "boshaft": {
+      "bedeutung": "Man tut anderen mit Absicht weh und hat Spaß daran.",
+      "beispiel": "Mit boshaftem Lächeln verriet er das Geheimnis."
+    },
+    "böse": {
+      "bedeutung": "Wütend auf jemanden, der einem etwas getan hat; auch für schlechte Absichten.",
+      "beispiel": "Sei mir nicht böse, ich habe es wirklich vergessen."
+    },
+    "giftig": {
+      "bedeutung": "Voller Bosheit, die sich in scharfen Worten oder Blicken zeigt.",
+      "beispiel": "Die beiden warfen sich giftige Blicke zu."
+    },
+    "menschenfeindlich": {
+      "bedeutung": "Man lehnt andere Menschen ab oder verachtet sie; auch für Ideologien.",
+      "beispiel": "Gegen menschenfeindliche Parolen muss man etwas sagen."
+    },
+    "misanthropisch": {
+      "bedeutung": "Man hat eine schlechte Meinung von den Menschen und meidet sie; bildungssprachlich.",
+      "beispiel": "Der misanthropische Schriftsteller lebte allein auf einer Insel."
+    },
+    "angriffslustig": {
+      "bedeutung": "Man wartet nur darauf, jemanden anzugehen, mit Worten oder auf dem Spielfeld.",
+      "beispiel": "Angriffslustig eröffnete sie die Debatte."
+    },
+    "kampflustig": {
+      "bedeutung": "Man hat richtig Lust, sich mit jemandem zu messen.",
+      "beispiel": "Kampflustig krempelte er die Ärmel hoch."
+    },
+    "streitlustig": {
+      "bedeutung": "Man hat Freude am Wortgefecht.",
+      "beispiel": "Streitlustig nahm er jedes Argument auseinander."
+    },
+    "streitsüchtig": {
+      "bedeutung": "Man sucht ständig Streit, auch ohne Grund; abwertend.",
+      "beispiel": "Mit dem streitsüchtigen Mieter will niemand mehr reden."
+    },
+    "zänkisch": {
+      "bedeutung": "Man zankt oft und gern um Kleinigkeiten; abwertend.",
+      "beispiel": "Die zänkischen Geschwister stritten sogar um den Fensterplatz."
+    },
+    "provokant": {
+      "bedeutung": "Man reizt andere mit Absicht, damit sie reagieren.",
+      "beispiel": "Provokant legte er die Füße auf den Tisch."
+    },
+    "herausfordernd": {
+      "bedeutung": "Man zeigt dem anderen: Trau dich doch!",
+      "beispiel": "Herausfordernd sah sie ihm in die Augen."
+    },
+    "konfrontativ": {
+      "bedeutung": "Man geht direkt in den Konflikt, statt auszuweichen oder zu vermitteln.",
+      "beispiel": "Sein konfrontativer Stil kommt in Verhandlungen schlecht an."
+    },
+    "geringschätzig": {
+      "bedeutung": "Man zeigt, dass man von jemandem oder etwas wenig hält.",
+      "beispiel": "Geringschätzig schob er das Geschenk beiseite."
+    },
+    "abschätzig": {
+      "bedeutung": "Man beurteilt jemanden abwertend, oft mit einem Blick von oben bis unten.",
+      "beispiel": "Er spürte die abschätzigen Blicke auf seinen alten Schuhen."
+    },
+    "abfällig": {
+      "bedeutung": "Man redet schlecht und ohne Achtung über jemanden.",
+      "beispiel": "Über Kollegen äußert sie sich nie abfällig."
+    },
+    "despektierlich": {
+      "bedeutung": "Es fehlt der Respekt, der jemandem zusteht; bildungssprachlich.",
+      "beispiel": "Seine despektierliche Bemerkung über den Bürgermeister sorgte für Ärger."
+    },
+    "respektlos": {
+      "bedeutung": "Man achtet die Würde oder die Grenzen anderer nicht.",
+      "beispiel": "Ich finde es respektlos, wenn man andere nie ausreden lässt."
+    },
+    "herablassend": {
+      "bedeutung": "Man behandelt andere, als stünden sie unter einem.",
+      "beispiel": "Der Arzt erklärte mir alles in herablassendem Ton."
+    },
+    "gönnerhaft": {
+      "bedeutung": "Man tut großzügig und lässt andere dabei spüren, dass man über ihnen steht.",
+      "beispiel": "Gönnerhaft klopfte er dem Lehrling auf die Schulter."
+    },
+    "überheblich": {
+      "bedeutung": "Man hält sich für besser als andere und zeigt es.",
+      "beispiel": "Nach dem ersten Erfolg wurde er überheblich."
+    },
+    "hochmütig": {
+      "bedeutung": "Man blickt stolz auf andere herab; klingt etwas altmodisch.",
+      "beispiel": "Hochmütig ging die Gräfin an den Bettlern vorbei."
+    },
+    "selbstgefällig": {
+      "bedeutung": "Man ist sehr zufrieden mit sich und lässt keine Kritik an sich heran.",
+      "beispiel": "Selbstgefällig lehnte er sich im Sessel zurück."
+    },
+    "höhnisch": {
+      "bedeutung": "Man lacht offen und verletzend über jemanden.",
+      "beispiel": "Höhnisches Gelächter begleitete ihn von der Bühne."
+    },
+    "hämisch": {
+      "bedeutung": "Man freut sich heimlich und boshaft, wenn anderen etwas misslingt.",
+      "beispiel": "Hämisch grinste er, als der Rivale stolperte."
+    },
+    "schadenfroh": {
+      "bedeutung": "Man freut sich über das Pech anderer; oft auch harmlos gemeint.",
+      "beispiel": "Schadenfroh lachten wir, als er in die Pfütze trat."
+    },
+    "sarkastisch": {
+      "bedeutung": "Mit beißendem Spott, der oft das Gegenteil von dem sagt, was gemeint ist.",
+      "beispiel": "Als alles schiefging, gratulierte sie ihm sarkastisch zu seinem tollen Plan."
+    },
+    "zynisch": {
+      "bedeutung": "Man glaubt nicht mehr an das Gute und spottet auch über Leid und Werte.",
+      "beispiel": "Nach zwanzig Jahren in der Politik war er zynisch geworden."
+    },
+    "ironisch": {
+      "bedeutung": "Man sagt mit Augenzwinkern das Gegenteil von dem, was man meint.",
+      "beispiel": "Sein Lob war natürlich ironisch gemeint."
+    },
+    "süffisant": {
+      "bedeutung": "Man zeigt spöttisch und genüsslich, dass man sich überlegen fühlt; bildungssprachlich.",
+      "beispiel": "Mit süffisantem Lächeln korrigierte sie seinen Fehler."
+    },
+    "mokant": {
+      "bedeutung": "Man macht sich fein und leicht überlegen über etwas lustig; bildungssprachlich, selten.",
+      "beispiel": "Um seine Lippen spielte ein mokantes Lächeln."
+    },
+    "ekelerfüllt": {
+      "bedeutung": "Ganz von Abscheu erfasst.",
+      "beispiel": "Ekelerfüllt wandte sie sich von dem verdorbenen Fleisch ab."
+    },
+    "abgestoßen": {
+      "bedeutung": "Etwas ist einem so zuwider, dass man Abstand sucht.",
+      "beispiel": "Von seiner Prahlerei fühlte sie sich abgestoßen."
+    },
+    "degoutiert": {
+      "bedeutung": "Vom schlechten Geschmack einer Sache angewidert; bildungssprachlich, selten.",
+      "beispiel": "Degoutiert legte der Kritiker das Buch beiseite."
+    },
+    "neidzerfressen": {
+      "bedeutung": "Der Neid ist so stark, dass er einen innerlich kaputt macht.",
+      "beispiel": "Neidzerfressen verfolgte er jeden Erfolg seines früheren Freundes."
+    },
+    "missgünstig": {
+      "bedeutung": "Man gönnt anderen ihr Glück nicht.",
+      "beispiel": "Missgünstige Nachbarn redeten über das neue Auto."
+    },
+    "habgierig": {
+      "bedeutung": "Man will immer mehr besitzen, ohne Rücksicht auf andere.",
+      "beispiel": "Die habgierigen Erben stritten schon bei der Beerdigung ums Geld."
+    },
+    "gierig": {
+      "bedeutung": "Man will etwas unbedingt und kann nicht genug davon bekommen.",
+      "beispiel": "Gierig griff er nach dem letzten Stück Kuchen."
+    },
+    "besitzergreifend": {
+      "bedeutung": "Man will einen Menschen ganz für sich allein haben.",
+      "beispiel": "Seine besitzergreifende Art nahm ihr die Luft zum Atmen."
+    },
+    "klammernd": {
+      "bedeutung": "Man hält jemanden aus Angst vor Verlust zu fest und lässt ihm wenig Freiraum.",
+      "beispiel": "Eine klammernde Mutter macht es Kindern schwer, auszuziehen."
+    },
+    "verlustängstlich": {
+      "bedeutung": "Man fürchtet ständig, einen geliebten Menschen zu verlieren; selten.",
+      "beispiel": "Seit der Trennung ist er in Beziehungen verlustängstlich."
+    },
+    "störrisch": {
+      "bedeutung": "Man lässt sich durch nichts bewegen, wie ein Esel, der stehen bleibt.",
+      "beispiel": "Störrisch weigerte er sich, nach dem Weg zu fragen."
+    },
+    "uneinsichtig": {
+      "bedeutung": "Man sieht seinen Fehler nicht ein, auch wenn er klar benannt wird.",
+      "beispiel": "Vor Gericht zeigte sich der Raser uneinsichtig."
+    },
+    "widerspenstig": {
+      "bedeutung": "Man fügt sich nicht und macht es anderen schwer; auch über Haare oder Dinge.",
+      "beispiel": "Das widerspenstige Pony wollte nicht in den Stall."
+    },
+    "widerborstig": {
+      "bedeutung": "Man ist sperrig im Umgang und gibt nicht ohne Weiteres nach.",
+      "beispiel": "Die widerborstige Zeugin beantwortete jede Frage mit einer Gegenfrage."
+    },
+    "abweisend": {
+      "bedeutung": "Man zeigt kühl, dass man keinen Kontakt will.",
+      "beispiel": "Auf meinen Gruß reagierte sie abweisend."
+    },
+    "abgeneigt": {
+      "bedeutung": "Man hält nicht viel von etwas; meist verneint gebraucht.",
+      "beispiel": "Einem Stück Torte wäre ich nicht abgeneigt."
+    },
+    "unfreundlich": {
+      "bedeutung": "Man ist im Umgang nicht nett oder höflich.",
+      "beispiel": "Am Telefon war der Mann ausgesprochen unfreundlich."
+    },
+    "widerwillig": {
+      "bedeutung": "Man tut etwas, obwohl man es eigentlich nicht will.",
+      "beispiel": "Widerwillig gab er ihr die Fernbedienung."
+    },
+    "unwillig": {
+      "bedeutung": "Man hat keine Lust auf etwas und zeigt es.",
+      "beispiel": "Unwillig schüttelte sie den Kopf."
     }
   }
 }
