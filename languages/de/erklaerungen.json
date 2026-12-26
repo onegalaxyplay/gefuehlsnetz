@@ -1,5 +1,5 @@
 {
-  "beschreibung": "Erklärungen und Beispielsätze zu den Gefühlswörtern. Schlüssel ist das Wort aus emotionen.json. Nach Änderungen: python3 daten_aktualisieren.py",
+  "beschreibung": "Erklärungen und Beispielsätze zu den Gefühlswörtern. Schlüssel ist das Wort aus emotionen.json. Nach Änderungen: python3 build.py",
   "woerter": {
     "freudig": {
       "bedeutung": "Sammelbegriff für helle, angenehme Gefühle: Man erlebt etwas als gut und möchte es festhalten.",
@@ -673,6 +673,782 @@
     "ablehnend": {
       "bedeutung": "Innerlich Nein sagen zu jemandem oder etwas und auf Abstand gehen.",
       "beispiel": "Auf den Vorschlag reagierte sie ablehnend."
+    },
+    "todunglücklich": {
+      "bedeutung": "So unglücklich, dass man es kaum aushält; die geläufigste Steigerung.",
+      "beispiel": "Seit dem Umzug ist sie todunglücklich."
+    },
+    "kreuzunglücklich": {
+      "bedeutung": "Durch und durch unglücklich; umgangssprachlich und etwas altmodisch.",
+      "beispiel": "Im Internat war er anfangs kreuzunglücklich."
+    },
+    "sterbensunglücklich": {
+      "bedeutung": "Unglücklich bis zum Äußersten; selten und mit einem Hang zum Dramatischen.",
+      "beispiel": "Mit fünfzehn war ich sterbensunglücklich verliebt."
+    },
+    "todtraurig": {
+      "bedeutung": "So traurig, dass nichts anderes mehr Platz hat.",
+      "beispiel": "Als die Katze nicht zurückkam, waren die Kinder todtraurig."
+    },
+    "sterbenstraurig": {
+      "bedeutung": "Wie todtraurig, aber seltener und gefühlsbetonter.",
+      "beispiel": "Nach dem Abschied am Bahnhof war sie sterbenstraurig."
+    },
+    "tieftraurig": {
+      "bedeutung": "Von einer stillen Traurigkeit, die bis ins Innerste reicht.",
+      "beispiel": "Er sah sie mit tieftraurigen Augen an."
+    },
+    "tiefbetrübt": {
+      "bedeutung": "Schwer getroffen von einem Verlust; förmlich, oft in Todesanzeigen.",
+      "beispiel": "Tiefbetrübt nehmen wir Abschied von unserer Großmutter."
+    },
+    "gedrückt": {
+      "bedeutung": "Die Stimmung ist niedrig, man spricht leiser und lacht kaum; oft für eine ganze Runde gesagt.",
+      "beispiel": "Beim Abendessen war die Stimmung gedrückt."
+    },
+    "beschwert": {
+      "bedeutung": "Man trägt innerlich an etwas, etwa an einer Sorge oder einem schlechten Gewissen.",
+      "beispiel": "Mit beschwertem Herzen unterschrieb er den Vertrag."
+    },
+    "gedämpft": {
+      "bedeutung": "Freude und Schwung sind zurückgenommen, ohne dass man richtig traurig ist.",
+      "beispiel": "Nach der Verletzung des Torwarts jubelten die Fans nur gedämpft."
+    },
+    "trübselig": {
+      "bedeutung": "Traurig und ohne Schwung; wirkt auf andere oft ein wenig mitleiderregend.",
+      "beispiel": "Trübselig rührte er in seinem kalten Kaffee."
+    },
+    "trübsinnig": {
+      "bedeutung": "In dunkle Gedanken versunken, aus denen man schwer herausfindet.",
+      "beispiel": "An langen Regentagen wird sie trübsinnig."
+    },
+    "freudlos": {
+      "bedeutung": "Nichts macht mehr Spaß; der Alltag läuft ohne helle Momente ab.",
+      "beispiel": "Freudlos packte sie die Geschenke aus."
+    },
+    "verdüstert": {
+      "bedeutung": "Die eben noch gute Stimmung ist dunkel geworden.",
+      "beispiel": "Als ihr Name fiel, war sein Gesicht plötzlich verdüstert."
+    },
+    "umwölkt": {
+      "bedeutung": "Ein Schatten von Sorge oder Traurigkeit liegt über jemandem; dichterisch.",
+      "beispiel": "Mit umwölkter Stirn las sie den Brief."
+    },
+    "gramvoll": {
+      "bedeutung": "Voll von tiefem, nagendem Kummer; gehoben.",
+      "beispiel": "Gramvoll wandte sie den Blick ab."
+    },
+    "gramerfüllt": {
+      "bedeutung": "Ganz von Gram ausgefüllt, sodass für anderes kein Raum bleibt; gehoben.",
+      "beispiel": "Gramerfüllt saß der Vater im leeren Kinderzimmer."
+    },
+    "gramgebeugt": {
+      "bedeutung": "Der Kummer lastet so schwer, dass man ihn an der Haltung sieht.",
+      "beispiel": "Gramgebeugt ging der Witwer hinter dem Sarg her."
+    },
+    "vergrämt": {
+      "bedeutung": "Von langem Kummer verbittert und freudlos geworden.",
+      "beispiel": "Der vergrämte Nachbar grüßte niemanden mehr."
+    },
+    "verhärmt": {
+      "bedeutung": "Kummer und Entbehrung haben sich ins Gesicht eingegraben.",
+      "beispiel": "Vom Foto blickte ihr eine verhärmte Frau entgegen."
+    },
+    "abgehärmt": {
+      "bedeutung": "Vor Sorge blass und mager geworden; betont die körperlichen Spuren.",
+      "beispiel": "Nach den Monaten am Krankenbett sah er abgehärmt aus."
+    },
+    "leidvoll": {
+      "bedeutung": "Mit viel Leid verbunden; meist für Zeiten und Erfahrungen gesagt.",
+      "beispiel": "Über diese leidvollen Jahre sprach sie ungern."
+    },
+    "leidgeprüft": {
+      "bedeutung": "Man hat schon viel Schweres durchgemacht und trägt es mit sich.",
+      "beispiel": "Die leidgeprüfte Familie verlor nun auch noch ihr Haus."
+    },
+    "leiderfüllt": {
+      "bedeutung": "Ganz von Leid durchdrungen; gehoben und umfassender als schmerzerfüllt.",
+      "beispiel": "Leiderfüllt klang ihre Stimme am Telefon."
+    },
+    "leidend": {
+      "bedeutung": "Etwas quält einen über längere Zeit, seelisch oder körperlich.",
+      "beispiel": "Er wirkte still und leidend, klagte aber nie."
+    },
+    "wund": {
+      "bedeutung": "Innerlich verletzt und so empfindlich, dass jede Berührung schmerzt.",
+      "beispiel": "Nach dem Streit war sie innerlich ganz wund."
+    },
+    "elend": {
+      "bedeutung": "Es geht einem durch und durch schlecht, oft auch körperlich.",
+      "beispiel": "Nach der schlaflosen Nacht fühlte er sich elend."
+    },
+    "hundeelend": {
+      "bedeutung": "So elend, dass man sich nur noch verkriechen will; umgangssprachlich.",
+      "beispiel": "Nach der Lüge war ihr hundeelend."
+    },
+    "miserabel": {
+      "bedeutung": "Sehr schlecht; sagt mehr über den Zustand als über den Grund.",
+      "beispiel": "Seit dem Anruf geht es ihm miserabel."
+    },
+    "schlecht": {
+      "bedeutung": "Das allgemeinste Wort dafür, dass es einem nicht gut geht; den Grund lässt es offen.",
+      "beispiel": "Ich fühle mich schlecht, weil ich nicht angerufen habe."
+    },
+    "jämmerlich": {
+      "bedeutung": "So elend, dass man anderen oder sich selbst leidtut.",
+      "beispiel": "Durchnässt und jämmerlich stand er vor der Tür."
+    },
+    "trauervoll": {
+      "bedeutung": "Voller Trauer; gehoben, oft für Blicke, Stimmen oder Musik.",
+      "beispiel": "Trauervoll senkten sie die Köpfe."
+    },
+    "untröstlich": {
+      "bedeutung": "Der Schmerz ist so groß, dass kein Zuspruch hilft.",
+      "beispiel": "Als das Kaninchen starb, war der Junge untröstlich."
+    },
+    "klagend": {
+      "bedeutung": "Man gibt dem Schmerz hörbar Ausdruck, in Worten oder Lauten.",
+      "beispiel": "Mit klagender Stimme erzählte sie von früher."
+    },
+    "wehklagend": {
+      "bedeutung": "Laut und anhaltend klagend, wie bei alten Trauerritualen.",
+      "beispiel": "Wehklagend folgten die Frauen dem Sarg."
+    },
+    "jammervoll": {
+      "bedeutung": "So voller Elend, dass es anderen ans Herz geht.",
+      "beispiel": "Aus dem Zimmer drang jammervolles Weinen."
+    },
+    "jammernd": {
+      "bedeutung": "Man beklagt sich ausdauernd; klingt für andere oft übertrieben.",
+      "beispiel": "Jammernd schleppte er sich den Berg hinauf."
+    },
+    "weinerlich": {
+      "bedeutung": "Den Tränen nahe, mit zitternder oder quengelnder Stimme.",
+      "beispiel": "Das müde Kind wurde weinerlich."
+    },
+    "wehleidig": {
+      "bedeutung": "Schon bei kleinen Schmerzen klagt man viel; abwertend.",
+      "beispiel": "Sei nicht so wehleidig, das ist nur ein Kratzer."
+    },
+    "selbstmitleidig": {
+      "bedeutung": "Man bedauert vor allem sich selbst und bleibt darin stecken.",
+      "beispiel": "Selbstmitleidig zählte er alles auf, was schiefgegangen war."
+    },
+    "larmoyant": {
+      "bedeutung": "Übertrieben rührselig und selbstmitleidig; bildungssprachlich und abwertend.",
+      "beispiel": "Seine larmoyante Rede ging ihr auf die Nerven."
+    },
+    "schluchzend": {
+      "bedeutung": "Man weint stoßweise und ringt dabei nach Luft.",
+      "beispiel": "Schluchzend fiel sie ihm um den Hals."
+    },
+    "weinend": {
+      "bedeutung": "Die Traurigkeit bricht in Tränen heraus.",
+      "beispiel": "Weinend legte er den Hörer auf."
+    },
+    "mutlos": {
+      "bedeutung": "Man traut sich nichts mehr zu und mag es nicht noch einmal versuchen.",
+      "beispiel": "Mutlos legte sie die Bewerbung beiseite."
+    },
+    "entmutigt": {
+      "bedeutung": "Etwas oder jemand hat einem den Mut genommen.",
+      "beispiel": "Von der harten Kritik entmutigt, hörte er mit dem Malen auf."
+    },
+    "demotiviert": {
+      "bedeutung": "Der Antrieb ist verloren gegangen, meist weil Anerkennung oder Erfolg fehlen.",
+      "beispiel": "Das Team ist demotiviert, weil niemand seine Arbeit beachtet."
+    },
+    "pessimistisch": {
+      "bedeutung": "Man rechnet eher mit dem schlechten Ausgang.",
+      "beispiel": "Was die Prüfung angeht, bin ich pessimistisch."
+    },
+    "schwarzseherisch": {
+      "bedeutung": "Man malt sich die Zukunft grundsätzlich düster aus; stärker wertend als pessimistisch.",
+      "beispiel": "Mit seinen schwarzseherischen Reden verdarb er allen die Vorfreude."
+    },
+    "defätistisch": {
+      "bedeutung": "Man hält die Sache schon für verloren und steckt andere damit an; bildungssprachlich.",
+      "beispiel": "In der Kabine herrschte eine defätistische Stimmung."
+    },
+    "fatalistisch": {
+      "bedeutung": "Man glaubt, ohnehin nichts ändern zu können, und lässt es geschehen.",
+      "beispiel": "Fatalistisch wartete sie ab, wie die Sache ausging."
+    },
+    "schicksalsergeben": {
+      "bedeutung": "Man nimmt hin, was kommt, ohne sich aufzulehnen; ruhiger als resigniert.",
+      "beispiel": "Schicksalsergeben stellte er sich ans Ende der Schlange."
+    },
+    "entsagend": {
+      "bedeutung": "Man verzichtet bewusst auf etwas, das man sich wünscht; gehoben.",
+      "beispiel": "Entsagend ließ sie ihn ziehen."
+    },
+    "illusionslos": {
+      "bedeutung": "Man sieht die Dinge, wie sie sind, und macht sich nichts mehr vor.",
+      "beispiel": "Illusionslos sprach er über seine Chancen."
+    },
+    "zerstört": {
+      "bedeutung": "Als wäre innerlich alles kaputtgegangen.",
+      "beispiel": "Nach der Trennung war sie völlig zerstört."
+    },
+    "vernichtet": {
+      "bedeutung": "Ein Schlag hat einem jede Hoffnung und jedes Selbstwertgefühl genommen.",
+      "beispiel": "Nach dem Urteil saß er wie vernichtet da."
+    },
+    "zerschmettert": {
+      "bedeutung": "Von einer Nachricht oder Niederlage mit voller Wucht getroffen; gehoben.",
+      "beispiel": "Zerschmettert von der Diagnose, brachte er kein Wort heraus."
+    },
+    "niedergeschmettert": {
+      "bedeutung": "Eine schlimme Nachricht hat einem schlagartig die Kraft genommen.",
+      "beispiel": "Niedergeschmettert ließ sie den Brief sinken."
+    },
+    "zerrüttet": {
+      "bedeutung": "Durch lange Belastung aus dem inneren Gleichgewicht geraten; oft für Nerven oder Ehen gesagt.",
+      "beispiel": "Nach Jahren im Krieg waren seine Nerven zerrüttet."
+    },
+    "zermürbt": {
+      "bedeutung": "Ständiger Druck hat nach und nach den Widerstand gebrochen.",
+      "beispiel": "Vom jahrelangen Rechtsstreit zermürbt, gab sie nach."
+    },
+    "aufgerieben": {
+      "bedeutung": "Zwischen zu vielen Anforderungen verbraucht.",
+      "beispiel": "Zwischen Job und Pflege fühlt sie sich völlig aufgerieben."
+    },
+    "düster": {
+      "bedeutung": "Dunkle Stimmung, in der man überall das Bedrohliche oder Schlechte sieht.",
+      "beispiel": "In düsteren Stunden zweifelte er an allem."
+    },
+    "finster": {
+      "bedeutung": "Noch dunkler als düster, oft mit unterdrücktem Groll.",
+      "beispiel": "Mit finsterer Miene starrte er ins Feuer."
+    },
+    "trist": {
+      "bedeutung": "Grau, öde und ohne Abwechslung; eher für eine Umgebung gesagt, die aufs Gemüt schlägt.",
+      "beispiel": "In dem tristen Zimmer wurde ihr das Herz schwer."
+    },
+    "nostalgisch": {
+      "bedeutung": "Man denkt gern und etwas verklärend an früher zurück.",
+      "beispiel": "Beim Duft von Bratäpfeln werde ich nostalgisch."
+    },
+    "sentimental": {
+      "bedeutung": "Man gibt sich weichen Gefühlen hin, manchmal mehr, als der Anlass hergibt.",
+      "beispiel": "Auf Hochzeiten wird mein Vater immer sentimental."
+    },
+    "rührselig": {
+      "bedeutung": "Sehr leicht zu Tränen gerührt; klingt oft nach zu viel Gefühl.",
+      "beispiel": "Nach dem zweiten Glas Wein wurde er rührselig."
+    },
+    "gefühlsduselig": {
+      "bedeutung": "Man schwelgt ohne Maß in Gefühlen; umgangssprachlich und spöttisch.",
+      "beispiel": "Jetzt werd nicht gefühlsduselig, wir sehen uns doch morgen wieder."
+    },
+    "elegisch": {
+      "bedeutung": "Voll sanfter, wehmütiger Klage, wie in einem Trauergedicht; bildungssprachlich.",
+      "beispiel": "Der letzte Abend am See stimmte sie elegisch."
+    },
+    "sehnsuchtsvoll": {
+      "bedeutung": "Ganz von Sehnsucht erfüllt; etwas gehobener als sehnsüchtig.",
+      "beispiel": "Sehnsuchtsvoll blickte sie aufs Meer."
+    },
+    "verlangend": {
+      "bedeutung": "Man will jemanden oder etwas haben und zeigt es deutlich, oft körperlich.",
+      "beispiel": "Verlangend streckte er die Hand nach ihr aus."
+    },
+    "begierig": {
+      "bedeutung": "Man kann es kaum erwarten, etwas zu bekommen oder zu erfahren.",
+      "beispiel": "Begierig las sie jede Nachricht aus der Heimat."
+    },
+    "heimwehkrank": {
+      "bedeutung": "Das Heimweh ist so stark, dass man sich richtig krank fühlt.",
+      "beispiel": "In den ersten Wochen im Ausland war sie heimwehkrank."
+    },
+    "liebeskrank": {
+      "bedeutung": "Man leidet so an einer unerfüllten Liebe, dass man kaum isst oder schläft.",
+      "beispiel": "Liebeskrank schrieb er ihr jeden Abend einen Brief."
+    },
+    "fernwehkrank": {
+      "bedeutung": "Die Sehnsucht nach fernen Orten lässt einem keine Ruhe.",
+      "beispiel": "Jeder Blick auf die Landkarte macht mich fernwehkrank."
+    },
+    "allein": {
+      "bedeutung": "Ohne andere Menschen oder ohne Beistand; das kann wehtun, muss es aber nicht.",
+      "beispiel": "Mit dieser Entscheidung fühlte sie sich allein."
+    },
+    "alleingelassen": {
+      "bedeutung": "Jemand hätte helfen sollen und hat es nicht getan.",
+      "beispiel": "Mit den drei Kindern fühlte er sich alleingelassen."
+    },
+    "vereinsamt": {
+      "bedeutung": "Über längere Zeit sind die Kontakte weggebrochen, bis kaum jemand übrig blieb.",
+      "beispiel": "Nach dem Tod seiner Frau ist er vereinsamt."
+    },
+    "isoliert": {
+      "bedeutung": "Vom Kontakt mit anderen getrennt, freiwillig oder durch die Umstände.",
+      "beispiel": "Im Homeoffice fühlte sie sich zunehmend isoliert."
+    },
+    "abgeschnitten": {
+      "bedeutung": "Die Verbindung zu anderen ist gekappt, man erreicht sie nicht mehr.",
+      "beispiel": "Ohne Telefon fühlte er sich von allem abgeschnitten."
+    },
+    "ausgegrenzt": {
+      "bedeutung": "Eine Gruppe hält einen bewusst draußen, oft wegen eines Merkmals.",
+      "beispiel": "Wegen ihres Akzents fühlte sie sich ausgegrenzt."
+    },
+    "diskriminiert": {
+      "bedeutung": "Wegen Herkunft, Geschlecht oder anderer Merkmale schlechter behandelt.",
+      "beispiel": "Bei der Wohnungssuche fühlte er sich diskriminiert."
+    },
+    "abgelehnt": {
+      "bedeutung": "Andere wollen einen nicht oder sagen Nein zu dem, was man anbietet.",
+      "beispiel": "Von der neuen Klasse fühlte sie sich abgelehnt."
+    },
+    "unerwünscht": {
+      "bedeutung": "Man spürt, dass den anderen die eigene Anwesenheit nicht recht ist.",
+      "beispiel": "Auf der Feier kam er sich unerwünscht vor."
+    },
+    "ungeliebt": {
+      "bedeutung": "Man bekommt keine Liebe oder glaubt, keine zu bekommen.",
+      "beispiel": "Neben seinem Bruder fühlte er sich ungeliebt."
+    },
+    "überflüssig": {
+      "bedeutung": "Man hat das Gefühl, nicht gebraucht zu werden und im Weg zu sein.",
+      "beispiel": "Seit der Rente kommt er sich überflüssig vor."
+    },
+    "nutzlos": {
+      "bedeutung": "Man glaubt, nichts beitragen oder bewirken zu können.",
+      "beispiel": "Während alle anderen halfen, kam sie sich nutzlos vor."
+    },
+    "wertlos": {
+      "bedeutung": "Man spricht sich selbst jeden Wert ab; tiefer als nutzlos.",
+      "beispiel": "Nach der Kündigung fühlte er sich wertlos."
+    },
+    "unbedeutend": {
+      "bedeutung": "Man kommt sich klein und unwichtig vor.",
+      "beispiel": "Unter dem Sternenhimmel fühlte sie sich unbedeutend."
+    },
+    "fremd": {
+      "bedeutung": "Man kennt sich nicht aus und gehört noch nicht dazu.",
+      "beispiel": "In der neuen Stadt fühlte sie sich lange fremd."
+    },
+    "unzugehörig": {
+      "bedeutung": "Man ist dabei und fühlt sich trotzdem nicht als Teil der Gruppe.",
+      "beispiel": "Zwischen all den Akademikern fühlte er sich unzugehörig."
+    },
+    "entwurzelt": {
+      "bedeutung": "Aus der vertrauten Umgebung gerissen, ohne neuen Halt.",
+      "beispiel": "Nach der Flucht fühlte sie sich entwurzelt."
+    },
+    "heimatlos": {
+      "bedeutung": "Nirgends ganz zu Hause.",
+      "beispiel": "Nach dem fünften Umzug fühlte er sich heimatlos."
+    },
+    "vergessen": {
+      "bedeutung": "Andere denken offenbar nicht mehr an einen.",
+      "beispiel": "An seinem Geburtstag fühlte er sich vergessen."
+    },
+    "übersehen": {
+      "bedeutung": "Man ist da, aber niemand bemerkt es.",
+      "beispiel": "In den Besprechungen fühlt sie sich oft übersehen."
+    },
+    "unbeachtet": {
+      "bedeutung": "Man bekommt keine Aufmerksamkeit, meist ohne böse Absicht.",
+      "beispiel": "Unbeachtet saß er den ganzen Abend am Rand."
+    },
+    "ignoriert": {
+      "bedeutung": "Andere bemerken einen, reagieren aber absichtlich nicht.",
+      "beispiel": "Sie grüßte zweimal und wurde ignoriert."
+    },
+    "vernachlässigt": {
+      "bedeutung": "Man bekommt weniger Zuwendung, als man braucht.",
+      "beispiel": "Seit das Baby da ist, fühlt sich der Große vernachlässigt."
+    },
+    "verwaist": {
+      "bedeutung": "Zurückgelassen, weil die wichtigsten Menschen fehlen; wörtlich: ohne Eltern.",
+      "beispiel": "Seit die Kinder ausgezogen sind, kommt sie sich verwaist vor."
+    },
+    "desillusioniert": {
+      "bedeutung": "Der Glaube an eine Idee oder einen Menschen ist verloren; bildungssprachlich.",
+      "beispiel": "Desillusioniert trat er aus der Partei aus."
+    },
+    "entzaubert": {
+      "bedeutung": "Etwas hat seinen besonderen Reiz verloren.",
+      "beispiel": "Nach dem Blick hinter die Kulissen war das Theater für sie entzaubert."
+    },
+    "nüchtern": {
+      "bedeutung": "Sachlich und ohne Gefühlsüberschwang.",
+      "beispiel": "Am nächsten Morgen sah sie die Sache nüchterner."
+    },
+    "unbefriedigt": {
+      "bedeutung": "Ein Bedürfnis oder Wunsch ist offen geblieben.",
+      "beispiel": "Das offene Ende ließ viele Zuschauer unbefriedigt zurück."
+    },
+    "unerfüllt": {
+      "bedeutung": "Dem Leben fehlt das, worauf es einem eigentlich ankommt.",
+      "beispiel": "Trotz Erfolg im Beruf fühlte sie sich unerfüllt."
+    },
+    "unausgefüllt": {
+      "bedeutung": "Man ist unterfordert; Zeit und Kraft bleiben ungenutzt.",
+      "beispiel": "In dem ruhigen Bürojob fühlte er sich unausgefüllt."
+    },
+    "hintergangen": {
+      "bedeutung": "Jemand hat hinter dem eigenen Rücken gehandelt.",
+      "beispiel": "Als er von dem geheimen Vertrag erfuhr, fühlte er sich hintergangen."
+    },
+    "getäuscht": {
+      "bedeutung": "Man hat etwas geglaubt, das nicht stimmte.",
+      "beispiel": "Von den schönen Fotos fühlten sich die Gäste getäuscht."
+    },
+    "verraten": {
+      "bedeutung": "Jemand, der zu einem halten sollte, hat sich gegen einen gestellt.",
+      "beispiel": "Von ihrem besten Freund fühlte sie sich verraten."
+    },
+    "ausgenutzt": {
+      "bedeutung": "Andere ziehen ihren Vorteil aus der eigenen Gutmütigkeit.",
+      "beispiel": "Er half immer und fühlte sich irgendwann ausgenutzt."
+    },
+    "benutzt": {
+      "bedeutung": "Man war nur Mittel zum Zweck.",
+      "beispiel": "Als er sich danach nie wieder meldete, fühlte sie sich benutzt."
+    },
+    "ausgebeutet": {
+      "bedeutung": "Man gibt viel und bekommt viel zu wenig dafür, meist bei der Arbeit.",
+      "beispiel": "Für fünf Euro die Stunde fühlte er sich ausgebeutet."
+    },
+    "übergangen": {
+      "bedeutung": "Eine Entscheidung fiel, ohne dass man gefragt oder bedacht wurde.",
+      "beispiel": "Bei der Beförderung fühlte sie sich wieder übergangen."
+    },
+    "benachteiligt": {
+      "bedeutung": "Man bekommt weniger als andere, obwohl es einem genauso zusteht.",
+      "beispiel": "Gegenüber seiner Schwester fühlte er sich benachteiligt."
+    },
+    "bedröppelt": {
+      "bedeutung": "Enttäuscht und etwas hilflos; umgangssprachlich und eher mild.",
+      "beispiel": "Bedröppelt standen sie vor dem geschlossenen Freibad."
+    },
+    "bedeppert": {
+      "bedeutung": "Verlegen und ratlos, weil etwas dumm gelaufen ist; umgangssprachlich.",
+      "beispiel": "Bedeppert schaute er auf den zerbrochenen Krug."
+    },
+    "belämmert": {
+      "bedeutung": "Betreten und kleinlaut; umgangssprachlich.",
+      "beispiel": "Wie belämmert stand er da, als der Zug ohne ihn abfuhr."
+    },
+    "niedergedrückt": {
+      "bedeutung": "Eine Last liegt auf dem Gemüt und nimmt einem den Schwung.",
+      "beispiel": "Von den vielen Sorgen niedergedrückt, sprach sie kaum noch."
+    },
+    "flügellahm": {
+      "bedeutung": "Der frühere Schwung ist weg, nichts hebt mehr ab; bildhaft.",
+      "beispiel": "Seit dem Rückschlag wirkt das ganze Team flügellahm."
+    },
+    "schwunglos": {
+      "bedeutung": "Ohne Energie und Begeisterung bei der Sache.",
+      "beispiel": "Schwunglos brachte er den Vortrag zu Ende."
+    },
+    "unmotiviert": {
+      "bedeutung": "Man sieht keinen Grund, sich anzustrengen.",
+      "beispiel": "Unmotiviert klickte sie sich durch die Unterlagen."
+    },
+    "lustlos": {
+      "bedeutung": "Man hat auf nichts Lust und tut alles nur halbherzig.",
+      "beispiel": "Lustlos stocherte er im Essen."
+    },
+    "energielos": {
+      "bedeutung": "Es fehlt die Kraft, sich aufzuraffen.",
+      "beispiel": "Nach der Grippe war sie wochenlang energielos."
+    },
+    "kraftlos": {
+      "bedeutung": "Körperlich oder seelisch ohne Kraft.",
+      "beispiel": "Kraftlos sank er in den Sessel."
+    },
+    "schlapp": {
+      "bedeutung": "Müde und ohne Spannkraft; alltagssprachlich, meist körperlich.",
+      "beispiel": "Bei der Hitze fühle ich mich schlapp."
+    },
+    "matt": {
+      "bedeutung": "Schwach und ohne Spannung, etwa nach einer Krankheit.",
+      "beispiel": "Mit matter Stimme bat sie um ein Glas Wasser."
+    },
+    "ermattet": {
+      "bedeutung": "Durch Anstrengung matt geworden; gehoben.",
+      "beispiel": "Ermattet ließ sich die Gruppe am Gipfelkreuz nieder."
+    },
+    "erschöpft": {
+      "bedeutung": "Alle Kraft ist verbraucht, man braucht dringend Erholung.",
+      "beispiel": "Nach der Nachtschicht war er völlig erschöpft."
+    },
+    "ausgelaugt": {
+      "bedeutung": "Lange Belastung hat einem die Kraft nach und nach entzogen.",
+      "beispiel": "Am Ende des Schuljahrs fühlte sie sich ausgelaugt."
+    },
+    "ausgebrannt": {
+      "bedeutung": "Nach langer Überlastung ist nichts mehr da, weder Kraft noch Begeisterung.",
+      "beispiel": "Nach zehn Jahren in der Klinik war er ausgebrannt."
+    },
+    "entkräftet": {
+      "bedeutung": "So geschwächt, dass der Körper kaum noch mitmacht.",
+      "beispiel": "Entkräftet erreichte sie das rettende Ufer."
+    },
+    "abgeschlagen": {
+      "bedeutung": "Müde und zerschlagen, als würde man krank.",
+      "beispiel": "Heute Morgen fühle ich mich abgeschlagen."
+    },
+    "ausgezehrt": {
+      "bedeutung": "Krankheit, Hunger oder Sorgen haben an einem gezehrt, und man sieht es.",
+      "beispiel": "Ausgezehrt kehrte er von der Expedition zurück."
+    },
+    "abgekämpft": {
+      "bedeutung": "Müde nach großer Anstrengung, aber man hat durchgehalten.",
+      "beispiel": "Abgekämpft, aber zufrieden kam sie ins Ziel."
+    },
+    "träge": {
+      "bedeutung": "Langsam und unwillig, sich zu bewegen.",
+      "beispiel": "Nach dem Essen wurden alle träge."
+    },
+    "überdrüssig": {
+      "bedeutung": "Man hat von etwas so viel gehabt, dass man es nicht mehr will.",
+      "beispiel": "Sie war der ewigen Diskussionen überdrüssig."
+    },
+    "beleidigt": {
+      "bedeutung": "Man fühlt sich angegriffen und zeigt es, oft indem man schmollt.",
+      "beispiel": "Beleidigt verließ er den Tisch."
+    },
+    "verwundet": {
+      "bedeutung": "Tief getroffen, sodass der Schmerz lange nachwirkt; bildhaft.",
+      "beispiel": "Ihr verwundeter Stolz ließ keine Versöhnung zu."
+    },
+    "getroffen": {
+      "bedeutung": "Eine Bemerkung hat genau den wunden Punkt erwischt.",
+      "beispiel": "Der Vorwurf hat ihn sichtlich getroffen."
+    },
+    "verschmäht": {
+      "bedeutung": "Die eigene Liebe oder Gabe wurde abgelehnt, als wäre sie nichts wert.",
+      "beispiel": "Der verschmähte Verehrer zog sich zurück."
+    },
+    "zurückgewiesen": {
+      "bedeutung": "Man hat sich jemandem genähert und ein Nein bekommen.",
+      "beispiel": "Als sie seine Hand wegschob, fühlte er sich zurückgewiesen."
+    },
+    "abgewiesen": {
+      "bedeutung": "Man wurde mit seinem Anliegen weggeschickt; sachlicher als zurückgewiesen.",
+      "beispiel": "An jeder Tür abgewiesen, gab sie schließlich auf."
+    },
+    "verstoßen": {
+      "bedeutung": "Die eigene Familie oder Gruppe will nichts mehr von einem wissen.",
+      "beispiel": "Von den Eltern verstoßen, fand er bei Freunden Halt."
+    },
+    "unverstanden": {
+      "bedeutung": "Andere begreifen nicht, was einen bewegt.",
+      "beispiel": "Mit seinen Sorgen fühlte er sich unverstanden."
+    },
+    "missverstanden": {
+      "bedeutung": "Andere deuten das, was man sagt oder meint, falsch.",
+      "beispiel": "Sie fühlte sich missverstanden und erklärte es noch einmal."
+    },
+    "verkannt": {
+      "bedeutung": "Andere sehen nicht, was wirklich in einem steckt.",
+      "beispiel": "Er hielt sich für ein verkanntes Genie."
+    },
+    "unterschätzt": {
+      "bedeutung": "Andere trauen einem weniger zu, als man kann.",
+      "beispiel": "Wegen ihres Alters fühlt sie sich oft unterschätzt."
+    },
+    "erniedrigt": {
+      "bedeutung": "Jemand hat einen klein gemacht, um sich über einen zu stellen.",
+      "beispiel": "Vor der ganzen Klasse angeschrien, fühlte sie sich erniedrigt."
+    },
+    "entwürdigt": {
+      "bedeutung": "Man wurde behandelt, als hätte man keine Menschenwürde.",
+      "beispiel": "Durch die Leibesvisitation fühlte er sich entwürdigt."
+    },
+    "herabgesetzt": {
+      "bedeutung": "Jemand hat die eigene Person oder Leistung schlechtgeredet.",
+      "beispiel": "Durch seine Witze fühlte sie sich herabgesetzt."
+    },
+    "herabgewürdigt": {
+      "bedeutung": "Wie herabgesetzt, aber schwerer: Es trifft die Würde.",
+      "beispiel": "Er fühlte sich zum Laufburschen herabgewürdigt."
+    },
+    "missachtet": {
+      "bedeutung": "Die eigenen Wünsche, Rechte oder Leistungen zählen für andere nicht.",
+      "beispiel": "In ihren Wünschen fühlte sie sich missachtet."
+    },
+    "geschmäht": {
+      "bedeutung": "Öffentlich beschimpft und schlechtgemacht; gehoben.",
+      "beispiel": "Der einst geschmähte Künstler wird heute gefeiert."
+    },
+    "verspottet": {
+      "bedeutung": "Andere machen sich auf verletzende Weise über einen lustig.",
+      "beispiel": "Wegen seiner Brille wurde er verspottet."
+    },
+    "verhöhnt": {
+      "bedeutung": "Voller Verachtung verspottet; bösartiger.",
+      "beispiel": "Nach dem Sturz auch noch verhöhnt zu werden, tat doppelt weh."
+    },
+    "ausgelacht": {
+      "bedeutung": "Andere lachen über einen statt mit einem.",
+      "beispiel": "Aus Angst, ausgelacht zu werden, meldete sie sich nie."
+    },
+    "unwürdig": {
+      "bedeutung": "Man glaubt, etwas Gutes nicht verdient zu haben.",
+      "beispiel": "Er kam sich des Lobes unwürdig vor."
+    },
+    "schuldig": {
+      "bedeutung": "Man glaubt, etwas falsch gemacht zu haben, und trägt daran.",
+      "beispiel": "Sie fühlte sich schuldig, weil sie ihn nicht gewarnt hatte."
+    },
+    "zerknirscht": {
+      "bedeutung": "Man bereut einen Fehler und macht sich sichtbar und etwas kleinlaut Vorwürfe.",
+      "beispiel": "Zerknirscht gab er zu, den Termin vergessen zu haben."
+    },
+    "reuig": {
+      "bedeutung": "Man bereut und ist bereit, dafür geradezustehen.",
+      "beispiel": "Der reuige Dieb brachte das Geld zurück."
+    },
+    "reuevoll": {
+      "bedeutung": "Von tiefer Reue erfüllt; gehobener als reuig.",
+      "beispiel": "Reuevoll gestand sie ihrem Mann die Wahrheit."
+    },
+    "bußfertig": {
+      "bedeutung": "Bereit, für eine Schuld Buße zu tun; religiös geprägt.",
+      "beispiel": "Bußfertig kniete er vor dem Altar."
+    },
+    "einsichtig": {
+      "bedeutung": "Man erkennt den eigenen Fehler an, ohne sich lange zu wehren.",
+      "beispiel": "Nach dem Gespräch zeigte sie sich einsichtig."
+    },
+    "geläutert": {
+      "bedeutung": "Durch eine schwere Erfahrung reifer und besser geworden.",
+      "beispiel": "Geläutert kehrte er nach Jahren zurück."
+    },
+    "selbstanklagend": {
+      "bedeutung": "Man macht sich selbst heftige Vorwürfe, oft strenger als nötig.",
+      "beispiel": "In selbstanklagendem Ton zählte er seine Fehler auf."
+    },
+    "schuldbeladen": {
+      "bedeutung": "Eine schwere Schuld lastet auf einem.",
+      "beispiel": "Schuldbeladen schwieg er all die Jahre."
+    },
+    "lethargisch": {
+      "bedeutung": "Träge und schwer in Bewegung zu bringen, wie im Halbschlaf.",
+      "beispiel": "In der Mittagshitze lagen alle lethargisch herum."
+    },
+    "abgestumpft": {
+      "bedeutung": "Zu viel Schlimmes oder immer Gleiches hat das Empfinden taub gemacht.",
+      "beispiel": "Von den täglichen Schreckensbildern war sie abgestumpft."
+    },
+    "stumpf": {
+      "bedeutung": "Ohne Regung und Interesse, wie mechanisch.",
+      "beispiel": "Stumpf verrichtete er jeden Tag dieselben Handgriffe."
+    },
+    "dumpf": {
+      "bedeutung": "Unklar und schwer, als läge alles unter einer Decke.",
+      "beispiel": "Zurück blieb nur eine dumpfe Traurigkeit."
+    },
+    "leer": {
+      "bedeutung": "Innerlich ist nichts mehr da, weder Freude noch Schmerz.",
+      "beispiel": "Nach dem Abschied fühlte sie sich innerlich leer."
+    },
+    "gefühllos": {
+      "bedeutung": "Man spürt nichts oder zeigt kein Mitgefühl.",
+      "beispiel": "Gefühllos las er die Namen der Entlassenen vor."
+    },
+    "empfindungslos": {
+      "bedeutung": "Weder Schmerz noch Freude kommen noch an.",
+      "beispiel": "Wie empfindungslos ließ sie alles über sich ergehen."
+    },
+    "emotionslos": {
+      "bedeutung": "Ohne erkennbare Gefühlsregung; beschreibt eher die Wirkung nach außen.",
+      "beispiel": "Emotionslos verlas der Sprecher die Nachricht."
+    },
+    "taub": {
+      "bedeutung": "Wie betäubt; das Gefühl ist vorübergehend abgeschaltet.",
+      "beispiel": "Nach dem Schock war sie innerlich wie taub."
+    },
+    "desinteressiert": {
+      "bedeutung": "Man zeigt deutlich, dass einen etwas nicht kümmert.",
+      "beispiel": "Desinteressiert tippte er auf seinem Handy herum."
+    },
+    "uninteressiert": {
+      "bedeutung": "Etwas weckt kein Interesse; neutraler als desinteressiert.",
+      "beispiel": "An Fußball ist sie völlig uninteressiert."
+    },
+    "unbeteiligt": {
+      "bedeutung": "Innerlich nicht dabei, wie ein Zuschauer.",
+      "beispiel": "Unbeteiligt sah er dem Streit zu."
+    },
+    "ungerührt": {
+      "bedeutung": "Was andere bewegt, löst bei einem selbst nichts aus.",
+      "beispiel": "Ungerührt hörte sie sich seine Entschuldigung an."
+    },
+    "kalt": {
+      "bedeutung": "Ohne Wärme und Mitgefühl anderen gegenüber.",
+      "beispiel": "Kalt sagte er ihr, dass es vorbei sei."
+    },
+    "kaltherzig": {
+      "bedeutung": "Die Not anderer berührt einen nicht; als Wesenszug gemeint.",
+      "beispiel": "Es war kaltherzig, ihn im Regen stehen zu lassen."
+    },
+    "herzlos": {
+      "bedeutung": "Ohne jedes Mitgefühl; ein deutlicher Vorwurf.",
+      "beispiel": "Wie kann man nur so herzlos sein?"
+    },
+    "hartherzig": {
+      "bedeutung": "Man lässt sich durch Bitten und Not nicht erweichen.",
+      "beispiel": "Der hartherzige Vermieter gewährte keinen Aufschub."
+    },
+    "unbarmherzig": {
+      "bedeutung": "Ohne Erbarmen, auch wenn jemand am Boden liegt.",
+      "beispiel": "Unbarmherzig trieb der Trainer sie weiter an."
+    },
+    "erbarmungslos": {
+      "bedeutung": "Hart bis zum Äußersten, ohne jede Schonung.",
+      "beispiel": "Erbarmungslos rechnete sie mit ihrem Gegner ab."
+    },
+    "unbeeindruckt": {
+      "bedeutung": "Etwas, das wirken soll, verfehlt seine Wirkung.",
+      "beispiel": "Von seinen Drohungen blieb sie unbeeindruckt."
+    },
+    "angeödet": {
+      "bedeutung": "So gelangweilt, dass es einen schon ärgert; umgangssprachlich.",
+      "beispiel": "Angeödet vom immer gleichen Programm schaltete er ab."
+    },
+    "weltverdrossen": {
+      "bedeutung": "Der ganzen Welt müde und ohne Lust auf sie; gehoben.",
+      "beispiel": "Weltverdrossen zog er sich in seine Hütte zurück."
+    },
+    "mitleidsvoll": {
+      "bedeutung": "Voller Mitleid; wärmer als mitleidig.",
+      "beispiel": "Mitleidsvoll gab sie dem Frierenden ihren Schal."
+    },
+    "erbarmungsvoll": {
+      "bedeutung": "Vom Leid anderer so bewegt, dass man helfen will; gehoben.",
+      "beispiel": "Erbarmungsvoll nahm das Kloster die Flüchtlinge auf."
+    },
+    "barmherzig": {
+      "bedeutung": "Man hilft Notleidenden, ohne zu fragen, ob sie es verdienen; religiös geprägt.",
+      "beispiel": "Eine barmherzige Nachbarin brachte ihm täglich Suppe."
+    },
+    "teilnahmsvoll": {
+      "bedeutung": "Man zeigt, dass einem das Leid des anderen nahegeht.",
+      "beispiel": "Teilnahmsvoll erkundigte sie sich nach seiner kranken Mutter."
+    },
+    "anteilnehmend": {
+      "bedeutung": "Man ist innerlich beim anderen, hört zu und fragt nach.",
+      "beispiel": "Anteilnehmend hörte er ihr zu."
+    },
+    "bedauernd": {
+      "bedeutung": "Es tut einem leid, aber man kann oder will nichts ändern.",
+      "beispiel": "Bedauernd schüttelte der Arzt den Kopf."
+    },
+    "tröstend": {
+      "bedeutung": "Man möchte den Schmerz des anderen lindern.",
+      "beispiel": "Tröstend nahm er sie in den Arm."
+    },
+    "einfühlsam": {
+      "bedeutung": "Man spürt, was der andere braucht, und geht behutsam damit um.",
+      "beispiel": "Einfühlsam überbrachte sie die schlechte Nachricht."
     }
   }
 }
