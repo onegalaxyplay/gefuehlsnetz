@@ -648,8 +648,13 @@
     }
   }
 
+  // Geteilt wird die eigene Seite des Wortes: Nur dort zeigt die Vorschau im
+  // Messenger das Wort selbst. (Gleiche Regel wie wort_adresse in build.py)
   function linkFuer(e) {
-    return location.href.split('#')[0] + '#' + adressForm(e.wort);
+    const adresse = e.wort.toLowerCase()
+      .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return new URL(`${SPRACHE.wort_ordner}/${adresse}/`, location.href.split(/[?#]/)[0]).href;
   }
 
   // Teilen: auf dem Handy das Teilen-Menü des Systems, sonst Link kopieren
@@ -661,6 +666,19 @@
       return;
     }
     kopieren(url, t('link_kopiert', { wort: e.wort }));
+  }
+
+  // Zufallswort: ohne die zuletzt gezogenen und ohne Wörter mit Hilfe-Hinweis,
+  // auf die niemand unvorbereitet stoßen soll
+  const zuletztGezogen = [];
+  function zufallswort() {
+    const auswahl = [...woerter.values()].filter((e) => e.ebene > 1 && e !== tafelWort &&
+      !zuletztGezogen.includes(e) && !(window.EMOTIONEN_ERKLAERUNGEN || {})[e.wort]?.hilfe);
+    const e = auswahl[Math.floor(Math.random() * auswahl.length)];
+    if (!e) return;
+    zuletztGezogen.push(e);
+    if (zuletztGezogen.length > 50) zuletztGezogen.shift();
+    springeZu(e, true);
   }
 
   function zuruecksetzen() {
@@ -1110,6 +1128,7 @@
         <div class="tafel-leer">
           <h2>${t('hilfe_titel')}</h2>
           ${touchGeraet ? t('hilfe_touch_html') : t('hilfe_maus_html')}
+          <button type="button" class="tafel-knopf" data-aktion="zufall">${t('knopf_zufall')}</button>
         </div>`;
       return;
     }
@@ -1343,6 +1362,22 @@
   // vor den weiteren Suchbegriffen (die nur ab dem Wortanfang zählen);
   // innerhalb davon allgemeinere Wörter (niedrigere Ebene) zuerst.
   function suchen(eingabe) {
+    const direkt = sucheGenau(eingabe);
+    if (direkt.gesamt) return direkt;
+    // Nichts gefunden: Füllwörter weglassen („ich bin traurig“ → „traurig“) …
+    const fuell = t('suche_fuellwoerter').split(' ');
+    const kern = eingabe.toLowerCase().split(/[\s,.!?]+/).filter((w) => w && !fuell.includes(w)).join(' ');
+    // … und ausgeschriebene Umlaute zulassen („wuetend“ → „wütend“)
+    // (das „ue“ in „sauer“ oder „neue“ ist kein Umlaut)
+    const umlaute = kern.replace(/(aeu)e|([aeq]ue)|([aou])e/g, (_, aeue, kein, vokal) => (aeue ? 'aue' : kein || vokal));
+    for (const versuch of [kern, umlaute.replace(/ss/g, 'ß'), umlaute]) {
+      const r = sucheGenau(versuch);
+      if (r.gesamt) return r;
+    }
+    return direkt;
+  }
+
+  function sucheGenau(eingabe) {
     const q = normal(eingabe).trim();
     if (!q) return { liste: [], gesamt: 0 };
     const qEng = eng(eingabe);
@@ -1517,9 +1552,11 @@
     synchronisieren();
 
     document.getElementById('zuruecksetzen').addEventListener('click', zuruecksetzen);
+    document.getElementById('zufall').addEventListener('click', zufallswort);
     tafel.addEventListener('click', (ev) => {
       const knopf = ev.target.closest('[data-aktion]');
       if (!knopf) return;
+      if (knopf.dataset.aktion === 'zufall') zufallswort();
       if (knopf.dataset.aktion === 'kopieren' && tafelWort) kopieren(tafelWort.wort);
       if (knopf.dataset.aktion === 'teilen' && tafelWort) teilen(tafelWort);
       if (knopf.dataset.aktion === 'merken' && tafelWort) merkenUmschalten(tafelWort);
@@ -1558,6 +1595,7 @@
         const e = fokussiertesWort() || tafelWort;
         if (e) merkenUmschalten(e);
       }
+      if (!imFeld && !mod && ev.key.toLowerCase() === t('taste_zufall')) zufallswort();
       // Taste / springt ins Suchfeld
       if (ev.key === '/' && !imFeld && !ev.metaKey && !ev.ctrlKey) {
         ev.preventDefault();

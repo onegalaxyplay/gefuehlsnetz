@@ -59,6 +59,12 @@
              role="combobox" aria-expanded="false" aria-controls="suche-liste" aria-autocomplete="list"
              aria-label="{{suche_label}}">
       <kbd class="suche-taste" title="{{suche_taste_titel}}">/</kbd>
+      <button id="zufall" class="zufall" type="button" title="{{zufall_titel}}" aria-label="{{zufall_label}}">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <rect x="1.8" y="1.8" width="14.4" height="14.4" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <g fill="currentColor"><circle cx="5.7" cy="5.7" r="1.3"/><circle cx="12.3" cy="5.7" r="1.3"/><circle cx="9" cy="9" r="1.3"/><circle cx="5.7" cy="12.3" r="1.3"/><circle cx="12.3" cy="12.3" r="1.3"/></g>
+        </svg>
+      </button>
       <ul id="suche-liste" class="suche-liste" role="listbox" hidden></ul>
     </div>
     <div id="infotafel" class="tafel-inhalt" aria-live="polite"></div>

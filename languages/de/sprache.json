@@ -3,6 +3,7 @@
   "sprache": "de",
   "daten": "emotionen.json",
   "erklaerungen": "erklaerungen.json",
+  "suchwoerter": "suchwoerter.json",
   "speicher_schluessel": "gefuehlsnetz-merkliste",
   "farben": {
     "Freude": "freude",
@@ -36,7 +37,9 @@
     "suche_label": "Gefühlswort suchen",
     "suche_taste_titel": "Taste / springt ins Suchfeld",
     "merkliste_label": "Merkliste",
-    "alle_woerter": "Alle Wörter"
+    "alle_woerter": "Alle Wörter",
+    "zufall_titel": "Zufälliges Wort (Taste Z)",
+    "zufall_label": "Zufälliges Wort"
   },
   "texte": {
     "hinweis_geloest": "„{wort}“ gelöst",
@@ -48,7 +51,7 @@
     "wort_kopiert": "„{wort}“ kopiert",
     "hilfe_titel": "So funktioniert’s",
     "hilfe_touch_html": "<p>Tippe einen Oberbegriff an. Darum herum erscheinen genauere Gefühlswörter. Tippst du eines davon an, öffnet sich die nächste Ebene.</p><p>Linien verbinden verwandte Wörter: je kräftiger und dunkler, desto enger verwandt.</p><p>Tippst du ein gewähltes Wort noch einmal an, öffnen sich hier seine Details.</p>",
-    "hilfe_maus_html": "<p>Fahre mit der Maus über einen Oberbegriff. Darum herum erscheinen genauere Gefühlswörter. Fährst du über eines davon, öffnet sich die nächste Ebene.</p><p>Linien verbinden verwandte Wörter: je kräftiger und dunkler, desto enger verwandt.</p><p>Ein Klick hält ein Wort fest: Es bleibt offen, auch wenn die Maus weiterwandert. Hier in der Tafel kannst du es dann in Ruhe lesen, kopieren und dir merken.</p><p class=\"tasten-hilfe\"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> wandern durchs Netz · <kbd>Enter</kbd> hält fest · <kbd>⌫</kbd> eine Ebene hoch · <kbd>M</kbd> merken · <kbd>/</kbd> suchen · <kbd>Esc</kbd> einklappen</p>",
+    "hilfe_maus_html": "<p>Fahre mit der Maus über einen Oberbegriff. Darum herum erscheinen genauere Gefühlswörter. Fährst du über eines davon, öffnet sich die nächste Ebene.</p><p>Linien verbinden verwandte Wörter: je kräftiger und dunkler, desto enger verwandt.</p><p>Ein Klick hält ein Wort fest: Es bleibt offen, auch wenn die Maus weiterwandert. Hier in der Tafel kannst du es dann in Ruhe lesen, kopieren und dir merken.</p><p class=\"tasten-hilfe\"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> wandern durchs Netz · <kbd>Enter</kbd> hält fest · <kbd>⌫</kbd> eine Ebene hoch · <kbd>M</kbd> merken · <kbd>/</kbd> suchen · <kbd>Z</kbd> Zufallswort · <kbd>Esc</kbd> einklappen</p>",
     "liste_springen": "Zu diesem Wort springen",
     "liste_ausgeblendet": "Gerade nicht eingeblendet · klicken, um dorthin zu springen",
     "genauer_eins": "1 genaueres Wort",
@@ -83,7 +86,10 @@
     "suche_leer": "Kein passendes Wort gefunden",
     "suche_mehr": "… und {n} weitere, genauer tippen",
     "suche_oberbegriff": "Oberbegriff",
-    "suche_oberbegriff_wort": "Oberbegriff · {wort}"
+    "suche_oberbegriff_wort": "Oberbegriff · {wort}",
+    "knopf_zufall": "Zufälliges Wort",
+    "taste_zufall": "z",
+    "suche_fuellwoerter": "ich bin war fühle fühl mich mir ist habe hab haben sein sich so sehr total ganz etwas ein eine einen bisschen gerade heute zu du wir er sie es und"
   },
   "wortseiten": {
     "ordner": "wort",

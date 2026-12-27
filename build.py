@@ -395,6 +395,7 @@ def sprache_bauen(code, alle_textschluessel):
     sprache_js = {
         "sprache": seite["sprache"],
         "speicher_schluessel": konfig.get("speicher_schluessel"),
+        "wort_ordner": seite["wort_ordner"],
         "farben": farben,
         "texte": texte,
     }
