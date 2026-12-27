@@ -127,6 +127,8 @@
   // DOM
   // ---------------------------------------------------------------
   const buehne = document.getElementById('buehne');
+  const kopf = buehne.querySelector('.kopf');
+  const legende = buehne.querySelector('.legende');
   const svg = document.getElementById('linien');
   const knotenEbene = document.getElementById('knoten');
   const tafel = document.getElementById('infotafel');
@@ -139,6 +141,8 @@
   // Schmaler Bildschirm (Handy): kleinere Abstände, andere Ränder
   let klein = false;
   let mass = 1;
+  let kopfUnten = 73; // Unterkante von Titel und Hinweiszeile (siehe masseLesen)
+  let schmalOben = 56, schmalUnten = 6; // Ränder des Netzes im schmalen Layout
   // Gerät ohne Maus (Touchscreen): Tippen statt Hovern
   const touchGeraet = window.matchMedia('(hover: none)').matches;
   let beruehrung = touchGeraet; // war die letzte Eingabe ein Finger?
@@ -150,14 +154,20 @@
     H = r.height;
     klein = W < 620;
     mass = klein ? 0.62 : 1;
+    // Gemessen statt fest eingetragen: In schmalen Fenstern bricht die Hinweiszeile um
+    kopfUnten = kopf.getBoundingClientRect().bottom - r.top;
+    // Auf dem Handy ist die Legende ausgeblendet, in schmalen PC-Fenstern nicht
+    schmalOben = Math.max(56, kopfUnten + 4);
+    schmalUnten = legende.offsetHeight ? r.bottom - legende.getBoundingClientRect().top + 6 : 6;
+    buehne.classList.toggle('schmal', klein);
     RAND_X = klein ? 10 : 14;
     RAND_Y = klein ? 7 : 9;
   }
 
   // Ränder der freien Fläche (oben Titel, unten Legende bzw. auf dem Handy nichts)
   const raender = () => klein
-    ? { links: 8, rechts: W - 8, oben: 62, unten: H - 10 }
-    : { links: 40, rechts: W - 40, oben: 100, unten: H - 80 };
+    ? { links: 8, rechts: W - 8, oben: schmalOben + 6, unten: H - schmalUnten - 4 }
+    : { links: 40, rechts: W - 40, oben: kopfUnten + 27, unten: H - 80 };
 
   // ---------------------------------------------------------------
   // Zustand
@@ -191,7 +201,7 @@
       const hw = k ? k.w / 2 : 50, hh = k ? k.h / 2 : 24;
       return {
         x: Math.cos(a) < 0 ? 8 + hw : W - 8 - hw,
-        y: Math.sin(a) < 0 ? 58 + hh : H - 8 - hh,
+        y: Math.sin(a) < 0 ? schmalOben + 2 + hh : H - schmalUnten - 2 - hh,
       };
     }
     const m = Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a)));
@@ -205,7 +215,7 @@
   // wo am Bildschirm Platz ist. Dazu werden Punkte entlang jeder möglichen Richtung
   // abgetastet: Liegen sie außerhalb oder nahe an anderen Wörtern, gibt es Abzug.
   function freieRichtung(pk, grund, ausnahmen, n) {
-    const minX = klein ? 6 : 16, maxX = W - minX, minY = klein ? 58 : 84, maxY = H - (klein ? 8 : 64);
+    const minX = klein ? 6 : 16, maxX = W - minX, minY = klein ? schmalOben + 2 : kopfUnten + 11, maxY = H - (klein ? schmalUnten + 2 : 64);
     const andere = [...knoten.values()].filter((q) => q !== pk && !q.geht && !ausnahmen.has(q));
     const reichweite = (n > 12 ? [110, 180, 250] : n > 5 ? [100, 160] : [90, 140]).map((r) => r * mass);
     let beste = grund, besterWert = -Infinity;
@@ -794,6 +804,8 @@
   let RAND_X = 14, RAND_Y = 9; // Mindestabstand zwischen Wörtern (siehe masseLesen)
   let alpha = 0;
   let laeuft = false;
+  let letztesBild = 0; // Zeitpunkt des letzten Bildes (siehe schritt)
+  let nachschub = 0; // so viele Schritte darf platzSchaffen das Netz noch wach halten
 
   // Abstand entlang der Richtung (ux, uy), ab dem sich zwei Wörter nicht berühren
   function freiAbstand(a, b, ux, uy, extraX = RAND_X, extraY = RAND_Y) {
@@ -857,7 +869,9 @@
     const grenze = klein ? 0.6 : 0.32;
     verschiebung.x = Math.max(-W * grenze, Math.min(W * grenze, verschiebung.x + dx * 0.05));
     verschiebung.y = Math.max(-H * grenze, Math.min(H * grenze, verschiebung.y + dy * 0.05));
-    if (Math.abs(verschiebung.x - alt.x) + Math.abs(verschiebung.y - alt.y) > 0.3) {
+    // Nur begrenzt lange wach halten: Ziel und Rand können sich gegenseitig
+    // hin- und herschieben, dann käme das Netz sonst nie zur Ruhe.
+    if (nachschub > 0 && Math.abs(verschiebung.x - alt.x) + Math.abs(verschiebung.y - alt.y) > 0.3) {
       alpha = Math.max(alpha, 0.25);
     }
   }
@@ -992,7 +1006,7 @@
     }
 
     // im sichtbaren Bereich halten (oben Platz für die Überschrift, unten für die Legende)
-    const rx = klein ? 6 : 16, oben = klein ? 56 : 84, unten = klein ? 6 : 64;
+    const rx = klein ? 6 : 16, oben = klein ? schmalOben : kopfUnten + 11, unten = klein ? schmalUnten : 64;
     const zug = klein ? 0.6 : 0.3; // auf dem Handy fester an den Rand gebunden
     // Handy: Die Vorfahren der tiefsten Gruppe dürfen aus dem Bild rücken. Hielte man
     // sie am Rand fest, könnte die Gruppe selbst nicht in die Mitte gleiten.
@@ -1004,6 +1018,12 @@
       if (k.x > maxX) k.x += (maxX - k.x) * zug;
       if (k.y < minY) k.y += (minY - k.y) * zug;
       if (k.y > maxY) k.y += (maxY - k.y) * zug;
+      // Der Zug allein lässt Wörter beim Aufklappen über den Rand hinausschießen.
+      // Darum ist kurz vor Titel, Legende und Fensterkante endgültig Schluss.
+      const fx = Math.max(minX - (klein ? 4 : 12), Math.min(maxX + (klein ? 4 : 12), k.x));
+      const fy = Math.max(minY - (klein ? 2 : 8), Math.min(maxY + (klein ? 2 : 20), k.y));
+      if (fx !== k.x) { k.x = fx; k.vx = 0; }
+      if (fy !== k.y) { k.y = fy; k.vy = 0; }
     }
   }
 
@@ -1036,23 +1056,33 @@
 
   function anstossen(a) {
     alpha = Math.max(alpha, a);
+    nachschub = 420;
     if (!laeuft) {
       laeuft = true;
+      letztesBild = 0;
       requestAnimationFrame(schritt);
     }
   }
 
   function schritt(jetzt) {
+    // Kommen die Bilder langsam (schwaches Gerät), mehrere Schritte pro Bild rechnen,
+    // damit das Netz trotzdem in derselben Zeit an seinem Platz ist.
+    const schritte = letztesBild ? Math.max(1, Math.min(5, Math.round((jetzt - letztesBild) / 16.7))) : 1;
+    letztesBild = jetzt;
     let fliegen = false;
-    for (const k of knoten.values()) {
-      if (k.fliegt > 0 && --k.fliegt === 0) k.el.classList.remove('fliegt');
-      if (k.fliegt > 0) fliegen = true;
-      if (k.fest && k.festRest > 0 && --k.festRest === 0) k.fest = false;
+    for (let i = 0; i < schritte; i++) {
+      fliegen = false;
+      for (const k of knoten.values()) {
+        if (k.fliegt > 0 && --k.fliegt === 0) k.el.classList.remove('fliegt');
+        if (k.fliegt > 0) fliegen = true;
+        if (k.fest && k.festRest > 0 && --k.festRest === 0) k.fest = false;
+      }
+      simulieren();
+      if (nachschub > 0) nachschub--;
+      alpha *= 0.982;
     }
-    simulieren();
     zeichnen();
     const offen = aufraeumen(jetzt) || fliegen;
-    alpha *= 0.982;
     if (alpha > 0.01 || offen) {
       requestAnimationFrame(schritt);
     } else {
