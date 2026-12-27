@@ -932,3 +932,7 @@ body {
   .fusszeile { padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); }
 }
 .fusszeile span { white-space: nowrap; }
+.fusszeile .rechte { display: block; margin-top: 2px; }
+/* Dezenter Weg zurück zur Startseite; der Innenabstand vergrößert nur die Trefferfläche */
+.fusszeile a { padding: 8px 4px; margin: 0 -4px; color: inherit; text-decoration-color: var(--rand-stark); text-underline-offset: 3px; }
+.fusszeile a:hover { color: var(--text); text-decoration-color: currentColor; }
