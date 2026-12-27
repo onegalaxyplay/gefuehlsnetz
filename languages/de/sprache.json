@@ -35,7 +35,8 @@
     "suche_platzhalter": "Wort suchen …",
     "suche_label": "Gefühlswort suchen",
     "suche_taste_titel": "Taste / springt ins Suchfeld",
-    "merkliste_label": "Merkliste"
+    "merkliste_label": "Merkliste",
+    "alle_woerter": "Alle Wörter"
   },
   "texte": {
     "hinweis_geloest": "„{wort}“ gelöst",
@@ -83,5 +84,25 @@
     "suche_mehr": "… und {n} weitere, genauer tippen",
     "suche_oberbegriff": "Oberbegriff",
     "suche_oberbegriff_wort": "Oberbegriff · {wort}"
+  },
+  "wortseiten": {
+    "ordner": "wort",
+    "titel": "{wort} – Bedeutung und Beispiel | Gefühlsnetz",
+    "beschreibung": "{wort}: {bedeutung} Mit Beispielsatz und verwandten Gefühlswörtern.",
+    "art": "Gefühlswort · {oberbegriff}",
+    "pfad_label": "Pfad",
+    "bedeutung": "Bedeutung",
+    "beispiel": "Beispiel",
+    "im_netz": "Im Gefühlsnetz ansehen",
+    "genauer": "Genauere Wörter für „{wort}“",
+    "verwandt": "Verwandte Wörter",
+    "verwandt_hinweis": "Je länger der Balken, desto enger verwandt.",
+    "naehe": "Verwandtschaft {wert} von 1",
+    "geschwister": "Weitere Wörter unter „{wort}“",
+    "uebersicht_titel": "Liste: {n} Gefühlswörter mit Bedeutung | Gefühlsnetz",
+    "uebersicht_h1": "Alle Gefühlswörter",
+    "uebersicht_beschreibung": "Liste mit {n} Gefühlswörtern rund um Freude, Angst, Trauer und Wut. Jedes Wort mit Bedeutung, Beispielsatz und verwandten Wörtern.",
+    "uebersicht_text": "{n} Adjektive für Gefühle, geordnet nach den vier Grundgefühlen. Jedes Wort führt zu Bedeutung, Beispielsatz und verwandten Wörtern.",
+    "zum_netz": "Zum interaktiven Netz"
   }
 }

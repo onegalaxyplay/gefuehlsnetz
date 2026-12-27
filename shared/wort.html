@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- Vorlage: eine Seite je Wort und die Übersicht aller Wörter; build.py füllt die Platzhalter {{…}} -->
+<html lang="{{sprache}}">
+<head>
+  <meta charset="utf-8">
+  <title>{{kopf_titel}}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{kopf_beschreibung}}">
+  <meta name="author" content="{{autor}}">
+  <meta name="copyright" content="{{copyright}}">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="{{og_locale}}">
+  <meta property="og:site_name" content="{{titel}}">
+  <meta property="og:title" content="{{kopf_titel}}">
+  <meta property="og:description" content="{{kopf_beschreibung}}">
+{{og_adresse_html}}
+  <meta name="twitter:card" content="summary_large_image">
+{{verweise_html}}
+  <link rel="icon" href="{{wurzel}}favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{wurzel}}apple-touch-icon.png">
+  <link rel="stylesheet" href="{{wurzel}}farben.css">
+  <link rel="stylesheet" href="{{wurzel}}wort.css">
+{{strukturdaten_html}}
+</head>
+<body{{farbe_html}}>
+  <header class="seitenkopf">
+    <a class="marke" href="{{wurzel}}">{{titel}}</a>
+    <a href="{{uebersicht}}">{{alle_woerter}}</a>
+  </header>
+  <main>
+{{inhalt_html}}
+  </main>
+  <footer class="seitenfuss">{{copyright}} · <a href="https://samuel.tools/">samuel.tools</a><br>{{rechte}}</footer>
+</body>
+</html>
