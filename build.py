@@ -14,6 +14,7 @@ Aufbau:
         sprache.json        Seitenangaben (seite), Oberflächentexte (texte), Farben
         <daten>.json        Wörter (Dateiname steht in sprache.json unter "daten")
         <erklaerungen>.json optional: Bedeutung und Beispielsatz je Wort
+        <suchwoerter>.json  optional: weitere Suchbegriffe je Wort (z. B. Hauptwörter)
         dateien/            wird unverändert mitkopiert (z. B. CNAME, vorschau.png)
 
 Nur die Python-Standardbibliothek wird gebraucht.
@@ -138,6 +139,18 @@ def sprache_bauen(code, alle_textschluessel):
             if fremd:
                 hinweise.append(f"[{code}] Erklärungen für unbekannte Wörter (werden ignoriert): {', '.join(fremd)}")
 
+    suchwoerter = {}
+    if konfig.get("suchwoerter"):
+        roh = json_laden(quelle / konfig["suchwoerter"])
+        if roh is not None:
+            suchwoerter = roh.get("woerter", {})
+            fremd = sorted(w for w in suchwoerter if w not in woerter)
+            if fremd:
+                hinweise.append(f"[{code}] Suchbegriffe für unbekannte Wörter (werden ignoriert): {', '.join(fremd)}")
+            selbst = sorted({a for liste in suchwoerter.values() for a in liste if a in woerter})
+            if selbst:
+                hinweise.append(f"[{code}] Suchbegriffe, die selbst Wörter im Netz sind: {', '.join(selbst)}")
+
     dateien = quelle / "dateien"
     hat_vorschau = (dateien / "vorschau.png").exists()
     seite["sprache"] = konfig.get("sprache", code)
@@ -170,7 +183,8 @@ def sprache_bauen(code, alle_textschluessel):
         f"// Automatisch erzeugt von build.py aus languages/{code}/ – nicht von Hand bearbeiten.\n"
         f"window.SEITEN_SPRACHE = {js(sprache_js)};\n"
         f"window.EMOTIONEN_DATEN = {js(daten)};\n"
-        f"window.EMOTIONEN_ERKLAERUNGEN = {js(erklaerungen)};\n",
+        f"window.EMOTIONEN_ERKLAERUNGEN = {js(erklaerungen)};\n"
+        f"window.EMOTIONEN_SUCHWOERTER = {js(suchwoerter)};\n",
         encoding="utf-8",
     )
     print(f"dist/{code}/ gebaut: {len(woerter)} Wörter, {len(erklaerungen)} mit Erklärung, "

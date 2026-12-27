@@ -80,6 +80,7 @@
     "zitat": "„{text}“",
     "hilfe_wege_html": "<a href=\"tel:08001110111\">0800 111 0 111</a> · <a href=\"tel:08001110222\">0800 111 0 222</a> · <a href=\"https://online.telefonseelsorge.de\" target=\"_blank\" rel=\"noopener\">Chat und Mail</a>",
     "suche_leer": "Kein passendes Wort gefunden",
+    "suche_mehr": "… und {n} weitere, genauer tippen",
     "suche_oberbegriff": "Oberbegriff",
     "suche_oberbegriff_wort": "Oberbegriff · {wort}"
   }

@@ -2,6 +2,7 @@
   "_hinweis": "All texts of the English site. Placeholders like {wort} are filled in by the code; keys ending in _html may contain HTML.",
   "sprache": "en",
   "daten": "emotions.en.json",
+  "suchwoerter": "searchwords.json",
   "speicher_schluessel": "gefuehlsnetz-merkliste-en",
   "farben": {
     "Joy": "freude",
@@ -63,7 +64,7 @@
     "knopf_gemerkt": "★ Saved",
     "verwandte_titel": "Related words ({n})",
     "verwandte_keine": "none",
-    "tafel_fuss": "Light grey words aren’t shown right now. Click a word in the list to go there.",
+    "tafel_fuss": "Light gray words aren’t shown right now. Click a word in the list to go there.",
     "merk_entfernt": "Removed “{wort}” from your list",
     "merk_gemerkt": "Saved “{wort}”",
     "merk_springen": "Go to “{wort}”",
@@ -79,6 +80,7 @@
     "zitat": "“{text}”",
     "hilfe_wege_html": "",
     "suche_leer": "No matching word",
+    "suche_mehr": "… and {n} more, keep typing to narrow it down",
     "suche_oberbegriff": "Main feeling",
     "suche_oberbegriff_wort": "Main feeling · {wort}"
   }

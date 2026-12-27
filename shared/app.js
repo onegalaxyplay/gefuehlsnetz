@@ -603,14 +603,24 @@
   // sich jeder Zustand als Link teilen und nach dem Neuladen wiederherstellen.
   // ---------------------------------------------------------------
   let letzteAdresse = '';
+  // Leerzeichen als Bindestrich: …/#fed-up statt …/#fed%20up
+  const adressForm = (wort) => encodeURIComponent(wort.replace(/ /g, '-'));
   function adresseAktualisieren() {
-    const ziel = gehalten ? '#' + encodeURIComponent(gehalten.wort) : '';
+    const ziel = gehalten ? '#' + adressForm(gehalten.wort) : '';
     if (ziel === letzteAdresse) return;
     letzteAdresse = ziel;
     try {
       // replaceState: kein neuer Eintrag im Verlauf, „Zurück“ verlässt die Seite wie gewohnt
       history.replaceState(null, '', ziel || location.pathname + location.search);
     } catch (_) { /* manche Browser erlauben das bei file:// nicht */ }
+  }
+
+  // Wort, das sich nur in Bindestrich oder Leerzeichen unterscheidet. So bleiben
+  // alte Links und gemerkte Wörter gültig, wenn sich eine Schreibweise ändert.
+  function aehnlichesWort(w) {
+    const s = eng(w);
+    for (const e of woerter.values()) if (eng(e.wort) === s) return e;
+    return null;
   }
 
   function wortAusAdresse() {
@@ -621,7 +631,7 @@
     const klein = w.trim().toLowerCase();
     // auch Oberbegriffe („#Freude“) und andere Großschreibung zulassen
     const e = woerter.get(w) || woerter.get(klein) ||
-      wurzeln.find((r) => r.oberbegriff.toLowerCase() === klein) || null;
+      wurzeln.find((r) => r.oberbegriff.toLowerCase() === klein) || aehnlichesWort(w);
     return { e, roh: w };
   }
 
@@ -639,7 +649,7 @@
   }
 
   function linkFuer(e) {
-    return location.href.split('#')[0] + '#' + encodeURIComponent(e.wort);
+    return location.href.split('#')[0] + '#' + adressForm(e.wort);
   }
 
   // Teilen: auf dem Handy das Teilen-Menü des Systems, sonst Link kopieren
@@ -1301,7 +1311,18 @@
   // ---------------------------------------------------------------
   // Groß-/Kleinschreibung und Umlaute egal: „wehmutig“ findet „wehmütig“.
   // (Die Zeichenzahl bleibt dabei gleich, das braucht die Hervorhebung.)
-  const normal = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // Bindestrich und Leerzeichen gelten als gleich: „fed up“ findet auch „fed-up“
+  function normal(t) {
+    return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-\u2010-\u2013]/g, ' ');
+  }
+  // … und ganz ohne Trennung: „lighthearted“ findet „light-hearted“
+  function eng(t) { return normal(t).replace(/\s+/g, ''); }
+  // Ende des Treffers im Wort, wenn „laenge“ Zeichen ohne Trennzeichen passen
+  function engesEnde(wort, laenge) {
+    let i = 0;
+    for (const n = normal(wort); i < n.length && laenge > 0; i++) if (n[i] !== ' ') laenge--;
+    return i;
+  }
   const suchIndex = [];
   const MAX_TREFFER = 8;
   let treffer = [];
@@ -1311,20 +1332,32 @@
     for (const e of woerter.values()) suchIndex.push({ e, text: e.wort, n: normal(e.wort) });
     // Oberbegriffe auch unter ihrem Namen („Freude“ → freudig)
     for (const w of wurzeln) suchIndex.push({ e: w, text: w.oberbegriff, n: normal(w.oberbegriff) });
+    // Weitere Suchbegriffe, z. B. Hauptwörter („anxiety“ → anxious)
+    for (const [wort, liste] of Object.entries(window.EMOTIONEN_SUCHWOERTER || {})) {
+      const e = woerter.get(wort);
+      if (e) for (const a of liste) suchIndex.push({ e, text: a, n: normal(a), umweg: true });
+    }
   }
 
-  // Reihenfolge: genauer Treffer, dann Wortanfang, dann irgendwo im Wort;
+  // Reihenfolge: genauer Treffer, dann Wortanfang, dann irgendwo im Wort, jeweils
+  // vor den weiteren Suchbegriffen (die nur ab dem Wortanfang zählen);
   // innerhalb davon allgemeinere Wörter (niedrigere Ebene) zuerst.
   function suchen(eingabe) {
-    const q = normal(eingabe.trim());
+    const q = normal(eingabe).trim();
     if (!q) return { liste: [], gesamt: 0 };
+    const qEng = eng(eingabe);
     const beste = new Map();
     for (const s of suchIndex) {
-      const pos = s.n.indexOf(q);
-      if (pos < 0) continue;
-      const rang = s.n === q ? 0 : pos === 0 ? 1 : 2;
+      let pos = s.n.indexOf(q);
+      let laenge = q.length;
+      if (pos !== 0 && qEng && eng(s.text).startsWith(qEng)) {
+        pos = 0;
+        laenge = engesEnde(s.text, qEng.length);
+      }
+      if (pos < 0 || (s.umweg && pos > 0)) continue;
+      const rang = (pos > 0 ? 4 : laenge === s.n.length ? 0 : 2) + (s.umweg ? 1 : 0);
       const alt = beste.get(s.e);
-      if (!alt || rang < alt.rang) beste.set(s.e, { e: s.e, text: s.text, pos, laenge: q.length, rang });
+      if (!alt || rang < alt.rang) beste.set(s.e, { e: s.e, text: s.text, pos, laenge, rang, umweg: s.umweg });
     }
     const alle = [...beste.values()].sort((a, b) =>
       a.rang - b.rang || a.e.ebene - b.e.ebene || a.text.localeCompare(b.text, 'de'));
@@ -1348,11 +1381,13 @@
           ? (t.text === t.e.oberbegriff ? text('suche_oberbegriff_wort', { wort: escapen(t.e.wort) }) : text('suche_oberbegriff'))
           : text('kategorie', { oberbegriff: escapen(t.e.oberbegriff), ebene: t.e.ebene });
         return `<li role="option" id="treffer-${i}" data-i="${i}" style="--farbe:${t.e.farbe}">
-            <span class="treffer-wort">${vor}<mark>${mitte}</mark>${nach}</span>
+            <span class="treffer-wort">${t.umweg
+              ? `${escapen(t.e.wort)} <small>${vor}<mark>${mitte}</mark>${nach}</small>`
+              : `${vor}<mark>${mitte}</mark>${nach}`}</span>
             <span class="treffer-ort">${ort}</span>
           </li>`;
       }).join('') + (gesamt > liste.length
-        ? `<li class="mehr">… und ${gesamt - liste.length} weitere, genauer tippen</li>` : '');
+        ? `<li class="mehr">${text('suche_mehr', { n: gesamt - liste.length })}</li>` : '');
     }
     sucheListe.hidden = false;
     sucheFeld.setAttribute('aria-expanded', 'true');
@@ -1475,6 +1510,7 @@
       return;
     }
     datenEinlesen(window.EMOTIONEN_DATEN);
+    merkliste = merkliste.map((w) => (woerter.has(w) ? w : aehnlichesWort(w)?.wort ?? w));
     masseLesen();
     legendeZeichnen();
     tafelZeigen(null);

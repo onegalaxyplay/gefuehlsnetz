@@ -397,6 +397,7 @@ body {
   background: var(--farbe);
 }
 .suche-liste .treffer-wort { font-size: 14.5px; }
+.suche-liste .treffer-wort small { margin-left: 5px; font-size: 12.5px; color: var(--text-leise); }
 .suche-liste mark {
   background: none;
   color: inherit;
