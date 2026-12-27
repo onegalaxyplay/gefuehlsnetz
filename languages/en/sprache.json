@@ -2,6 +2,7 @@
   "_hinweis": "All texts of the English site. Placeholders like {wort} are filled in by the code; keys ending in _html may contain HTML.",
   "sprache": "en",
   "daten": "emotions.en.json",
+  "erklaerungen": "explanations.json",
   "suchwoerter": "searchwords.json",
   "speicher_schluessel": "gefuehlsnetz-merkliste-en",
   "farben": {

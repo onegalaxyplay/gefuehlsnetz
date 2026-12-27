@@ -1,0 +1,4093 @@
+{
+  "beschreibung": "Meanings and example sentences for the emotion words. The key is the word from emotions.en.json. After changes: python3 build.py",
+  "woerter": {
+    "joyful": {
+      "bedeutung": "The umbrella word for bright, pleasant feelings: something is good and you want to hold on to it.",
+      "beispiel": "It was a joyful reunion after all those years."
+    },
+    "happy": {
+      "bedeutung": "A broad, deep sense of well-being: life, or this moment, feels right.",
+      "beispiel": "They have been happy together for forty years."
+    },
+    "blissful": {
+      "bedeutung": "Perfectly happy and free of any worry.",
+      "beispiel": "We spent a blissful week by the sea."
+    },
+    "joyous": {
+      "bedeutung": "Full of joy, often shared and festive; slightly literary.",
+      "beispiel": "The bells rang out on that joyous day."
+    },
+    "radiant": {
+      "bedeutung": "Glowing with happiness so that everyone can see it.",
+      "beispiel": "The bride looked radiant."
+    },
+    "glowing": {
+      "bedeutung": "Warm with happiness, pride or health.",
+      "beispiel": "She was glowing with pride at the ceremony."
+    },
+    "beaming": {
+      "bedeutung": "Smiling broadly, with your whole face.",
+      "beispiel": "The beaming father showed us photos of the baby."
+    },
+    "overjoyed": {
+      "bedeutung": "So happy that you can hardly contain it.",
+      "beispiel": "She was overjoyed to see her brother again."
+    },
+    "thrilled": {
+      "bedeutung": "Extremely pleased and excited about something.",
+      "beispiel": "I'm thrilled that you got the job."
+    },
+    "elated": {
+      "bedeutung": "In very high spirits, usually after a success.",
+      "beispiel": "He was elated when the results came in."
+    },
+    "jubilant": {
+      "bedeutung": "Celebrating a victory or success out loud.",
+      "beispiel": "Jubilant fans danced in the streets."
+    },
+    "over the moon": {
+      "bedeutung": "Extremely happy about something; informal.",
+      "beispiel": "They're over the moon about the new baby."
+    },
+    "rejoicing": {
+      "bedeutung": "Showing great joy, often together with others; literary.",
+      "beispiel": "The rejoicing crowd carried the captain on their shoulders."
+    },
+    "delighted": {
+      "bedeutung": "Very pleased about something specific; also a polite phrase.",
+      "beispiel": "We'd be delighted to come to dinner."
+    },
+    "pleased": {
+      "bedeutung": "Happy and satisfied about something; fairly measured.",
+      "beispiel": "She was pleased with her exam results."
+    },
+    "glad": {
+      "bedeutung": "Happy or relieved about something specific.",
+      "beispiel": "I'm glad you made it home safely."
+    },
+    "gratified": {
+      "bedeutung": "Pleased because an effort has paid off or been recognized; formal.",
+      "beispiel": "He was gratified by the warm response to his book."
+    },
+    "tickled": {
+      "bedeutung": "Pleased and amused at the same time; informal.",
+      "beispiel": "Grandma was tickled by the children's little play."
+    },
+    "chuffed": {
+      "bedeutung": "Very pleased, often a little proud; informal, British.",
+      "beispiel": "He's dead chuffed with his new bike."
+    },
+    "uplifted": {
+      "bedeutung": "Lifted into a brighter, more hopeful mood by something.",
+      "beispiel": "We left the concert feeling uplifted."
+    },
+    "buoyed": {
+      "bedeutung": "Encouraged and carried along by something good.",
+      "beispiel": "Buoyed by the good news, she got back to work."
+    },
+    "carefree": {
+      "bedeutung": "Without worries or duties weighing on you.",
+      "beispiel": "I miss the carefree summers of my childhood."
+    },
+    "untroubled": {
+      "bedeutung": "Calm, because nothing is bothering you.",
+      "beispiel": "She slept the untroubled sleep of a child."
+    },
+    "light-hearted": {
+      "bedeutung": "Cheerful and not taking things too seriously.",
+      "beispiel": "They kept up a light-hearted conversation all evening."
+    },
+    "blithe": {
+      "bedeutung": "Cheerfully unconcerned, sometimes a bit too much so; literary.",
+      "beispiel": "He walked on with blithe confidence, straight into the mud."
+    },
+    "cheerful": {
+      "bedeutung": "In a good mood, and it rubs off on others.",
+      "beispiel": "He greeted us with a cheerful wave."
+    },
+    "merry": {
+      "bedeutung": "Cheerful in a lively, festive way; slightly old-fashioned.",
+      "beispiel": "A merry crowd was singing in the pub."
+    },
+    "vivacious": {
+      "bedeutung": "Full of life and charm; traditionally said of women.",
+      "beispiel": "Their vivacious hostess kept everyone laughing."
+    },
+    "jolly": {
+      "bedeutung": "Good-natured and cheerful; slightly old-fashioned.",
+      "beispiel": "A jolly old man sold us the Christmas tree."
+    },
+    "jovial": {
+      "bedeutung": "Hearty, friendly and full of good humor.",
+      "beispiel": "Our jovial landlord knew every guest by name."
+    },
+    "cheery": {
+      "bedeutung": "Bright and friendly in manner; lighter than cheerful.",
+      "beispiel": "She answered the phone with a cheery hello."
+    },
+    "chipper": {
+      "bedeutung": "Lively and in good spirits; informal.",
+      "beispiel": "You're very chipper for six in the morning."
+    },
+    "perky": {
+      "bedeutung": "Lively, bright and full of energy.",
+      "beispiel": "A perky young guide led us through the castle."
+    },
+    "bubbly": {
+      "bedeutung": "Overflowing with energy and good humor.",
+      "beispiel": "Her bubbly personality lights up the office."
+    },
+    "sunny": {
+      "bedeutung": "Warm, bright and optimistic by nature.",
+      "beispiel": "He has a sunny disposition, even on bad days."
+    },
+    "buoyant": {
+      "bedeutung": "Cheerful and not easily pulled down.",
+      "beispiel": "The team was in a buoyant mood after the win."
+    },
+    "gleeful": {
+      "bedeutung": "Bursting with delight, sometimes a bit wicked.",
+      "beispiel": "With a gleeful shout, she threw the first snowball."
+    },
+    "lively": {
+      "bedeutung": "Full of energy and movement.",
+      "beispiel": "It was a lively party with great music."
+    },
+    "peppy": {
+      "bedeutung": "Energetic and upbeat; informal, mostly American.",
+      "beispiel": "The peppy music got everyone dancing."
+    },
+    "chirpy": {
+      "bedeutung": "Cheerful and talkative, like a little bird; informal.",
+      "beispiel": "He's always chirpy in the morning."
+    },
+    "good-humored": {
+      "bedeutung": "Friendly and not easily annoyed.",
+      "beispiel": "It was a loud but good-humored crowd."
+    },
+    "high-spirited": {
+      "bedeutung": "Full of energy and fun, sometimes hard to tame.",
+      "beispiel": "The high-spirited boys raced down the hill."
+    },
+    "amused": {
+      "bedeutung": "You find something funny.",
+      "beispiel": "She was amused by his strange hat."
+    },
+    "entertained": {
+      "bedeutung": "Pleasantly occupied, without a moment of boredom.",
+      "beispiel": "The clown kept the children entertained for an hour."
+    },
+    "laughing": {
+      "bedeutung": "Showing joy or amusement out loud.",
+      "beispiel": "They came in laughing and covered in snow."
+    },
+    "smiling": {
+      "bedeutung": "Showing with your face that you are happy or friendly.",
+      "beispiel": "A smiling stranger held the door for me."
+    },
+    "grinning": {
+      "bedeutung": "Smiling broadly, sometimes cheekily.",
+      "beispiel": "He stood there grinning from ear to ear."
+    },
+    "chuckling": {
+      "bedeutung": "Laughing quietly to yourself.",
+      "beispiel": "Chuckling, he turned the page of his book."
+    },
+    "giggly": {
+      "bedeutung": "Unable to stop laughing in little bursts, often out of silliness or nerves.",
+      "beispiel": "After a glass of champagne she got giggly."
+    },
+    "playful": {
+      "bedeutung": "In the mood for fun and games.",
+      "beispiel": "The kitten was in a playful mood."
+    },
+    "mischievous": {
+      "bedeutung": "Enjoying small, harmless tricks.",
+      "beispiel": "There was a mischievous sparkle in her eyes."
+    },
+    "cheeky": {
+      "bedeutung": "Boldly disrespectful in a charming way; mostly British.",
+      "beispiel": "The cheeky boy asked for a third ice cream."
+    },
+    "teasing": {
+      "bedeutung": "Making fun of someone in a friendly way.",
+      "beispiel": "Her voice was warm and teasing."
+    },
+    "frisky": {
+      "bedeutung": "Lively and full of energy; informally also: in the mood for sex.",
+      "beispiel": "The frisky lambs leaped across the meadow."
+    },
+    "giddy": {
+      "bedeutung": "Dizzy with joy or excitement, and a bit silly.",
+      "beispiel": "They were giddy with happiness after the wedding."
+    },
+    "wired": {
+      "bedeutung": "Full of nervous energy and wide awake; informal.",
+      "beispiel": "I was so wired after the show that I couldn't sleep."
+    },
+    "exuberant": {
+      "bedeutung": "Bubbling over with joy and energy.",
+      "beispiel": "An exuberant dog jumped up at every visitor."
+    },
+    "boisterous": {
+      "bedeutung": "Noisy, lively and rough in a cheerful way.",
+      "beispiel": "The boisterous class was hard to calm down."
+    },
+    "silly": {
+      "bedeutung": "In the mood for nonsense.",
+      "beispiel": "We were tired and silly and laughed at everything."
+    },
+    "goofy": {
+      "bedeutung": "Funny in a clumsy, lovable way; informal.",
+      "beispiel": "He made a goofy face to cheer her up."
+    },
+    "rambunctious": {
+      "bedeutung": "Wild, noisy and hard to control, mostly said of children; informal, mostly American.",
+      "beispiel": "Four rambunctious kids were jumping on the sofa."
+    },
+    "hyper": {
+      "bedeutung": "Overflowing with energy and unable to calm down; informal.",
+      "beispiel": "The kids get hyper after too much sugar."
+    },
+    "excited": {
+      "bedeutung": "Full of happy tension about something to come.",
+      "beispiel": "She was so excited about the trip that she couldn't sleep."
+    },
+    "euphoric": {
+      "bedeutung": "In an overwhelming state of happiness, almost like a high.",
+      "beispiel": "He felt euphoric when he crossed the finish line."
+    },
+    "buzzing": {
+      "bedeutung": "Full of energy and excitement; informal, mostly British.",
+      "beispiel": "We were still buzzing hours after the concert."
+    },
+    "ecstatic": {
+      "bedeutung": "Beside yourself with joy.",
+      "beispiel": "The fans were ecstatic when the band came back on stage."
+    },
+    "exhilarated": {
+      "bedeutung": "Thrilled and fully awake, often after something daring.",
+      "beispiel": "She felt exhilarated after her first parachute jump."
+    },
+    "electrified": {
+      "bedeutung": "Suddenly thrilled, as if a current were running through you.",
+      "beispiel": "The audience was electrified by her voice."
+    },
+    "rapturous": {
+      "bedeutung": "Full of extreme delight; often said of applause.",
+      "beispiel": "The pianist received a rapturous welcome."
+    },
+    "enthusiastic": {
+      "bedeutung": "Full of energy and joy for something.",
+      "beispiel": "He is an enthusiastic gardener."
+    },
+    "keen": {
+      "bedeutung": "Very interested and eager to do something; mostly British.",
+      "beispiel": "She's keen to learn the guitar."
+    },
+    "passionate": {
+      "bedeutung": "With strong, deep feelings for something or someone.",
+      "beispiel": "He is passionate about old trains."
+    },
+    "fervent": {
+      "bedeutung": "Burning with conviction, often religious or political.",
+      "beispiel": "She is a fervent supporter of animal rights."
+    },
+    "ardent": {
+      "bedeutung": "Glowing with passion for a person or a cause; slightly literary.",
+      "beispiel": "His most ardent fans waited in the rain all night."
+    },
+    "zealous": {
+      "bedeutung": "Extremely eager for a cause, sometimes too much.",
+      "beispiel": "A zealous guard checked every single bag."
+    },
+    "avid": {
+      "bedeutung": "Very eager and never getting enough of something.",
+      "beispiel": "My aunt is an avid reader of crime novels."
+    },
+    "impassioned": {
+      "bedeutung": "Filled with strong feeling; often said of speeches.",
+      "beispiel": "He made an impassioned plea for peace."
+    },
+    "fired up": {
+      "bedeutung": "Full of enthusiasm and ready to go; informal.",
+      "beispiel": "The coach had them fired up before the match."
+    },
+    "pumped": {
+      "bedeutung": "Full of energy and anticipation; informal, mostly American.",
+      "beispiel": "I'm so pumped for tonight's game!"
+    },
+    "stoked": {
+      "bedeutung": "Really excited and happy; informal, from surfer slang.",
+      "beispiel": "I'm stoked about our road trip."
+    },
+    "psyched": {
+      "bedeutung": "Excited and mentally ready; informal, mostly American.",
+      "beispiel": "She was psyched to start her new job."
+    },
+    "hyped": {
+      "bedeutung": "Worked up with excitement; informal.",
+      "beispiel": "Everyone was hyped for the new album."
+    },
+    "animated": {
+      "bedeutung": "Lively in face, voice and gestures.",
+      "beispiel": "They were having an animated discussion about soccer."
+    },
+    "spirited": {
+      "bedeutung": "Showing energy, courage and determination.",
+      "beispiel": "The small team put up a spirited fight."
+    },
+    "enchanted": {
+      "bedeutung": "Delighted, as if by magic.",
+      "beispiel": "We were enchanted by the little village."
+    },
+    "charmed": {
+      "bedeutung": "Won over by someone's or something's pleasant manner.",
+      "beispiel": "He was charmed by her sense of humor."
+    },
+    "captivated": {
+      "bedeutung": "Something holds all your attention and won't let you go.",
+      "beispiel": "The children were captivated by the puppet show."
+    },
+    "enthralled": {
+      "bedeutung": "So fascinated that you forget everything around you.",
+      "beispiel": "She listened, enthralled, to his travel stories."
+    },
+    "entranced": {
+      "bedeutung": "As if in a trance from wonder.",
+      "beispiel": "Entranced, he watched the snow falling."
+    },
+    "spellbound": {
+      "bedeutung": "Unable to look away, as if under a spell.",
+      "beispiel": "The magician held the audience spellbound."
+    },
+    "bewitched": {
+      "bedeutung": "Under someone's magic influence, often in love.",
+      "beispiel": "He was bewitched by her smile."
+    },
+    "enraptured": {
+      "bedeutung": "Carried away by delight; literary.",
+      "beispiel": "The enraptured listeners forgot to applaud."
+    },
+    "dazzled": {
+      "bedeutung": "Overwhelmed by brilliance or beauty.",
+      "beispiel": "Tourists are dazzled by the lights of the city."
+    },
+    "mesmerized": {
+      "bedeutung": "Staring at something as if hypnotized.",
+      "beispiel": "I was mesmerized by the flames."
+    },
+    "content": {
+      "bedeutung": "Quietly satisfied with things just as they are.",
+      "beispiel": "He was content to sit in the garden and read."
+    },
+    "comfortable": {
+      "bedeutung": "At ease, in body or in a situation.",
+      "beispiel": "I feel comfortable around her."
+    },
+    "pampered": {
+      "bedeutung": "Spoiled with special care and attention.",
+      "beispiel": "After a day at the spa, she felt pampered."
+    },
+    "cozy": {
+      "bedeutung": "Warm, comfortable and protected.",
+      "beispiel": "We felt cozy by the fire while the storm raged outside."
+    },
+    "snug": {
+      "bedeutung": "Warm and well protected in a small space.",
+      "beispiel": "The baby lay snug in her blanket."
+    },
+    "comfy": {
+      "bedeutung": "Comfortable; informal.",
+      "beispiel": "Are you comfy on that chair?"
+    },
+    "warm": {
+      "bedeutung": "Filled with friendly, kind feelings.",
+      "beispiel": "Her letter gave me a warm feeling inside."
+    },
+    "fulfilled": {
+      "bedeutung": "Deeply satisfied because your life or work has meaning.",
+      "beispiel": "Teaching makes her feel fulfilled."
+    },
+    "satisfied": {
+      "bedeutung": "Pleased because a wish or an expectation has been met.",
+      "beispiel": "We were satisfied with the result."
+    },
+    "contented": {
+      "bedeutung": "At peace and pleased with your life; often visible from outside.",
+      "beispiel": "The cat gave a contented purr."
+    },
+    "sated": {
+      "bedeutung": "Completely satisfied after having had enough, or more than enough; literary.",
+      "beispiel": "Sated and sleepy, the guests leaned back in their chairs."
+    },
+    "full": {
+      "bedeutung": "Having eaten enough; also: filled with a feeling.",
+      "beispiel": "No dessert for me, thanks, I'm full."
+    },
+    "complacent": {
+      "bedeutung": "Too satisfied with yourself to make an effort; critical.",
+      "beispiel": "After three wins the team became complacent."
+    },
+    "self-satisfied": {
+      "bedeutung": "A little too pleased with yourself; critical.",
+      "beispiel": "He gave us a self-satisfied smile."
+    },
+    "accomplished": {
+      "bedeutung": "Proud and pleased because you have got something done.",
+      "beispiel": "After painting the whole room, I felt accomplished."
+    },
+    "calm": {
+      "bedeutung": "Quiet inside, free of excitement or worry.",
+      "beispiel": "She stayed calm during the emergency."
+    },
+    "relaxed": {
+      "bedeutung": "Free of tension, in body and mind.",
+      "beispiel": "He came back from vacation tanned and relaxed."
+    },
+    "at ease": {
+      "bedeutung": "Free of worry or awkwardness.",
+      "beispiel": "Her friendly manner put me at ease."
+    },
+    "zen": {
+      "bedeutung": "Calmly accepting whatever comes; informal, after Zen Buddhism.",
+      "beispiel": "He's surprisingly zen about the whole mess."
+    },
+    "laid-back": {
+      "bedeutung": "Easygoing and hard to upset; informal.",
+      "beispiel": "Our laid-back teacher never raises his voice."
+    },
+    "mellow": {
+      "bedeutung": "Pleasantly relaxed and gentle.",
+      "beispiel": "He has grown mellow with age."
+    },
+    "chilled": {
+      "bedeutung": "Completely relaxed; informal, mostly British.",
+      "beispiel": "We had a chilled evening on the balcony."
+    },
+    "cool": {
+      "bedeutung": "Calm and in control under pressure.",
+      "beispiel": "Stay cool and answer one question at a time."
+    },
+    "rested": {
+      "bedeutung": "Fresh after enough sleep or a break.",
+      "beispiel": "I woke up feeling rested for once."
+    },
+    "peaceful": {
+      "bedeutung": "Quiet and free of conflict or worry.",
+      "beispiel": "She looked peaceful in her sleep."
+    },
+    "at peace": {
+      "bedeutung": "No longer struggling with yourself or with something.",
+      "beispiel": "He is finally at peace with his past."
+    },
+    "serene": {
+      "bedeutung": "Deeply calm, as if nothing could disturb you.",
+      "beispiel": "She faced the crowd with a serene smile."
+    },
+    "tranquil": {
+      "bedeutung": "Quiet and undisturbed; often said of places.",
+      "beispiel": "We found a tranquil spot by the lake."
+    },
+    "placid": {
+      "bedeutung": "Calm by nature and slow to get excited.",
+      "beispiel": "The placid cow kept on chewing."
+    },
+    "quiet": {
+      "bedeutung": "Without noise or inner unrest.",
+      "beispiel": "A quiet happiness filled her."
+    },
+    "still": {
+      "bedeutung": "Without any movement, outside and inside.",
+      "beispiel": "On the mountaintop everything in me became still."
+    },
+    "harmonious": {
+      "bedeutung": "In tune with each other, without quarrels.",
+      "beispiel": "They have a harmonious relationship."
+    },
+    "contemplative": {
+      "bedeutung": "Quietly absorbed in deep thought.",
+      "beispiel": "He was in a contemplative mood after the service."
+    },
+    "reflective": {
+      "bedeutung": "Thinking carefully about yourself or what you have experienced.",
+      "beispiel": "Birthdays always make me reflective."
+    },
+    "meditative": {
+      "bedeutung": "Calm and turned inward, as in meditation.",
+      "beispiel": "Kneading dough has a meditative effect on her."
+    },
+    "thoughtful": {
+      "bedeutung": "Lost in thought; also: considerate of others.",
+      "beispiel": "He looked thoughtful for a moment before he answered."
+    },
+    "composed": {
+      "bedeutung": "In control of your feelings and calm on the outside.",
+      "beispiel": "She remained composed while she gave her statement."
+    },
+    "unflappable": {
+      "bedeutung": "Impossible to upset, even in a crisis.",
+      "beispiel": "Our unflappable pilot landed in the storm without a bump."
+    },
+    "unperturbed": {
+      "bedeutung": "Not disturbed by something that might worry others.",
+      "beispiel": "Unperturbed by the noise, he kept on reading."
+    },
+    "level-headed": {
+      "bedeutung": "Sensible and calm, even in difficult moments.",
+      "beispiel": "We need a level-headed person in charge."
+    },
+    "even-tempered": {
+      "bedeutung": "Rarely angry or excited.",
+      "beispiel": "He was a patient and even-tempered father."
+    },
+    "steadfast": {
+      "bedeutung": "Firm and loyal, whatever happens.",
+      "beispiel": "She was steadfast in her support for him."
+    },
+    "unwavering": {
+      "bedeutung": "Never weakening or doubting.",
+      "beispiel": "Their unwavering faith carried them through."
+    },
+    "restrained": {
+      "bedeutung": "Holding back your feelings on purpose.",
+      "beispiel": "His restrained reply surprised everyone."
+    },
+    "controlled": {
+      "bedeutung": "Keeping your feelings firmly in check.",
+      "beispiel": "He spoke in a low, controlled voice."
+    },
+    "self-possessed": {
+      "bedeutung": "Calm and sure of yourself, even when surprised.",
+      "beispiel": "At sixteen she was already remarkably self-possessed."
+    },
+    "collected": {
+      "bedeutung": "With your thoughts in order and your nerves under control; often in calm and collected.",
+      "beispiel": "She was calm and collected during the interview."
+    },
+    "poised": {
+      "bedeutung": "Calm, confident and graceful in manner.",
+      "beispiel": "He looked poised as he walked on stage."
+    },
+    "grounded": {
+      "bedeutung": "With both feet on the ground, stable and sensible.",
+      "beispiel": "Gardening keeps me grounded."
+    },
+    "centered": {
+      "bedeutung": "Resting calmly in yourself.",
+      "beispiel": "After yoga, I feel centered."
+    },
+    "balanced": {
+      "bedeutung": "In inner harmony, with nothing pulling too hard in one direction.",
+      "beispiel": "She leads a balanced life and it shows."
+    },
+    "steady": {
+      "bedeutung": "Firm and reliable, without ups and downs.",
+      "beispiel": "He was a steady presence during those hard months."
+    },
+    "unfazed": {
+      "bedeutung": "Not at all impressed or disturbed by something; informal.",
+      "beispiel": "She was unfazed by the heckling."
+    },
+    "unruffled": {
+      "bedeutung": "Staying smooth and calm when others get upset.",
+      "beispiel": "The waiter remained unruffled by the complaints."
+    },
+    "stoic": {
+      "bedeutung": "Enduring pain or trouble without complaint.",
+      "beispiel": "He was stoic about his illness."
+    },
+    "unshakable": {
+      "bedeutung": "So firm that nothing can bring it down.",
+      "beispiel": "He had an unshakable belief in his daughter."
+    },
+    "mindful": {
+      "bedeutung": "Consciously aware of the present moment, or of others.",
+      "beispiel": "Try to take a few mindful breaths."
+    },
+    "patient": {
+      "bedeutung": "Able to wait or to put up with something without getting annoyed.",
+      "beispiel": "Please be patient, it will take a while."
+    },
+    "safe": {
+      "bedeutung": "Free from danger and fear.",
+      "beispiel": "I feel safe when you're here."
+    },
+    "cared for": {
+      "bedeutung": "Feeling that someone is looking after you.",
+      "beispiel": "In the little clinic she felt cared for."
+    },
+    "secure": {
+      "bedeutung": "Feeling that you stand on firm ground and nothing can threaten you.",
+      "beispiel": "Children need to feel secure in order to learn."
+    },
+    "protected": {
+      "bedeutung": "Shielded from harm by someone or something.",
+      "beispiel": "Under his umbrella she felt oddly protected."
+    },
+    "sheltered": {
+      "bedeutung": "Kept away from danger and hardship.",
+      "beispiel": "He had a sheltered childhood in the country."
+    },
+    "nurtured": {
+      "bedeutung": "Lovingly helped to grow.",
+      "beispiel": "At that school every talent felt nurtured."
+    },
+    "supported": {
+      "bedeutung": "Knowing that others are behind you.",
+      "beispiel": "I felt supported by my whole team."
+    },
+    "cherished": {
+      "bedeutung": "Loved and treated as something precious.",
+      "beispiel": "She wanted every guest to feel cherished."
+    },
+    "loved": {
+      "bedeutung": "Knowing that someone holds you dear.",
+      "beispiel": "All a child needs is to feel loved."
+    },
+    "adored": {
+      "bedeutung": "Loved and admired beyond measure.",
+      "beispiel": "The singer is adored by millions."
+    },
+    "treasured": {
+      "bedeutung": "Valued like something precious and irreplaceable.",
+      "beispiel": "He made his old friends feel treasured."
+    },
+    "welcomed": {
+      "bedeutung": "Received with warmth.",
+      "beispiel": "We felt welcomed from the very first minute."
+    },
+    "accepted": {
+      "bedeutung": "Allowed to belong just as you are.",
+      "beispiel": "For the first time he felt accepted by the group."
+    },
+    "understood": {
+      "bedeutung": "Someone sees what you mean and how you feel.",
+      "beispiel": "Talking to her, I finally felt understood."
+    },
+    "seen": {
+      "bedeutung": "Someone truly notices you and what you are going through.",
+      "beispiel": "Your letter made me feel seen."
+    },
+    "included": {
+      "bedeutung": "Being part of things rather than standing outside.",
+      "beispiel": "They made sure the new girl felt included."
+    },
+    "trusting": {
+      "bedeutung": "Believing in the goodness and honesty of others.",
+      "beispiel": "The trusting puppy followed him everywhere."
+    },
+    "unguarded": {
+      "bedeutung": "Open, without any protective wall.",
+      "beispiel": "In an unguarded moment, he told her everything."
+    },
+    "settled": {
+      "bedeutung": "Having found your place and come to rest.",
+      "beispiel": "After a year we finally feel settled here."
+    },
+    "at home": {
+      "bedeutung": "As comfortable as in your own four walls.",
+      "beispiel": "She felt at home in Lisbon right away."
+    },
+    "loving": {
+      "bedeutung": "Full of warmth and affection for someone.",
+      "beispiel": "He grew up in a loving family."
+    },
+    "smitten": {
+      "bedeutung": "Suddenly and strongly in love or charmed.",
+      "beispiel": "He was smitten the moment she walked in."
+    },
+    "head over heels": {
+      "bedeutung": "Completely and wildly in love.",
+      "beispiel": "They fell head over heels for each other."
+    },
+    "infatuated": {
+      "bedeutung": "Blindly in love, often briefly and without really knowing the person.",
+      "beispiel": "At fifteen, she was infatuated with her piano teacher."
+    },
+    "enamored": {
+      "bedeutung": "Charmed by or in love with someone or something; formal.",
+      "beispiel": "He was enamored of her quick mind."
+    },
+    "besotted": {
+      "bedeutung": "So much in love that you act foolishly.",
+      "beispiel": "He is besotted with his little granddaughter."
+    },
+    "romantic": {
+      "bedeutung": "In the mood for love, tenderness and dreams.",
+      "beispiel": "He planned a romantic evening by candlelight."
+    },
+    "devoted": {
+      "bedeutung": "Loyal and full of love for someone or something.",
+      "beispiel": "She is a devoted mother."
+    },
+    "doting": {
+      "bedeutung": "Loving someone so much that you spoil them.",
+      "beispiel": "Doting grandparents bought him everything he wanted."
+    },
+    "obsessed": {
+      "bedeutung": "Unable to think of anything else.",
+      "beispiel": "He is obsessed with chess."
+    },
+    "starry-eyed": {
+      "bedeutung": "Full of dreams and a bit naive.",
+      "beispiel": "The starry-eyed couple planned a house on the beach."
+    },
+    "in love": {
+      "bedeutung": "Filled with love and desire for someone.",
+      "beispiel": "They are still in love after thirty years."
+    },
+    "lovestruck": {
+      "bedeutung": "Hit so hard by love that you can hardly think straight.",
+      "beispiel": "The lovestruck boy walked into a lamppost."
+    },
+    "affectionate": {
+      "bedeutung": "Showing your fondness openly, with words or touch.",
+      "beispiel": "She gave him an affectionate hug."
+    },
+    "tender": {
+      "bedeutung": "Gentle and loving.",
+      "beispiel": "He placed a tender kiss on her forehead."
+    },
+    "warm-hearted": {
+      "bedeutung": "Kind and full of feeling for others.",
+      "beispiel": "A warm-hearted neighbor took us in."
+    },
+    "fond": {
+      "bedeutung": "Liking someone or something with warmth.",
+      "beispiel": "I've grown fond of this old car."
+    },
+    "gentle": {
+      "bedeutung": "Soft and careful with others.",
+      "beispiel": "He was gentle with the frightened animal."
+    },
+    "caring": {
+      "bedeutung": "Interested in the well-being of others and ready to look after them.",
+      "beispiel": "She has a caring nature."
+    },
+    "protective": {
+      "bedeutung": "Wanting to keep someone from harm.",
+      "beispiel": "He is very protective of his little sister."
+    },
+    "nurturing": {
+      "bedeutung": "Giving someone what they need to grow.",
+      "beispiel": "She created a nurturing home for her foster children."
+    },
+    "cuddly": {
+      "bedeutung": "Wanting closeness, or inviting it because you are so soft.",
+      "beispiel": "On cold evenings, the kids get cuddly."
+    },
+    "snuggly": {
+      "bedeutung": "Warm, soft and made for nestling close; informal.",
+      "beispiel": "We spent a snuggly Sunday on the sofa."
+    },
+    "kind": {
+      "bedeutung": "Friendly and helpful without wanting anything in return.",
+      "beispiel": "It was kind of you to wait for me."
+    },
+    "kind-hearted": {
+      "bedeutung": "Good and generous by nature.",
+      "beispiel": "A kind-hearted baker gave them free bread."
+    },
+    "benevolent": {
+      "bedeutung": "Wishing others well, often from a position of power.",
+      "beispiel": "The benevolent king was loved by his people."
+    },
+    "generous": {
+      "bedeutung": "Glad to give, more than you have to.",
+      "beispiel": "She is generous with her time."
+    },
+    "forgiving": {
+      "bedeutung": "Ready to pardon the mistakes of others.",
+      "beispiel": "Luckily, she's a forgiving person."
+    },
+    "understanding": {
+      "bedeutung": "Showing patience and sympathy for someone's situation.",
+      "beispiel": "My boss was very understanding when my son was ill."
+    },
+    "big-hearted": {
+      "bedeutung": "Very kind and generous; warm in tone.",
+      "beispiel": "The big-hearted couple adopted three children."
+    },
+    "considerate": {
+      "bedeutung": "Thinking of the needs of others.",
+      "beispiel": "It was considerate of him to turn down the music."
+    },
+    "friendly": {
+      "bedeutung": "Kind and open toward others.",
+      "beispiel": "The people in the village were friendly."
+    },
+    "nice": {
+      "bedeutung": "Pleasant and kind; an everyday word for almost anything good.",
+      "beispiel": "Everyone was really nice to me."
+    },
+    "amiable": {
+      "bedeutung": "Easy to like, with a pleasant manner.",
+      "beispiel": "He was an amiable fellow who got along with everybody."
+    },
+    "genial": {
+      "bedeutung": "Friendly and cheerful in a warm, relaxed way.",
+      "beispiel": "Our genial host poured the wine."
+    },
+    "cordial": {
+      "bedeutung": "Polite and friendly, but often a bit formal.",
+      "beispiel": "The two leaders had a cordial meeting."
+    },
+    "welcoming": {
+      "bedeutung": "Making others feel that you are glad they came.",
+      "beispiel": "She gave us a welcoming smile."
+    },
+    "attached": {
+      "bedeutung": "Emotionally tied to someone or something.",
+      "beispiel": "I've become very attached to this place."
+    },
+    "close": {
+      "bedeutung": "Bound to someone by trust and affection.",
+      "beispiel": "My sister and I are very close."
+    },
+    "connected": {
+      "bedeutung": "Feeling a bond with others or with something larger.",
+      "beispiel": "By the campfire, everyone felt connected."
+    },
+    "bonded": {
+      "bedeutung": "Firmly joined, often through a shared experience.",
+      "beispiel": "After two weeks at sea, the whole crew felt bonded."
+    },
+    "reconciled": {
+      "bedeutung": "At peace with someone again after a quarrel.",
+      "beispiel": "The two brothers were finally reconciled."
+    },
+    "admiring": {
+      "bedeutung": "Looking up to someone or something with pleasure.",
+      "beispiel": "She gave him an admiring glance."
+    },
+    "adoring": {
+      "bedeutung": "Loving and admiring someone without limits.",
+      "beispiel": "He waved to his adoring fans."
+    },
+    "impressed": {
+      "bedeutung": "Struck by how good or remarkable something is.",
+      "beispiel": "I'm impressed by your Spanish."
+    },
+    "respectful": {
+      "bedeutung": "Showing that you value and take others seriously.",
+      "beispiel": "They kept a respectful distance."
+    },
+    "approving": {
+      "bedeutung": "Showing that you think something is good.",
+      "beispiel": "He received an approving nod from his teacher."
+    },
+    "aroused": {
+      "bedeutung": "Excited in a sexual way; more generally also: stirred up.",
+      "beispiel": "He felt aroused by her touch."
+    },
+    "turned on": {
+      "bedeutung": "Sexually excited; informal.",
+      "beispiel": "She was turned on by his voice."
+    },
+    "lustful": {
+      "bedeutung": "Full of strong sexual desire.",
+      "beispiel": "He gave her a lustful look."
+    },
+    "sensual": {
+      "bedeutung": "Taking pleasure in what the body and the senses offer.",
+      "beispiel": "They danced a slow, sensual tango."
+    },
+    "amorous": {
+      "bedeutung": "Showing or feeling romantic or sexual desire; often slightly humorous.",
+      "beispiel": "He got amorous after two glasses of wine."
+    },
+    "proud": {
+      "bedeutung": "Deeply pleased with something you, or people close to you, have achieved.",
+      "beispiel": "She was proud of her son."
+    },
+    "confident": {
+      "bedeutung": "Trusting in yourself or in a good outcome.",
+      "beispiel": "I'm confident that we'll find a solution."
+    },
+    "superior": {
+      "bedeutung": "Convinced that you are above others; usually critical.",
+      "beispiel": "He looked at us with a superior smile."
+    },
+    "sure": {
+      "bedeutung": "Having no doubt; the everyday word.",
+      "beispiel": "Are you sure you locked the door?"
+    },
+    "certain": {
+      "bedeutung": "Completely convinced that something is true.",
+      "beispiel": "I'm certain I've seen him before."
+    },
+    "convinced": {
+      "bedeutung": "Firmly believing something, often after good arguments.",
+      "beispiel": "She was convinced that he was innocent."
+    },
+    "self-assured": {
+      "bedeutung": "Calmly aware of your own worth and abilities.",
+      "beispiel": "The young lawyer was remarkably self-assured."
+    },
+    "self-confident": {
+      "bedeutung": "Trusting your own abilities.",
+      "beispiel": "Theater classes made him more self-confident."
+    },
+    "assured": {
+      "bedeutung": "Showing calm certainty in what you do.",
+      "beispiel": "It was an assured performance by the young pianist."
+    },
+    "bold": {
+      "bedeutung": "Daring to do or say what others wouldn't.",
+      "beispiel": "It was a bold move to quit without a new job."
+    },
+    "brave": {
+      "bedeutung": "Facing danger or pain although you are afraid.",
+      "beispiel": "You were very brave at the dentist's."
+    },
+    "courageous": {
+      "bedeutung": "Standing up for something despite the risk; more formal than brave.",
+      "beispiel": "It was courageous to speak out against him."
+    },
+    "daring": {
+      "bedeutung": "Fond of risk and adventure.",
+      "beispiel": "A daring climber reached the top without ropes."
+    },
+    "fearless": {
+      "bedeutung": "Without any fear.",
+      "beispiel": "She is a fearless reporter."
+    },
+    "intrepid": {
+      "bedeutung": "Bold and adventurous; literary, often with a wink.",
+      "beispiel": "The intrepid travelers crossed the desert on foot."
+    },
+    "undaunted": {
+      "bedeutung": "Not discouraged by difficulties.",
+      "beispiel": "Undaunted by the rain, they set off."
+    },
+    "plucky": {
+      "bedeutung": "Showing surprising courage, though small or weak.",
+      "beispiel": "The plucky little team beat the champions."
+    },
+    "gutsy": {
+      "bedeutung": "Showing nerve and determination; informal.",
+      "beispiel": "It was a gutsy decision."
+    },
+    "emboldened": {
+      "bedeutung": "Given new courage by something.",
+      "beispiel": "Emboldened by her smile, he asked her to dance."
+    },
+    "empowered": {
+      "bedeutung": "Strengthened to decide and act for yourself.",
+      "beispiel": "The course left her feeling empowered."
+    },
+    "unafraid": {
+      "bedeutung": "Without fear, though there might be reason for it.",
+      "beispiel": "He was unafraid to say what he thought."
+    },
+    "adventurous": {
+      "bedeutung": "Eager to try new and risky things.",
+      "beispiel": "We're feeling adventurous, let's try the snails."
+    },
+    "triumphant": {
+      "bedeutung": "Glowing with the joy of having won.",
+      "beispiel": "With a triumphant cry, she held up the key."
+    },
+    "invincible": {
+      "bedeutung": "Feeling that nothing can defeat you.",
+      "beispiel": "At eighteen we all felt invincible."
+    },
+    "unstoppable": {
+      "bedeutung": "So full of energy that nothing can hold you up.",
+      "beispiel": "After three wins, the team feels unstoppable."
+    },
+    "exalted": {
+      "bedeutung": "Raised far above everyday life; formal or literary.",
+      "beispiel": "The music put him in an exalted mood."
+    },
+    "victorious": {
+      "bedeutung": "Having won a fight or contest.",
+      "beispiel": "The victorious team was greeted at the airport."
+    },
+    "vindicated": {
+      "bedeutung": "Proven right after others doubted or accused you.",
+      "beispiel": "She felt vindicated when the truth came out."
+    },
+    "flattered": {
+      "bedeutung": "Pleased by praise or attention, and perhaps a little embarrassed.",
+      "beispiel": "I'm flattered that you thought of me."
+    },
+    "special": {
+      "bedeutung": "Feeling that you mean more to someone than others do.",
+      "beispiel": "He always makes her feel special."
+    },
+    "important": {
+      "bedeutung": "Feeling that you matter and have a say.",
+      "beispiel": "Being asked for advice made him feel important."
+    },
+    "worthy": {
+      "bedeutung": "Feeling that you deserve something good.",
+      "beispiel": "She finally felt worthy of being loved."
+    },
+    "acknowledged": {
+      "bedeutung": "Someone has noticed you or your effort and shown it.",
+      "beispiel": "He just wanted to feel acknowledged."
+    },
+    "praised": {
+      "bedeutung": "Someone has told you that you did well.",
+      "beispiel": "Praised by the teacher, she blushed."
+    },
+    "honored": {
+      "bedeutung": "Proud because someone has shown you great respect.",
+      "beispiel": "I'm honored to be here tonight."
+    },
+    "valued": {
+      "bedeutung": "Feeling that others think you matter.",
+      "beispiel": "Good managers make their staff feel valued."
+    },
+    "appreciated": {
+      "bedeutung": "Feeling that others see and are thankful for what you do.",
+      "beispiel": "A simple thank you makes people feel appreciated."
+    },
+    "esteemed": {
+      "bedeutung": "Highly respected; formal.",
+      "beispiel": "He is an esteemed member of the academy."
+    },
+    "respected": {
+      "bedeutung": "Taken seriously and looked up to by others.",
+      "beispiel": "She is respected by all her colleagues."
+    },
+    "recognized": {
+      "bedeutung": "Publicly given credit for what you have achieved.",
+      "beispiel": "At last her work was recognized with a prize."
+    },
+    "validated": {
+      "bedeutung": "Confirmed in your feelings or views by others.",
+      "beispiel": "I felt validated when she said the same thing."
+    },
+    "wanted": {
+      "bedeutung": "Feeling that others are glad to have you.",
+      "beispiel": "Every child should feel wanted."
+    },
+    "needed": {
+      "bedeutung": "Feeling that others depend on you.",
+      "beispiel": "Since he started volunteering, he has felt needed."
+    },
+    "desired": {
+      "bedeutung": "Feeling that someone longs for you.",
+      "beispiel": "She hadn't felt desired in years."
+    },
+    "admired": {
+      "bedeutung": "Looked up to by others.",
+      "beispiel": "He enjoyed being admired by his younger brothers."
+    },
+    "hopeful": {
+      "bedeutung": "Believing that things may turn out well.",
+      "beispiel": "The doctors are hopeful that he will recover."
+    },
+    "optimistic": {
+      "bedeutung": "Expecting a good outcome.",
+      "beispiel": "I'm optimistic about the future."
+    },
+    "positive": {
+      "bedeutung": "Seeing the good side of things.",
+      "beispiel": "Try to stay positive."
+    },
+    "upbeat": {
+      "bedeutung": "Cheerful and full of confidence; informal.",
+      "beispiel": "She was upbeat about her chances."
+    },
+    "sanguine": {
+      "bedeutung": "Calmly hopeful, even in difficulty; formal.",
+      "beispiel": "He was sanguine about the company's future."
+    },
+    "heartened": {
+      "bedeutung": "Given new courage by something good.",
+      "beispiel": "We were heartened by all the letters of support."
+    },
+    "encouraged": {
+      "bedeutung": "Given the confidence to go on.",
+      "beispiel": "Encouraged by her coach, she tried once more."
+    },
+    "expectant": {
+      "bedeutung": "Full of anticipation.",
+      "beispiel": "An expectant hush fell over the theater."
+    },
+    "eager": {
+      "bedeutung": "Wanting something very much and hardly able to wait.",
+      "beispiel": "The children were eager to open their presents."
+    },
+    "antsy": {
+      "bedeutung": "Restless and impatient; informal, mostly American.",
+      "beispiel": "I get antsy when I sit still too long."
+    },
+    "breathless": {
+      "bedeutung": "So excited that you almost forget to breathe.",
+      "beispiel": "We waited in breathless silence."
+    },
+    "wishful": {
+      "bedeutung": "Hoping for something more than actually believing in it; mostly in wishful thinking.",
+      "beispiel": "A white Christmas here is just wishful thinking."
+    },
+    "determined": {
+      "bedeutung": "Having made a firm decision that you won't give up.",
+      "beispiel": "She was determined to finish the marathon."
+    },
+    "vital": {
+      "bedeutung": "Full of life and strength.",
+      "beispiel": "At eighty he is still remarkably vital."
+    },
+    "vigorous": {
+      "bedeutung": "Strong, healthy and full of energy.",
+      "beispiel": "After the cold swim I felt fresh and vigorous."
+    },
+    "powerful": {
+      "bedeutung": "Full of strength or influence.",
+      "beispiel": "On her motorcycle, she felt powerful."
+    },
+    "strong": {
+      "bedeutung": "Full of physical or inner strength.",
+      "beispiel": "You have to be strong now."
+    },
+    "revived": {
+      "bedeutung": "Brought back to life or energy.",
+      "beispiel": "A cold drink and some shade left us revived."
+    },
+    "recharged": {
+      "bedeutung": "Full of new energy, like a battery; informal.",
+      "beispiel": "I came back from the mountains recharged."
+    },
+    "resolute": {
+      "bedeutung": "Firm in your purpose and not to be shaken; formal.",
+      "beispiel": "She remained resolute despite the pressure."
+    },
+    "driven": {
+      "bedeutung": "Pushed on by a strong inner need to achieve something.",
+      "beispiel": "He is a driven young athlete."
+    },
+    "motivated": {
+      "bedeutung": "Having a good reason to make an effort.",
+      "beispiel": "The students were highly motivated."
+    },
+    "inspired": {
+      "bedeutung": "Filled with new ideas or the wish to create something.",
+      "beispiel": "The exhibition left me inspired to paint again."
+    },
+    "energized": {
+      "bedeutung": "Filled with fresh energy.",
+      "beispiel": "I always feel energized after a run."
+    },
+    "invigorated": {
+      "bedeutung": "Refreshed and strengthened, as by cold air.",
+      "beispiel": "Invigorated by the sea air, we walked for hours."
+    },
+    "energetic": {
+      "bedeutung": "Having a lot of energy and using it.",
+      "beispiel": "He's an energetic little boy."
+    },
+    "refreshed": {
+      "bedeutung": "Fresh again after rest, a wash or a drink.",
+      "beispiel": "She woke up refreshed after a long nap."
+    },
+    "revitalized": {
+      "bedeutung": "Filled with new life and strength.",
+      "beispiel": "The break left him completely revitalized."
+    },
+    "rejuvenated": {
+      "bedeutung": "Feeling younger and fresher than before.",
+      "beispiel": "A week at the hot springs left them rejuvenated."
+    },
+    "alive": {
+      "bedeutung": "Feeling intensely that you exist, with all your senses awake.",
+      "beispiel": "Dancing makes me feel alive."
+    },
+    "stimulated": {
+      "bedeutung": "Mentally or physically stirred into activity.",
+      "beispiel": "She felt stimulated by the lively discussion."
+    },
+    "purposeful": {
+      "bedeutung": "Having a clear aim in mind.",
+      "beispiel": "He walked toward us with purposeful steps."
+    },
+    "grateful": {
+      "bedeutung": "Feeling thanks for something good you have received.",
+      "beispiel": "I'm so grateful for your help."
+    },
+    "touched": {
+      "bedeutung": "Gently moved by a kind gesture.",
+      "beispiel": "He was touched that they had remembered his birthday."
+    },
+    "moved": {
+      "bedeutung": "Having strong feelings stirred up by something beautiful or sad.",
+      "beispiel": "She was moved to tears by the song."
+    },
+    "stirred": {
+      "bedeutung": "Shaken awake inside by strong emotions; slightly literary.",
+      "beispiel": "He was deeply stirred by the old anthem."
+    },
+    "emotional": {
+      "bedeutung": "Full of feeling and close to showing it.",
+      "beispiel": "He got emotional during his farewell speech."
+    },
+    "misty-eyed": {
+      "bedeutung": "Close to tears from tenderness or memories.",
+      "beispiel": "Grandpa gets misty-eyed when he talks about her."
+    },
+    "overcome": {
+      "bedeutung": "Overpowered by a feeling.",
+      "beispiel": "Overcome with joy, she hugged the stranger."
+    },
+    "thankful": {
+      "bedeutung": "Glad and relieved that something is good or didn't go wrong.",
+      "beispiel": "We're thankful that nobody was hurt."
+    },
+    "appreciative": {
+      "bedeutung": "Showing that you value something.",
+      "beispiel": "The appreciative audience clapped for ten minutes."
+    },
+    "indebted": {
+      "bedeutung": "Feeling that you owe someone thanks; formal.",
+      "beispiel": "I am deeply indebted to my teachers."
+    },
+    "obliged": {
+      "bedeutung": "Bound to someone by thanks or duty; formal.",
+      "beispiel": "I'd be much obliged if you could help me."
+    },
+    "blessed": {
+      "bedeutung": "Thankful for the good things in life, as if they were a gift from above.",
+      "beispiel": "We feel blessed to have such good friends."
+    },
+    "fortunate": {
+      "bedeutung": "Aware of having had good luck; more formal than lucky.",
+      "beispiel": "I was fortunate to have parents who read to me."
+    },
+    "lucky": {
+      "bedeutung": "Having good things happen to you by chance.",
+      "beispiel": "You're lucky to live so close to the sea."
+    },
+    "humbled": {
+      "bedeutung": "Feeling small and thankful in the face of something great.",
+      "beispiel": "I'm humbled by your kindness."
+    },
+    "awed": {
+      "bedeutung": "Filled with deep wonder and respect.",
+      "beispiel": "They stood awed before the giant cathedral."
+    },
+    "awestruck": {
+      "bedeutung": "Overwhelmed by wonder.",
+      "beispiel": "Awestruck, the children looked up at the whale skeleton."
+    },
+    "reverent": {
+      "bedeutung": "Full of deep, quiet respect, as for something sacred.",
+      "beispiel": "They spoke in reverent whispers."
+    },
+    "solemn": {
+      "bedeutung": "Very serious and dignified.",
+      "beispiel": "He made a solemn promise."
+    },
+    "starstruck": {
+      "bedeutung": "Overwhelmed at meeting someone famous.",
+      "beispiel": "I was too starstruck to ask for an autograph."
+    },
+    "curious": {
+      "bedeutung": "Wanting to know or find out more.",
+      "beispiel": "I'm curious to see how it ends."
+    },
+    "interested": {
+      "bedeutung": "Wanting to pay attention to something and learn more about it.",
+      "beispiel": "He is interested in astronomy."
+    },
+    "open": {
+      "bedeutung": "Ready for new ideas, people or experiences.",
+      "beispiel": "I'm open to suggestions."
+    },
+    "inquiring": {
+      "bedeutung": "Wanting to learn by asking questions.",
+      "beispiel": "She has an inquiring mind."
+    },
+    "attentive": {
+      "bedeutung": "Listening or watching closely.",
+      "beispiel": "He is an attentive listener."
+    },
+    "inquisitive": {
+      "bedeutung": "Eager to know everything, sometimes too much.",
+      "beispiel": "Our inquisitive neighbor asked about our new car."
+    },
+    "intrigued": {
+      "bedeutung": "Made curious by something unusual or mysterious.",
+      "beispiel": "I was intrigued by the title of the book."
+    },
+    "engaged": {
+      "bedeutung": "Fully involved and taking an active part.",
+      "beispiel": "The teacher kept the whole class engaged."
+    },
+    "receptive": {
+      "bedeutung": "Willing to take in new ideas.",
+      "beispiel": "The boss was receptive to our proposal."
+    },
+    "open-minded": {
+      "bedeutung": "Willing to consider other views without prejudice.",
+      "beispiel": "Try to be open-minded about the food there."
+    },
+    "questioning": {
+      "bedeutung": "Not simply accepting things, but wanting to get to the bottom of them.",
+      "beispiel": "She gave him a questioning look."
+    },
+    "fascinated": {
+      "bedeutung": "Strongly attracted and unable to stop looking or listening.",
+      "beispiel": "He has always been fascinated by volcanoes."
+    },
+    "focused": {
+      "bedeutung": "With all your attention on one thing.",
+      "beispiel": "She stayed focused until the last question."
+    },
+    "riveted": {
+      "bedeutung": "Unable to turn your attention away.",
+      "beispiel": "We were riveted by the final episode."
+    },
+    "gripped": {
+      "bedeutung": "Held tight by suspense.",
+      "beispiel": "I was gripped from the first page."
+    },
+    "hooked": {
+      "bedeutung": "Unable to stop once you have started; informal.",
+      "beispiel": "After one episode I was hooked."
+    },
+    "absorbed": {
+      "bedeutung": "So deep in something that you forget everything else.",
+      "beispiel": "He was completely absorbed in his puzzle."
+    },
+    "engrossed": {
+      "bedeutung": "Giving something your entire attention.",
+      "beispiel": "Engrossed in her book, she missed her station."
+    },
+    "immersed": {
+      "bedeutung": "Deep inside another world, as if under water.",
+      "beispiel": "He spent the summer immersed in Russian novels."
+    },
+    "rapt": {
+      "bedeutung": "Silent and still from sheer attention.",
+      "beispiel": "The children listened with rapt attention."
+    },
+    "transfixed": {
+      "bedeutung": "Unable to move from amazement or horror.",
+      "beispiel": "She stood transfixed in front of the painting."
+    },
+    "dreamy": {
+      "bedeutung": "Lost in pleasant thoughts, far from reality.",
+      "beispiel": "He gazed out of the window with a dreamy smile."
+    },
+    "amazed": {
+      "bedeutung": "Very surprised, often in a good way.",
+      "beispiel": "I'm amazed at how fast you learn."
+    },
+    "taken aback": {
+      "bedeutung": "Briefly speechless because something surprised you.",
+      "beispiel": "She was taken aback by his honesty."
+    },
+    "floored": {
+      "bedeutung": "So surprised that you don't know what to say; informal.",
+      "beispiel": "I was floored by their generosity."
+    },
+    "blown away": {
+      "bedeutung": "Hugely impressed; informal.",
+      "beispiel": "We were blown away by the view."
+    },
+    "astonished": {
+      "bedeutung": "Very surprised because you hadn't thought something possible.",
+      "beispiel": "He was astonished to find the door open."
+    },
+    "astounded": {
+      "bedeutung": "Shocked with surprise; stronger than astonished.",
+      "beispiel": "Doctors were astounded by her recovery."
+    },
+    "surprised": {
+      "bedeutung": "Not having expected something.",
+      "beispiel": "I was surprised to see him there."
+    },
+    "stunned": {
+      "bedeutung": "So surprised or shocked that you can't react at first.",
+      "beispiel": "The stunned winner couldn't say a word."
+    },
+    "speechless": {
+      "bedeutung": "Unable to say anything because of surprise, joy or anger.",
+      "beispiel": "Your gift left me speechless."
+    },
+    "dumbfounded": {
+      "bedeutung": "So astonished that you can't find words.",
+      "beispiel": "He stared at the check, dumbfounded."
+    },
+    "flabbergasted": {
+      "bedeutung": "Utterly astonished; informal and a little funny.",
+      "beispiel": "I was flabbergasted when I saw the price."
+    },
+    "gobsmacked": {
+      "bedeutung": "Totally astonished; informal, British.",
+      "beispiel": "She was gobsmacked when they called her name."
+    },
+    "wide-eyed": {
+      "bedeutung": "With eyes wide open in wonder; also: innocent and naive.",
+      "beispiel": "The wide-eyed children stared at the elephants."
+    },
+    "relieved": {
+      "bedeutung": "Glad that a worry or danger is over.",
+      "beispiel": "I was so relieved when the plane landed."
+    },
+    "liberated": {
+      "bedeutung": "Freed from something that held you down.",
+      "beispiel": "She felt liberated after leaving the company."
+    },
+    "free": {
+      "bedeutung": "Without ties or pressure, able to do as you like.",
+      "beispiel": "On my bike I feel completely free."
+    },
+    "freed": {
+      "bedeutung": "Let out of something that had held you.",
+      "beispiel": "Freed from her duties, she traveled the world."
+    },
+    "released": {
+      "bedeutung": "Let go from a tension or a burden.",
+      "beispiel": "After a good cry she felt released."
+    },
+    "unburdened": {
+      "bedeutung": "Lighter because you have got something off your chest.",
+      "beispiel": "He felt unburdened after telling her the truth."
+    },
+    "rescued": {
+      "bedeutung": "Saved from danger or a bad situation.",
+      "beispiel": "The rescued sailors hugged the crew."
+    },
+    "redeemed": {
+      "bedeutung": "Freed from guilt or shame because you have made up for something.",
+      "beispiel": "With that last-minute goal he felt redeemed."
+    },
+    "comforted": {
+      "bedeutung": "Feeling less pain or worry because someone was kind to you.",
+      "beispiel": "She felt comforted by his words."
+    },
+    "soothed": {
+      "bedeutung": "Gently calmed, as if by a soft hand.",
+      "beispiel": "Soothed by the music, the baby fell asleep."
+    },
+    "reassured": {
+      "bedeutung": "Having lost your worries because someone gave you confidence.",
+      "beispiel": "I felt reassured after talking to the doctor."
+    },
+    "consoled": {
+      "bedeutung": "Helped through sadness by someone's sympathy.",
+      "beispiel": "Consoled by her friends, she dried her tears."
+    },
+    "cheered": {
+      "bedeutung": "Put in a better mood by something.",
+      "beispiel": "We were cheered by the first rays of sunshine."
+    },
+    "appeased": {
+      "bedeutung": "Calmed down because someone met your demands.",
+      "beispiel": "The angry guests were appeased with free drinks."
+    },
+    "strengthened": {
+      "bedeutung": "Given new inner strength.",
+      "beispiel": "She came out of the crisis strengthened."
+    },
+    "restored": {
+      "bedeutung": "Brought back to your old strength or balance.",
+      "beispiel": "After a quiet week, he felt restored."
+    },
+    "calmed": {
+      "bedeutung": "Having become quiet again after excitement.",
+      "beispiel": "Calmed by her voice, the horse stood still."
+    },
+    "afraid": {
+      "bedeutung": "The umbrella word for fear: you sense danger or harm and want to protect yourself.",
+      "beispiel": "He was afraid of the dark until he was ten."
+    },
+    "scared": {
+      "bedeutung": "Feeling fear, often of something specific; the everyday word.",
+      "beispiel": "I was scared when the lights went out."
+    },
+    "frightened": {
+      "bedeutung": "Suddenly or strongly scared; a little more formal than scared.",
+      "beispiel": "The frightened horse jumped over the fence."
+    },
+    "fearful": {
+      "bedeutung": "Worried about what might happen; often said of an outlook or a person.",
+      "beispiel": "Fearful of losing her job, she kept quiet."
+    },
+    "intimidated": {
+      "bedeutung": "You feel small and unsure because someone seems more powerful or capable.",
+      "beispiel": "He felt intimidated by the size of the audience."
+    },
+    "cowed": {
+      "bedeutung": "Frightened into giving in or keeping silent.",
+      "beispiel": "The witnesses were cowed into silence."
+    },
+    "daunted": {
+      "bedeutung": "Losing courage because a task looks too big.",
+      "beispiel": "She felt daunted by the pile of work."
+    },
+    "trembling": {
+      "bedeutung": "Shaking slightly all over from fear, cold or excitement.",
+      "beispiel": "With trembling hands, she opened the envelope."
+    },
+    "shaking": {
+      "bedeutung": "Unable to keep your body still, from fear, anger or shock.",
+      "beispiel": "He was shaking when he got out of the wrecked car."
+    },
+    "shivering": {
+      "bedeutung": "Shaking with cold or with fear.",
+      "beispiel": "They stood shivering in the dark hallway."
+    },
+    "shuddering": {
+      "bedeutung": "Shaking suddenly and hard, often from horror or disgust.",
+      "beispiel": "She took a shuddering breath and went on."
+    },
+    "quivering": {
+      "bedeutung": "Shaking with small, quick movements, often of the lips or the voice.",
+      "beispiel": "Her voice was quivering as she answered."
+    },
+    "quaking": {
+      "bedeutung": "Shaking hard with fear; often slightly humorous.",
+      "beispiel": "I was quaking in my boots before the interview."
+    },
+    "shaky": {
+      "bedeutung": "Unsteady and weak, from nerves, shock or illness.",
+      "beispiel": "He still felt shaky after the fall."
+    },
+    "weak-kneed": {
+      "bedeutung": "So nervous or overcome that your legs seem to give way.",
+      "beispiel": "Weak-kneed, she stepped up to the microphone."
+    },
+    "timid": {
+      "bedeutung": "Lacking courage and quickly frightened.",
+      "beispiel": "The timid cat hid under the sofa."
+    },
+    "faint-hearted": {
+      "bedeutung": "Without the courage for anything risky or difficult.",
+      "beispiel": "This climb is not for faint-hearted hikers."
+    },
+    "cowardly": {
+      "bedeutung": "Avoiding danger or trouble out of fear when you should be brave; critical.",
+      "beispiel": "It was cowardly to blame your colleague."
+    },
+    "phobic": {
+      "bedeutung": "Having an extreme fear of one certain thing that reason can't switch off.",
+      "beispiel": "She is phobic about spiders."
+    },
+    "neurotic": {
+      "bedeutung": "Overly anxious and stuck in your worries; originally a medical term, now often critical.",
+      "beispiel": "He is neurotic about germs."
+    },
+    "terrified": {
+      "bedeutung": "Extremely frightened.",
+      "beispiel": "She is terrified of flying."
+    },
+    "horrified": {
+      "bedeutung": "Filled with shock and disgust at something dreadful.",
+      "beispiel": "We were horrified by the pictures on the news."
+    },
+    "shell-shocked": {
+      "bedeutung": "Stunned and unable to react after a heavy blow; originally said of soldiers.",
+      "beispiel": "He looked shell-shocked after the election result."
+    },
+    "appalled": {
+      "bedeutung": "Shocked because something is so bad or so wrong.",
+      "beispiel": "I was appalled by the state of the kitchen."
+    },
+    "aghast": {
+      "bedeutung": "Struck with horror or disbelief, often with your mouth open.",
+      "beispiel": "They stared aghast at the burning house."
+    },
+    "shocked": {
+      "bedeutung": "Hit by something sudden and bad that you can hardly take in.",
+      "beispiel": "We were shocked to hear about his arrest."
+    },
+    "dismayed": {
+      "bedeutung": "Worried and disappointed by an unpleasant surprise.",
+      "beispiel": "She was dismayed to find the door locked."
+    },
+    "shaken": {
+      "bedeutung": "Thrown off balance by a frightening or upsetting event.",
+      "beispiel": "The driver was badly shaken but unhurt."
+    },
+    "horror-struck": {
+      "bedeutung": "Suddenly overcome by horror; literary.",
+      "beispiel": "Horror-struck, he watched the bridge collapse."
+    },
+    "disturbed": {
+      "bedeutung": "Deeply unsettled by something that doesn't seem right.",
+      "beispiel": "I was disturbed by what I read in the report."
+    },
+    "traumatized": {
+      "bedeutung": "Wounded inside by a terrible experience that keeps having an effect.",
+      "beispiel": "Traumatized by the war, he couldn't bear loud noises."
+    },
+    "petrified": {
+      "bedeutung": "So frightened that you can't move, as if turned to stone.",
+      "beispiel": "I was petrified when the dog ran toward me."
+    },
+    "immobilized": {
+      "bedeutung": "Unable to move or act because of fear or shock.",
+      "beispiel": "Immobilized by fear, she couldn't even scream."
+    },
+    "paralyzed": {
+      "bedeutung": "Fear blocks everything: you can neither move nor decide.",
+      "beispiel": "He stood paralyzed in the middle of the road."
+    },
+    "frozen": {
+      "bedeutung": "Stiff with fright, unable to do anything for a moment.",
+      "beispiel": "She stood frozen at the top of the stairs."
+    },
+    "scared stiff": {
+      "bedeutung": "Extremely frightened; informal.",
+      "beispiel": "I was scared stiff during the whole movie."
+    },
+    "terror-stricken": {
+      "bedeutung": "Completely overcome by terror; literary.",
+      "beispiel": "The terror-stricken crowd ran for the exits."
+    },
+    "panicked": {
+      "bedeutung": "Gripped by sudden fear and no longer able to think clearly.",
+      "beispiel": "Panicked, he pressed every button at once."
+    },
+    "panicky": {
+      "bedeutung": "Close to panic; restless and hasty.",
+      "beispiel": "I get panicky in crowded elevators."
+    },
+    "frantic": {
+      "bedeutung": "Wild with worry or in a desperate hurry.",
+      "beispiel": "The parents were frantic when she didn't come home."
+    },
+    "frenzied": {
+      "bedeutung": "Wildly and uncontrollably agitated.",
+      "beispiel": "There was a frenzied search for the missing key."
+    },
+    "panic-stricken": {
+      "bedeutung": "Overcome by panic; often said of crowds.",
+      "beispiel": "Panic-stricken passengers pushed toward the doors."
+    },
+    "overwrought": {
+      "bedeutung": "So tense and upset that any small thing can be too much.",
+      "beispiel": "She was overwrought and burst into tears."
+    },
+    "startled": {
+      "bedeutung": "Briefly frightened by something sudden.",
+      "beispiel": "The startled bird flew up from the bush."
+    },
+    "alarmed": {
+      "bedeutung": "Suddenly worried because something looks like danger.",
+      "beispiel": "Neighbors were alarmed by the smell of gas."
+    },
+    "spooked": {
+      "bedeutung": "Frightened by something eerie or unexpected; informal.",
+      "beispiel": "The horses were spooked by the thunder."
+    },
+    "jumpy": {
+      "bedeutung": "Nervous and starting at every little sound.",
+      "beispiel": "He has been jumpy since the break-in."
+    },
+    "skittish": {
+      "bedeutung": "Easily frightened and ready to bolt; often said of animals or markets.",
+      "beispiel": "The skittish colt wouldn't let anyone near."
+    },
+    "blindsided": {
+      "bedeutung": "Hit by something bad you didn't see coming; informal, mostly American.",
+      "beispiel": "She felt blindsided by the divorce papers."
+    },
+    "rattled": {
+      "bedeutung": "Made nervous and unsure by something; informal.",
+      "beispiel": "The early goal left the goalkeeper rattled."
+    },
+    "bewildered": {
+      "bedeutung": "Completely confused, because things don't make sense to you.",
+      "beispiel": "The bewildered tourist stared at the subway map."
+    },
+    "confused": {
+      "bedeutung": "Unable to understand something or to think clearly.",
+      "beispiel": "I'm confused. Are we meeting today or tomorrow?"
+    },
+    "perplexed": {
+      "bedeutung": "Confused by something you can't explain, and a bit worried.",
+      "beispiel": "Doctors were perplexed by her symptoms."
+    },
+    "puzzled": {
+      "bedeutung": "Wondering about something you don't understand.",
+      "beispiel": "He gave me a puzzled look."
+    },
+    "baffled": {
+      "bedeutung": "Totally unable to explain something.",
+      "beispiel": "Police are baffled by the theft."
+    },
+    "befuddled": {
+      "bedeutung": "Confused and unable to think clearly; often humorous.",
+      "beispiel": "He was still befuddled from sleep."
+    },
+    "disoriented": {
+      "bedeutung": "Not knowing where you are, what time it is or which way to turn.",
+      "beispiel": "She woke up disoriented in the hotel room."
+    },
+    "dazed": {
+      "bedeutung": "Unable to think clearly after a blow or a shock.",
+      "beispiel": "Dazed but unhurt, he climbed out of the car."
+    },
+    "bemused": {
+      "bedeutung": "Slightly confused, and often quietly amused about it.",
+      "beispiel": "He watched the dancing with a bemused smile."
+    },
+    "muddled": {
+      "bedeutung": "With your thoughts all mixed up.",
+      "beispiel": "I got muddled and took the wrong bus."
+    },
+    "stumped": {
+      "bedeutung": "Unable to find an answer; informal.",
+      "beispiel": "The last question had everyone stumped."
+    },
+    "lost": {
+      "bedeutung": "Not knowing where to go or what to do next.",
+      "beispiel": "Without her advice, I feel completely lost."
+    },
+    "mystified": {
+      "bedeutung": "Faced with something that remains a complete mystery to you.",
+      "beispiel": "I'm mystified by his sudden change of heart."
+    },
+    "flummoxed": {
+      "bedeutung": "Completely puzzled and at a loss; informal and a little funny.",
+      "beispiel": "The new ticket machine left us flummoxed."
+    },
+    "spaced out": {
+      "bedeutung": "Not quite present, as if in a fog; informal.",
+      "beispiel": "I was so spaced out that I missed my stop."
+    },
+    "anxious": {
+      "bedeutung": "Tense and uneasy because you fear something bad may happen.",
+      "beispiel": "She was anxious about the test results."
+    },
+    "worried": {
+      "bedeutung": "Unable to stop thinking about something that might go wrong.",
+      "beispiel": "We were worried when you didn't call."
+    },
+    "angsty": {
+      "bedeutung": "Full of brooding inner fears, like many teenagers; informal, often teasing.",
+      "beispiel": "He used to write angsty poems in high school."
+    },
+    "worried sick": {
+      "bedeutung": "Extremely worried; informal.",
+      "beispiel": "Where have you been? I was worried sick!"
+    },
+    "concerned": {
+      "bedeutung": "Worried about someone or something in a serious but calm way.",
+      "beispiel": "Several concerned parents called the school."
+    },
+    "troubled": {
+      "bedeutung": "Burdened by worries or problems that leave you no peace.",
+      "beispiel": "He looked troubled when he hung up."
+    },
+    "bothered": {
+      "bedeutung": "Slightly worried or upset by something.",
+      "beispiel": "She didn't seem bothered by the delay."
+    },
+    "preoccupied": {
+      "bedeutung": "So busy with your own thoughts that you barely notice anything else.",
+      "beispiel": "Sorry, I was preoccupied. What did you say?"
+    },
+    "apprehensive": {
+      "bedeutung": "Uneasy about something that lies ahead.",
+      "beispiel": "He was apprehensive about moving abroad."
+    },
+    "distressed": {
+      "bedeutung": "Very worried and upset, often visibly suffering.",
+      "beispiel": "The distressed caller could barely give her address."
+    },
+    "burdened": {
+      "bedeutung": "Carrying worries, guilt or duties like a heavy load.",
+      "beispiel": "He felt burdened by the family secret."
+    },
+    "perturbed": {
+      "bedeutung": "Unsettled and slightly alarmed; formal.",
+      "beispiel": "She was perturbed by the strange silence."
+    },
+    "cautious": {
+      "bedeutung": "Taking care to avoid risks.",
+      "beispiel": "Be cautious on the icy steps."
+    },
+    "alert": {
+      "bedeutung": "Wide awake and ready to react at once.",
+      "beispiel": "Drivers must stay alert at night."
+    },
+    "on guard": {
+      "bedeutung": "Ready for danger, not trusting the calm.",
+      "beispiel": "Something in his voice put me on guard."
+    },
+    "careful": {
+      "bedeutung": "Paying attention so that nothing goes wrong.",
+      "beispiel": "She was careful not to wake the baby."
+    },
+    "watchful": {
+      "bedeutung": "Quietly keeping an eye on everything.",
+      "beispiel": "The children played under the watchful eyes of their aunt."
+    },
+    "vigilant": {
+      "bedeutung": "Constantly alert to possible danger, over a long time.",
+      "beispiel": "Residents were asked to remain vigilant."
+    },
+    "nervous": {
+      "bedeutung": "Restless and tense before or during something that matters.",
+      "beispiel": "I always get nervous before a speech."
+    },
+    "tense": {
+      "bedeutung": "Unable to relax; body and mind are tight.",
+      "beispiel": "She was tense all through dinner."
+    },
+    "stressed out": {
+      "bedeutung": "Worn down by too much pressure; informal.",
+      "beispiel": "I'm totally stressed out about the move."
+    },
+    "on edge": {
+      "bedeutung": "Tense and irritable, as if something were about to happen.",
+      "beispiel": "Everyone was on edge before the exam."
+    },
+    "rushed": {
+      "bedeutung": "Having to do everything too fast.",
+      "beispiel": "I felt rushed and forgot half my things."
+    },
+    "stressed": {
+      "bedeutung": "Under more pressure than feels good.",
+      "beispiel": "He is stressed because of a deadline at work."
+    },
+    "strained": {
+      "bedeutung": "Tense from too much effort; often said of a voice, a smile or a relationship.",
+      "beispiel": "She greeted us with a strained smile."
+    },
+    "uptight": {
+      "bedeutung": "Tense, stiff and unable to let go; informal and critical.",
+      "beispiel": "Don't be so uptight, it's only a game."
+    },
+    "frazzled": {
+      "bedeutung": "Nervous and worn out from having too much to do; informal.",
+      "beispiel": "By evening, the parents were completely frazzled."
+    },
+    "harried": {
+      "bedeutung": "Constantly pestered by demands and short of time.",
+      "beispiel": "A harried waiter rushed from table to table."
+    },
+    "pressured": {
+      "bedeutung": "Pushed by others to do something.",
+      "beispiel": "She felt pressured to say yes."
+    },
+    "wound up": {
+      "bedeutung": "So tense or excited that you can't calm down.",
+      "beispiel": "He was too wound up to sleep."
+    },
+    "keyed up": {
+      "bedeutung": "Full of nervous excitement before an event.",
+      "beispiel": "The team was keyed up before the final."
+    },
+    "restless": {
+      "bedeutung": "Unable to stay still or find peace.",
+      "beispiel": "After an hour of waiting, the crowd grew restless."
+    },
+    "scattered": {
+      "bedeutung": "With your thoughts all over the place.",
+      "beispiel": "I'm feeling scattered today. Where are my keys?"
+    },
+    "jittery": {
+      "bedeutung": "Nervous and trembling slightly, as after too much coffee.",
+      "beispiel": "Three espressos had made him jittery."
+    },
+    "edgy": {
+      "bedeutung": "Nervous and quick to snap.",
+      "beispiel": "She gets edgy when she hasn't slept."
+    },
+    "fidgety": {
+      "bedeutung": "Unable to keep your hands and feet still.",
+      "beispiel": "The children got fidgety during the long sermon."
+    },
+    "twitchy": {
+      "bedeutung": "Nervous, with small sudden movements; informal.",
+      "beispiel": "He gets twitchy whenever his boss walks by."
+    },
+    "distracted": {
+      "bedeutung": "Your attention keeps slipping away to something else.",
+      "beispiel": "She seemed distracted all through the meal."
+    },
+    "agitated": {
+      "bedeutung": "Upset and restless, unable to calm down.",
+      "beispiel": "The patient became agitated and tried to get up."
+    },
+    "flustered": {
+      "bedeutung": "Nervous and confused because things got too much at once.",
+      "beispiel": "He got flustered and dropped his notes."
+    },
+    "worked up": {
+      "bedeutung": "Getting more and more upset about something.",
+      "beispiel": "Don't get worked up over a parking ticket."
+    },
+    "overexcited": {
+      "bedeutung": "So excited that things tip over into tears or trouble.",
+      "beispiel": "The overexcited kids wouldn't go to bed."
+    },
+    "overstimulated": {
+      "bedeutung": "Overloaded by too much noise, light or activity.",
+      "beispiel": "After the fair, the baby was overstimulated."
+    },
+    "triggered": {
+      "bedeutung": "Something has stirred up an old painful experience; casually also: set off by a minor thing.",
+      "beispiel": "The fireworks left the veteran feeling triggered."
+    },
+    "insecure": {
+      "bedeutung": "Lacking confidence in yourself or in how others see you.",
+      "beispiel": "He is insecure about his looks."
+    },
+    "shy": {
+      "bedeutung": "Nervous around other people, especially strangers.",
+      "beispiel": "She was too shy to ask for his number."
+    },
+    "repressed": {
+      "bedeutung": "Holding back feelings or wishes so firmly that you may not even notice them.",
+      "beispiel": "He grew up in a strict and repressed family."
+    },
+    "bashful": {
+      "bedeutung": "Shy in a slightly embarrassed, often charming way.",
+      "beispiel": "He gave her a bashful smile."
+    },
+    "reserved": {
+      "bedeutung": "Slow to show feelings or opinions.",
+      "beispiel": "She seems reserved, but she is very funny."
+    },
+    "inhibited": {
+      "bedeutung": "Held back by an inner barrier from acting freely.",
+      "beispiel": "I feel inhibited when someone watches me dance."
+    },
+    "reticent": {
+      "bedeutung": "Unwilling to say much about yourself or your thoughts.",
+      "beispiel": "He was reticent about his past."
+    },
+    "tongue-tied": {
+      "bedeutung": "Too shy or nervous to get a word out.",
+      "beispiel": "He was tongue-tied when he met his idol."
+    },
+    "withdrawn": {
+      "bedeutung": "Turned inward and avoiding contact with others.",
+      "beispiel": "After the move, the boy became quiet and withdrawn."
+    },
+    "hesitant": {
+      "bedeutung": "Slow to act because you aren't sure.",
+      "beispiel": "She took a few hesitant steps onto the ice."
+    },
+    "uncertain": {
+      "bedeutung": "Not knowing what is right or what will happen.",
+      "beispiel": "He was uncertain how to respond."
+    },
+    "unsure": {
+      "bedeutung": "Lacking certainty or confidence; the everyday word.",
+      "beispiel": "I'm unsure whether to accept the offer."
+    },
+    "tentative": {
+      "bedeutung": "Careful and testing, ready to pull back.",
+      "beispiel": "She made a tentative attempt to hold his hand."
+    },
+    "wavering": {
+      "bedeutung": "Going back and forth, no longer firm in your decision.",
+      "beispiel": "The wavering voters will decide the election."
+    },
+    "undecided": {
+      "bedeutung": "You haven't made up your mind yet.",
+      "beispiel": "I'm still undecided about the color."
+    },
+    "indecisive": {
+      "bedeutung": "Finding it hard to make decisions at all.",
+      "beispiel": "He's so indecisive that ordering lunch takes forever."
+    },
+    "torn": {
+      "bedeutung": "Pulled in two directions at once.",
+      "beispiel": "She was torn between her family and her career."
+    },
+    "conflicted": {
+      "bedeutung": "Having feelings that contradict each other.",
+      "beispiel": "He felt conflicted about leaving the team."
+    },
+    "ambivalent": {
+      "bedeutung": "Having positive and negative feelings about the same thing.",
+      "beispiel": "I'm ambivalent about social media."
+    },
+    "doubtful": {
+      "bedeutung": "Not convinced that something is true or will work.",
+      "beispiel": "She looked doubtful when I explained my plan."
+    },
+    "inadequate": {
+      "bedeutung": "Feeling that you are not good enough.",
+      "beispiel": "Next to such talented people, he felt inadequate."
+    },
+    "inferior": {
+      "bedeutung": "Feeling that you are worth less than others.",
+      "beispiel": "His brother's success made him feel inferior."
+    },
+    "self-doubting": {
+      "bedeutung": "Constantly questioning your own abilities.",
+      "beispiel": "Even the most successful writers have self-doubting days."
+    },
+    "subdued": {
+      "bedeutung": "Quieter and less lively than usual.",
+      "beispiel": "He was subdued after his talk with the principal."
+    },
+    "embarrassed": {
+      "bedeutung": "Uncomfortable because you did something awkward or others are looking at you.",
+      "beispiel": "I was so embarrassed when I forgot her name."
+    },
+    "ashamed": {
+      "bedeutung": "Feeling bad about yourself because of something you did or are.",
+      "beispiel": "He was ashamed of having lied."
+    },
+    "flushed": {
+      "bedeutung": "Red and hot in the face from excitement, shame or effort.",
+      "beispiel": "She came in flushed and out of breath."
+    },
+    "sheepish": {
+      "bedeutung": "Embarrassed because you did something silly and know it.",
+      "beispiel": "With a sheepish grin, he admitted his mistake."
+    },
+    "blushing": {
+      "bedeutung": "Turning red because you are shy or embarrassed.",
+      "beispiel": "He handed her the flowers, blushing."
+    },
+    "red-faced": {
+      "bedeutung": "Visibly embarrassed, often after a public mistake; also from anger.",
+      "beispiel": "The red-faced mayor apologized for the mix-up."
+    },
+    "self-conscious": {
+      "bedeutung": "Too aware of yourself because you think everyone is watching you.",
+      "beispiel": "She felt self-conscious in her new glasses."
+    },
+    "awkward": {
+      "bedeutung": "Uncomfortable because you don't know how to behave.",
+      "beispiel": "There was an awkward silence after his joke."
+    },
+    "mortified": {
+      "bedeutung": "So embarrassed that you want to disappear.",
+      "beispiel": "I was mortified when my phone rang at the funeral."
+    },
+    "ridiculous": {
+      "bedeutung": "Feeling like a laughing stock.",
+      "beispiel": "I feel ridiculous in this costume."
+    },
+    "exposed": {
+      "bedeutung": "Without protection from others' eyes or judgment.",
+      "beispiel": "After reading his diary aloud, he felt exposed."
+    },
+    "foolish": {
+      "bedeutung": "Feeling silly because you made a bad decision.",
+      "beispiel": "She felt foolish for believing him."
+    },
+    "suspicious": {
+      "bedeutung": "Sensing that something isn't right or that someone is hiding something.",
+      "beispiel": "I got suspicious when he wouldn't show me the receipt."
+    },
+    "skeptical": {
+      "bedeutung": "Not believing something until you see good reasons.",
+      "beispiel": "Scientists are skeptical about the new miracle cure."
+    },
+    "unconvinced": {
+      "bedeutung": "The arguments haven't persuaded you.",
+      "beispiel": "He listened politely but remained unconvinced."
+    },
+    "dubious": {
+      "bedeutung": "Doubting that something is good, true or honest.",
+      "beispiel": "I was dubious about the whole idea."
+    },
+    "incredulous": {
+      "bedeutung": "Unable or unwilling to believe what you hear or see.",
+      "beispiel": "She gave an incredulous laugh."
+    },
+    "disbelieving": {
+      "bedeutung": "Refusing to believe something, often because it is so surprising.",
+      "beispiel": "He stared at the lottery numbers with disbelieving eyes."
+    },
+    "wary": {
+      "bedeutung": "Careful because you expect possible problems or danger.",
+      "beispiel": "Be wary of offers that sound too good."
+    },
+    "guarded": {
+      "bedeutung": "Careful not to reveal what you think or feel.",
+      "beispiel": "She gave a guarded answer."
+    },
+    "leery": {
+      "bedeutung": "Not trusting something and keeping your distance; informal, mostly American.",
+      "beispiel": "I'm leery of buying a car online."
+    },
+    "distrustful": {
+      "bedeutung": "Not trusting other people or their motives.",
+      "beispiel": "He has always been distrustful of banks."
+    },
+    "defensive": {
+      "bedeutung": "Quick to protect yourself against criticism, real or imagined.",
+      "beispiel": "Don't get defensive, it was only a question."
+    },
+    "paranoid": {
+      "bedeutung": "Convinced that others mean you harm; a medical term, in everyday use an exaggeration.",
+      "beispiel": "Maybe I'm paranoid, but I think he's following us."
+    },
+    "helpless": {
+      "bedeutung": "Unable to do anything to change the situation or to help yourself.",
+      "beispiel": "I felt helpless as I watched her suffer."
+    },
+    "powerless": {
+      "bedeutung": "Without any influence over what happens.",
+      "beispiel": "They felt powerless against the big corporation."
+    },
+    "adrift": {
+      "bedeutung": "Without direction or support, like a boat with no anchor.",
+      "beispiel": "After retiring, he felt adrift."
+    },
+    "defenseless": {
+      "bedeutung": "Unable to protect yourself against attack.",
+      "beispiel": "She felt defenseless against his accusations."
+    },
+    "stuck": {
+      "bedeutung": "Unable to move forward in a situation.",
+      "beispiel": "I feel stuck in this job."
+    },
+    "stranded": {
+      "bedeutung": "Left somewhere with no way to get away.",
+      "beispiel": "Hundreds of passengers were stranded at the airport."
+    },
+    "overwhelmed": {
+      "bedeutung": "Everything is too much at once.",
+      "beispiel": "She felt overwhelmed by all the new information."
+    },
+    "clueless": {
+      "bedeutung": "Having no idea what to do or how something works; informal.",
+      "beispiel": "I'm clueless when it comes to taxes."
+    },
+    "overloaded": {
+      "bedeutung": "Having more to carry or take in than you can handle.",
+      "beispiel": "My brain is overloaded, I need a break."
+    },
+    "swamped": {
+      "bedeutung": "Buried in work; informal.",
+      "beispiel": "I'm swamped this week, can we meet on Monday?"
+    },
+    "overburdened": {
+      "bedeutung": "Loaded with more duties or worries than you can bear.",
+      "beispiel": "Overburdened nurses are leaving the profession."
+    },
+    "overextended": {
+      "bedeutung": "You have taken on more than your time, money or strength allows.",
+      "beispiel": "With two jobs and a night class, he was overextended."
+    },
+    "vulnerable": {
+      "bedeutung": "Easily hurt, because you are open or unprotected.",
+      "beispiel": "Talking about it made him feel vulnerable."
+    },
+    "fragile": {
+      "bedeutung": "Easily thrown off balance or broken.",
+      "beispiel": "She is still fragile after the separation."
+    },
+    "delicate": {
+      "bedeutung": "Sensitive and in need of gentle handling.",
+      "beispiel": "He has been in a delicate state since the operation."
+    },
+    "sensitive": {
+      "bedeutung": "Reacting strongly to moods, words and impressions.",
+      "beispiel": "She is a sensitive child who notices everything."
+    },
+    "oversensitive": {
+      "bedeutung": "Hurt or upset by things others hardly notice; often a reproach.",
+      "beispiel": "Maybe I'm being oversensitive, but that hurt."
+    },
+    "hypersensitive": {
+      "bedeutung": "Reacting extremely strongly to even small things.",
+      "beispiel": "He is hypersensitive to criticism."
+    },
+    "thin-skinned": {
+      "bedeutung": "Unable to take criticism or teasing.",
+      "beispiel": "A politician can't afford to be thin-skinned."
+    },
+    "raw": {
+      "bedeutung": "Emotionally sore, like an open wound.",
+      "beispiel": "The grief was still raw."
+    },
+    "unstable": {
+      "bedeutung": "Your moods shift suddenly and you lack inner support.",
+      "beispiel": "He was emotionally unstable after the accident."
+    },
+    "uneasy": {
+      "bedeutung": "Slightly worried, sensing that something isn't right.",
+      "beispiel": "The silence made me uneasy."
+    },
+    "uncomfortable": {
+      "bedeutung": "Not at ease, in body or in a situation.",
+      "beispiel": "His questions made her uncomfortable."
+    },
+    "dizzy": {
+      "bedeutung": "Feeling as if everything were spinning.",
+      "beispiel": "The height made me dizzy."
+    },
+    "woozy": {
+      "bedeutung": "Weak, dizzy and not quite clear in the head; informal.",
+      "beispiel": "I felt woozy after the injection."
+    },
+    "lightheaded": {
+      "bedeutung": "Slightly dizzy, as if you might faint.",
+      "beispiel": "She stood up too fast and felt lightheaded."
+    },
+    "nauseous": {
+      "bedeutung": "Feeling that you might throw up.",
+      "beispiel": "The smell of gasoline makes me nauseous."
+    },
+    "squeamish": {
+      "bedeutung": "Easily upset or sickened by things like blood.",
+      "beispiel": "I'm too squeamish to watch the operation."
+    },
+    "unsettled": {
+      "bedeutung": "Out of your usual calm; something is working away inside you.",
+      "beispiel": "His letter left her feeling unsettled."
+    },
+    "queasy": {
+      "bedeutung": "Slightly sick to your stomach, also from nerves.",
+      "beispiel": "He felt queasy on the ferry."
+    },
+    "ill at ease": {
+      "bedeutung": "Uncomfortable and tense in a situation; slightly formal.",
+      "beispiel": "He looked ill at ease in his suit."
+    },
+    "unnerved": {
+      "bedeutung": "Robbed of your calm and courage.",
+      "beispiel": "She was unnerved by his constant staring."
+    },
+    "creeped out": {
+      "bedeutung": "Disturbed by something eerie or weird; informal.",
+      "beispiel": "I was creeped out by the old dolls in the attic."
+    },
+    "freaked out": {
+      "bedeutung": "Shocked, scared or very upset; informal.",
+      "beispiel": "He got freaked out when the lights started flickering."
+    },
+    "trapped": {
+      "bedeutung": "Caught in a situation with no way out.",
+      "beispiel": "She felt trapped in an unhappy marriage."
+    },
+    "claustrophobic": {
+      "bedeutung": "Anxious in small or crowded spaces.",
+      "beispiel": "I get claustrophobic in tiny elevators."
+    },
+    "cornered": {
+      "bedeutung": "With no way to escape, often ready to fight back.",
+      "beispiel": "He felt cornered and started shouting."
+    },
+    "caged": {
+      "bedeutung": "Locked in and robbed of your freedom, like an animal.",
+      "beispiel": "During the lockdown he felt caged."
+    },
+    "confined": {
+      "bedeutung": "Kept within narrow limits.",
+      "beispiel": "After weeks in one room she felt confined."
+    },
+    "stifled": {
+      "bedeutung": "Unable to breathe or develop freely.",
+      "beispiel": "He felt stifled by all the rules."
+    },
+    "smothered": {
+      "bedeutung": "Overwhelmed by too much closeness or care.",
+      "beispiel": "She felt smothered by her mother's attention."
+    },
+    "suffocated": {
+      "bedeutung": "So hemmed in that you can hardly breathe.",
+      "beispiel": "He felt suffocated in the small town."
+    },
+    "imprisoned": {
+      "bedeutung": "Feeling like a prisoner, in a place or in a life.",
+      "beispiel": "She felt imprisoned in her own body."
+    },
+    "threatened": {
+      "bedeutung": "Feeling that someone or something could harm you.",
+      "beispiel": "He feels threatened by his new colleague."
+    },
+    "harassed": {
+      "bedeutung": "Pestered again and again, or worn out by constant demands.",
+      "beispiel": "She felt harassed by his endless messages."
+    },
+    "hounded": {
+      "bedeutung": "Chased and pressured without a break.",
+      "beispiel": "The actor was hounded by reporters."
+    },
+    "hunted": {
+      "bedeutung": "Feeling pursued, with no safe place to hide.",
+      "beispiel": "He had the hunted look of a man on the run."
+    },
+    "haunted": {
+      "bedeutung": "Followed by memories or fears that won't let you go.",
+      "beispiel": "She is haunted by what she saw that night."
+    },
+    "tormented": {
+      "bedeutung": "Suffering badly from something that never lets up.",
+      "beispiel": "Tormented by doubt, he lay awake for hours."
+    },
+    "tortured": {
+      "bedeutung": "In extreme mental pain, often over a long time.",
+      "beispiel": "The film shows a tortured artist at war with himself."
+    },
+    "persecuted": {
+      "bedeutung": "Hunted or badly treated, for example for your beliefs or origin.",
+      "beispiel": "They fled because they were persecuted for their faith."
+    },
+    "plagued": {
+      "bedeutung": "Bothered again and again by something unpleasant.",
+      "beispiel": "He was plagued by nightmares for years."
+    },
+    "unsafe": {
+      "bedeutung": "Without the feeling of being protected.",
+      "beispiel": "She feels unsafe walking home at night."
+    },
+    "sad": {
+      "bedeutung": "The umbrella word for feelings of loss, pain and emptiness: something you care about is missing or gone.",
+      "beispiel": "She felt sad when the summer came to an end."
+    },
+    "unhappy": {
+      "bedeutung": "Not content with your life or situation; often lasts longer than a passing sadness.",
+      "beispiel": "He had been unhappy in his job for years."
+    },
+    "downcast": {
+      "bedeutung": "Low in spirits, and it shows: eyes lowered, shoulders drooping.",
+      "beispiel": "The players looked downcast after the final whistle."
+    },
+    "saddened": {
+      "bedeutung": "Made sad by something specific, often by news; sounds rather formal.",
+      "beispiel": "We were deeply saddened to hear of her death."
+    },
+    "glum": {
+      "bedeutung": "Quietly low and not in the mood to talk; often visible in the face.",
+      "beispiel": "Why so glum on such a lovely day?"
+    },
+    "blue": {
+      "bedeutung": "A mild, vague sadness, often without a clear reason; informal.",
+      "beispiel": "On gray Sundays she always felt a little blue."
+    },
+    "down": {
+      "bedeutung": "In low spirits for a while; an everyday word that leaves the reason open.",
+      "beispiel": "He's been a bit down since his friend moved away."
+    },
+    "low": {
+      "bedeutung": "Short on energy and joy; quieter and often longer-lasting than simply sad.",
+      "beispiel": "She was feeling low and canceled all her plans."
+    },
+    "downhearted": {
+      "bedeutung": "Sad because something went wrong and your courage has faded; slightly old-fashioned.",
+      "beispiel": "Don't be downhearted, you can try again next year."
+    },
+    "heavy-hearted": {
+      "bedeutung": "Weighed down by sadness, often when you have to do something painful.",
+      "beispiel": "Heavy-hearted, they locked the old house for the last time."
+    },
+    "joyless": {
+      "bedeutung": "Without any pleasure or delight; often said of a time, a place or a life.",
+      "beispiel": "It was a joyless winter with little money and less laughter."
+    },
+    "mopey": {
+      "bedeutung": "Hanging around listlessly and feeling a bit sorry for yourself; informal.",
+      "beispiel": "He was mopey all weekend because the trip was off."
+    },
+    "sorrowful": {
+      "bedeutung": "Full of deep, quiet sadness; literary.",
+      "beispiel": "She gave him a sorrowful look and turned away."
+    },
+    "mournful": {
+      "bedeutung": "Expressing grief, often in a sound, a voice or a look.",
+      "beispiel": "A mournful melody drifted through the empty church."
+    },
+    "woeful": {
+      "bedeutung": "Full of misery; today it often simply means very bad.",
+      "beispiel": "He told us the woeful story of his lost savings."
+    },
+    "grief-stricken": {
+      "bedeutung": "Completely overcome by grief, usually after a death.",
+      "beispiel": "The grief-stricken parents could barely speak."
+    },
+    "anguished": {
+      "bedeutung": "In severe emotional pain that is almost impossible to bear.",
+      "beispiel": "An anguished cry came from the waiting room."
+    },
+    "pained": {
+      "bedeutung": "Hurt or troubled in a way that shows in your face or voice.",
+      "beispiel": "He listened to the criticism with a pained smile."
+    },
+    "aching": {
+      "bedeutung": "Feeling a dull, steady pain inside, often from missing someone.",
+      "beispiel": "She was aching with loneliness that first winter abroad."
+    },
+    "heartsick": {
+      "bedeutung": "Deeply sad and disappointed, as if your heart itself were ill; literary.",
+      "beispiel": "He was heartsick at the thought of leaving his children."
+    },
+    "miserable": {
+      "bedeutung": "Thoroughly unhappy, often with physical discomfort on top.",
+      "beispiel": "I was cold, wet and utterly miserable."
+    },
+    "awful": {
+      "bedeutung": "Feeling very bad, whether from sadness, guilt or illness; an everyday word.",
+      "beispiel": "I feel awful about what I said to you."
+    },
+    "terrible": {
+      "bedeutung": "Feeling extremely bad; everyday and as strong as you make it sound.",
+      "beispiel": "She felt terrible after the argument with her sister."
+    },
+    "lousy": {
+      "bedeutung": "Feeling bad or unwell; informal.",
+      "beispiel": "He slept badly and felt lousy all day."
+    },
+    "rotten": {
+      "bedeutung": "Feeling really bad, often because of guilt; informal.",
+      "beispiel": "I felt rotten for forgetting her birthday."
+    },
+    "wretched": {
+      "bedeutung": "Deeply unhappy and in a pitiful state; stronger and more literary than miserable.",
+      "beispiel": "Alone in the hospital, he felt utterly wretched."
+    },
+    "hurting": {
+      "bedeutung": "In emotional pain that is still fresh or ongoing.",
+      "beispiel": "She says she's fine, but she is still hurting."
+    },
+    "suffering": {
+      "bedeutung": "Living through pain or hardship that goes on for some time.",
+      "beispiel": "He was suffering more than he let anyone see."
+    },
+    "agonized": {
+      "bedeutung": "In extreme inner pain, or torn by a very hard decision.",
+      "beispiel": "They exchanged an agonized glance as the doctor came in."
+    },
+    "forlorn": {
+      "bedeutung": "Sad, lost and left alone; literary.",
+      "beispiel": "A forlorn little dog was waiting outside the station."
+    },
+    "grieving": {
+      "bedeutung": "Living with the pain of a loss, day after day.",
+      "beispiel": "The grieving family asked for privacy."
+    },
+    "mourning": {
+      "bedeutung": "Grieving for someone who has died, often in an outward, shared way.",
+      "beispiel": "The whole village was mourning the old teacher."
+    },
+    "bereaved": {
+      "bedeutung": "Having lost someone close through death; formal and respectful.",
+      "beispiel": "The group offers support to bereaved parents."
+    },
+    "bereft": {
+      "bedeutung": "Feeling that something essential has been taken from you.",
+      "beispiel": "When the last child moved out, she felt bereft."
+    },
+    "heartbroken": {
+      "bedeutung": "Crushed by grief, often after a breakup or a loss.",
+      "beispiel": "He was heartbroken when she ended the relationship."
+    },
+    "devastated": {
+      "bedeutung": "So deeply shocked and sad that everything seems to fall apart.",
+      "beispiel": "They were devastated by the news of the accident."
+    },
+    "inconsolable": {
+      "bedeutung": "So sad that nothing and nobody can help.",
+      "beispiel": "The little boy was inconsolable when his rabbit died."
+    },
+    "tearful": {
+      "bedeutung": "Crying or close to it.",
+      "beispiel": "After a tearful goodbye, the train pulled out."
+    },
+    "weepy": {
+      "bedeutung": "Likely to cry at any moment, often without a big reason; informal.",
+      "beispiel": "I always get weepy at weddings."
+    },
+    "teary": {
+      "bedeutung": "With wet eyes, but not quite crying; often from being moved.",
+      "beispiel": "Dad got teary during my graduation speech."
+    },
+    "crying": {
+      "bedeutung": "Shedding tears, whether from pain, sadness or relief.",
+      "beispiel": "She found him crying in the kitchen."
+    },
+    "sobbing": {
+      "bedeutung": "Crying hard, with gasping breaths and a shaking body.",
+      "beispiel": "He was sobbing so hard that he couldn't speak."
+    },
+    "weeping": {
+      "bedeutung": "Shedding tears quietly and from deep grief; more literary than crying.",
+      "beispiel": "Weeping, she read his last letter again."
+    },
+    "wailing": {
+      "bedeutung": "Crying out loudly in grief or pain.",
+      "beispiel": "The wailing mourners followed the coffin."
+    },
+    "self-pitying": {
+      "bedeutung": "Absorbed in how unfair your own troubles are; usually critical.",
+      "beispiel": "He sent her a long, self-pitying message at midnight."
+    },
+    "despairing": {
+      "bedeutung": "Losing the last bit of hope and seeing no way out.",
+      "beispiel": "She made one last despairing attempt to change his mind."
+    },
+    "hopeless": {
+      "bedeutung": "Convinced that nothing will get better.",
+      "beispiel": "After the tenth rejection, he felt hopeless."
+    },
+    "desperate": {
+      "bedeutung": "So distressed that you would try almost anything.",
+      "beispiel": "Desperate, she called every hospital in the city."
+    },
+    "despondent": {
+      "bedeutung": "Very low because you no longer believe things will work out.",
+      "beispiel": "He grew despondent as the weeks passed without an answer."
+    },
+    "discouraged": {
+      "bedeutung": "Having lost some of the confidence to go on trying.",
+      "beispiel": "Don't be discouraged by one bad grade."
+    },
+    "disheartened": {
+      "bedeutung": "Having lost courage and enthusiasm after a setback.",
+      "beispiel": "The volunteers were disheartened by the lack of support."
+    },
+    "demoralized": {
+      "bedeutung": "Stripped of confidence and fighting spirit; often said of teams.",
+      "beispiel": "The demoralized team lost its sixth game in a row."
+    },
+    "pessimistic": {
+      "bedeutung": "Expecting things to turn out badly.",
+      "beispiel": "She is pessimistic about her chances of getting the job."
+    },
+    "defeatist": {
+      "bedeutung": "Giving up in advance because you are sure you will fail; critical.",
+      "beispiel": "With that defeatist attitude, we needn't even start."
+    },
+    "resigned": {
+      "bedeutung": "You accept something unpleasant because you no longer think you can change it.",
+      "beispiel": "With a resigned shrug, he paid the fine."
+    },
+    "fatalistic": {
+      "bedeutung": "Believing that everything is decided by fate, so there is no point in resisting.",
+      "beispiel": "She was fatalistic about the diagnosis: whatever happens, happens."
+    },
+    "defeated": {
+      "bedeutung": "Feeling beaten, with no strength left to carry on fighting.",
+      "beispiel": "He came home from court looking defeated."
+    },
+    "world-weary": {
+      "bedeutung": "Tired of life because you feel you have seen it all.",
+      "beispiel": "The old detective gave a world-weary sigh."
+    },
+    "jaded": {
+      "bedeutung": "No longer able to be impressed or excited, because you have had too much of something.",
+      "beispiel": "After thirty years in politics, he had become jaded."
+    },
+    "crushed": {
+      "bedeutung": "Hit so hard by a disappointment or loss that you feel flattened.",
+      "beispiel": "She was crushed when they gave the part to someone else."
+    },
+    "shattered": {
+      "bedeutung": "Broken apart inside by a shock; in British English also: exhausted.",
+      "beispiel": "The news of his death left us shattered."
+    },
+    "broken": {
+      "bedeutung": "Robbed of all strength and hope by what has happened.",
+      "beispiel": "He came back from the war a broken man."
+    },
+    "gutted": {
+      "bedeutung": "Extremely disappointed; informal, mostly British.",
+      "beispiel": "We were gutted to lose in the last minute."
+    },
+    "destroyed": {
+      "bedeutung": "Feeling completely ruined inside, as if nothing were left.",
+      "beispiel": "Their divorce left him destroyed."
+    },
+    "wrecked": {
+      "bedeutung": "Emotionally or physically finished, a mess; informal.",
+      "beispiel": "I was wrecked for weeks after the breakup."
+    },
+    "stricken": {
+      "bedeutung": "Suddenly overwhelmed by grief, shock or illness, often visibly.",
+      "beispiel": "She read the telegram with a stricken face."
+    },
+    "distraught": {
+      "bedeutung": "So upset and worried that you can hardly think straight.",
+      "beispiel": "The distraught mother searched the beach for her son."
+    },
+    "worn down": {
+      "bedeutung": "Slowly robbed of strength by long pressure or worry.",
+      "beispiel": "Worn down by years of debt, they sold the farm."
+    },
+    "melancholy": {
+      "bedeutung": "A quiet, thoughtful sadness that can last and may even feel beautiful.",
+      "beispiel": "The autumn light always put her in a melancholy mood."
+    },
+    "gloomy": {
+      "bedeutung": "In a dark mood and expecting nothing good.",
+      "beispiel": "He has been gloomy ever since he read the forecast."
+    },
+    "somber": {
+      "bedeutung": "Serious, dark and subdued, as at a funeral.",
+      "beispiel": "The mood in the room was somber."
+    },
+    "morose": {
+      "bedeutung": "Sullen, silent and gloomy; people keep their distance.",
+      "beispiel": "He sat at the bar, morose and silent."
+    },
+    "brooding": {
+      "bedeutung": "Turning dark thoughts over and over in your mind.",
+      "beispiel": "She found him brooding by the window."
+    },
+    "downbeat": {
+      "bedeutung": "Rather pessimistic and without enthusiasm.",
+      "beispiel": "The coach sounded downbeat after the loss."
+    },
+    "grim": {
+      "bedeutung": "Serious and bleak, because the situation really is bad.",
+      "beispiel": "With grim faces, they inspected the flood damage."
+    },
+    "dour": {
+      "bedeutung": "Stern, joyless and unfriendly in manner.",
+      "beispiel": "Behind his dour expression there is a kind heart."
+    },
+    "wistful": {
+      "bedeutung": "Longing gently for something past or out of reach.",
+      "beispiel": "She gave a wistful smile at the old photograph."
+    },
+    "nostalgic": {
+      "bedeutung": "Looking back on the past with warmth and a little sadness.",
+      "beispiel": "That song always makes me nostalgic for my school days."
+    },
+    "sentimental": {
+      "bedeutung": "Easily moved by tender memories or feelings, sometimes a bit too much.",
+      "beispiel": "He keeps the old watch for sentimental reasons."
+    },
+    "bittersweet": {
+      "bedeutung": "Happy and sad at the same time.",
+      "beispiel": "Selling the house was a bittersweet moment."
+    },
+    "pensive": {
+      "bedeutung": "Deep in thought, usually quiet and a little sad.",
+      "beispiel": "You look pensive. What's on your mind?"
+    },
+    "maudlin": {
+      "bedeutung": "Tearfully and embarrassingly sentimental, often after drinking.",
+      "beispiel": "After the third whisky he became maudlin."
+    },
+    "melancholic": {
+      "bedeutung": "Inclined to deep, lasting sadness; often said of a temperament or of music.",
+      "beispiel": "He wrote melancholic songs about the sea."
+    },
+    "yearning": {
+      "bedeutung": "Feeling a deep, tender desire for something far away or lost.",
+      "beispiel": "She was yearning for the mountains of her childhood."
+    },
+    "longing": {
+      "bedeutung": "Wanting someone or something so much that it hurts a little.",
+      "beispiel": "He cast a longing look at the departing ship."
+    },
+    "pining": {
+      "bedeutung": "Missing someone so much that you suffer and fade.",
+      "beispiel": "The dog spent weeks pining for its owner."
+    },
+    "homesick": {
+      "bedeutung": "Sad because you miss home.",
+      "beispiel": "On the third night at camp, she got homesick."
+    },
+    "lovesick": {
+      "bedeutung": "Unable to think of anything else because of love, often an unhappy one.",
+      "beispiel": "The lovesick teenager checked his phone every minute."
+    },
+    "craving": {
+      "bedeutung": "Feeling an intense, almost physical need for something.",
+      "beispiel": "After months alone, he was craving company."
+    },
+    "lonely": {
+      "bedeutung": "Sad because you lack closeness, even if there are people around you.",
+      "beispiel": "She felt lonely in the big new city."
+    },
+    "abandoned": {
+      "bedeutung": "Left behind by someone you relied on.",
+      "beispiel": "He felt abandoned when all his friends moved away."
+    },
+    "alone": {
+      "bedeutung": "With no one by your side; not always sad, but often painful.",
+      "beispiel": "I have never felt so alone as I did that night."
+    },
+    "deserted": {
+      "bedeutung": "Left by everyone just when you needed them.",
+      "beispiel": "Deserted by his allies, he had to resign."
+    },
+    "forsaken": {
+      "bedeutung": "Completely given up and left by others; literary, with a biblical ring.",
+      "beispiel": "She felt forsaken by God and the world."
+    },
+    "isolated": {
+      "bedeutung": "Cut off from other people, on the outside or inside.",
+      "beispiel": "Working from home left him feeling isolated."
+    },
+    "friendless": {
+      "bedeutung": "Without anyone to turn to.",
+      "beispiel": "She arrived in London penniless and friendless."
+    },
+    "lonesome": {
+      "bedeutung": "Sad from being alone; warm in tone, mostly American.",
+      "beispiel": "I get lonesome when you're on the road."
+    },
+    "cut off": {
+      "bedeutung": "Separated from people or from what is happening.",
+      "beispiel": "Without the internet they felt cut off from the world."
+    },
+    "orphaned": {
+      "bedeutung": "Without parents, or feeling as lost as someone who has none.",
+      "beispiel": "After both funerals he felt orphaned at fifty."
+    },
+    "excluded": {
+      "bedeutung": "Not allowed to be part of something others share.",
+      "beispiel": "She felt excluded from their conversation."
+    },
+    "rejected": {
+      "bedeutung": "Turned down or pushed away by someone whose approval matters.",
+      "beispiel": "He felt rejected when she didn't call back."
+    },
+    "shunned": {
+      "bedeutung": "Deliberately avoided by everyone around you.",
+      "beispiel": "After the scandal, the family was shunned by the neighbors."
+    },
+    "ostracized": {
+      "bedeutung": "Openly shut out by a whole group.",
+      "beispiel": "He was ostracized for speaking out against the boss."
+    },
+    "left out": {
+      "bedeutung": "Not included while others enjoy something together.",
+      "beispiel": "She felt left out when they all went to the movies."
+    },
+    "marginalized": {
+      "bedeutung": "Pushed to the edge of society or a group, with little say.",
+      "beispiel": "The group gives a voice to people who feel marginalized."
+    },
+    "snubbed": {
+      "bedeutung": "Hurt because someone pointedly ignored you.",
+      "beispiel": "He felt snubbed when she walked past without a word."
+    },
+    "unwelcome": {
+      "bedeutung": "Sensing that others would rather you weren't there.",
+      "beispiel": "The cold greeting made us feel unwelcome."
+    },
+    "unwanted": {
+      "bedeutung": "Feeling that nobody needs you or cares to have you around.",
+      "beispiel": "As a child she had always felt unwanted."
+    },
+    "unloved": {
+      "bedeutung": "Without the feeling that anyone cares deeply for you.",
+      "beispiel": "He grew up feeling unloved and unseen."
+    },
+    "spurned": {
+      "bedeutung": "Rejected with contempt, especially in love; literary.",
+      "beispiel": "The spurned lover burned all her letters."
+    },
+    "rebuffed": {
+      "bedeutung": "Turned away coldly after making an approach.",
+      "beispiel": "Rebuffed twice, he stopped asking her out."
+    },
+    "jilted": {
+      "bedeutung": "Suddenly dropped by a lover, often shortly before the wedding.",
+      "beispiel": "The jilted groom went on the honeymoon by himself."
+    },
+    "overlooked": {
+      "bedeutung": "Not noticed or considered, although you should have been.",
+      "beispiel": "She felt overlooked when the promotions were announced."
+    },
+    "dismissed": {
+      "bedeutung": "Not taken seriously; your words are simply brushed aside.",
+      "beispiel": "I told the doctor about the pain and felt dismissed."
+    },
+    "forgotten": {
+      "bedeutung": "Feeling that no one thinks of you anymore.",
+      "beispiel": "In the nursing home he felt old and forgotten."
+    },
+    "ignored": {
+      "bedeutung": "Others act as though you weren't there.",
+      "beispiel": "She was tired of being ignored in meetings."
+    },
+    "neglected": {
+      "bedeutung": "Not given the care or attention you need.",
+      "beispiel": "He felt neglected after the baby was born."
+    },
+    "unnoticed": {
+      "bedeutung": "Nobody has seen you or what you have done.",
+      "beispiel": "He slipped out of the party unnoticed."
+    },
+    "invisible": {
+      "bedeutung": "Feeling that people look straight through you.",
+      "beispiel": "After sixty, she said, you become invisible."
+    },
+    "unheard": {
+      "bedeutung": "You speak up, but nobody really listens.",
+      "beispiel": "The residents felt unheard by the city council."
+    },
+    "unseen": {
+      "bedeutung": "Nobody recognizes who you are or what you are going through.",
+      "beispiel": "He did all the work and still felt unseen."
+    },
+    "alienated": {
+      "bedeutung": "No longer feeling you belong with people who were once close.",
+      "beispiel": "The new rules left many members feeling alienated."
+    },
+    "out of place": {
+      "bedeutung": "Feeling that you don't fit in where you are.",
+      "beispiel": "In my old jeans I felt out of place at the gala."
+    },
+    "estranged": {
+      "bedeutung": "No longer close to or in contact with someone who once mattered to you.",
+      "beispiel": "She hopes to see her estranged brother again."
+    },
+    "disconnected": {
+      "bedeutung": "Without a real link to others, or to yourself.",
+      "beispiel": "Surrounded by people, he still felt disconnected."
+    },
+    "uprooted": {
+      "bedeutung": "Torn out of familiar surroundings.",
+      "beispiel": "After the third move, the children felt uprooted."
+    },
+    "displaced": {
+      "bedeutung": "Forced to leave your home or your usual place.",
+      "beispiel": "Thousands of displaced families are living in tents."
+    },
+    "worthless": {
+      "bedeutung": "Convinced that you have no value; a painful feeling, not a fact.",
+      "beispiel": "The constant insults made her feel worthless."
+    },
+    "expendable": {
+      "bedeutung": "Feeling that others could easily do without you.",
+      "beispiel": "The layoffs made everyone feel expendable."
+    },
+    "devalued": {
+      "bedeutung": "Your worth or your work suddenly seems to count for less.",
+      "beispiel": "Nurses felt devalued by the pay cut."
+    },
+    "useless": {
+      "bedeutung": "Feeling that you can't help or achieve anything.",
+      "beispiel": "With his arm in a cast, he felt useless."
+    },
+    "insignificant": {
+      "bedeutung": "Feeling small and without influence.",
+      "beispiel": "Under that huge night sky, I felt insignificant."
+    },
+    "unimportant": {
+      "bedeutung": "Feeling that you hardly matter to others.",
+      "beispiel": "He made her feel unimportant by checking his phone."
+    },
+    "disappointed": {
+      "bedeutung": "Sad because something didn't turn out as you had hoped.",
+      "beispiel": "I'm disappointed that you didn't tell me the truth."
+    },
+    "disillusioned": {
+      "bedeutung": "You have lost a belief or ideal, because reality looks different.",
+      "beispiel": "Disillusioned with politics, he stopped voting."
+    },
+    "disenchanted": {
+      "bedeutung": "The old magic is gone; you no longer believe in something as you once did.",
+      "beispiel": "She became disenchanted with life in the big city."
+    },
+    "underwhelmed": {
+      "bedeutung": "Less impressed than you had expected to be; often dry in tone.",
+      "beispiel": "We were underwhelmed by the famous restaurant."
+    },
+    "sobered": {
+      "bedeutung": "Suddenly made serious by something that took away your high spirits.",
+      "beispiel": "Sobered by the accident, they drove home slowly."
+    },
+    "dissatisfied": {
+      "bedeutung": "Not happy with something because it falls short of what you want.",
+      "beispiel": "Dissatisfied with the service, they complained."
+    },
+    "discontented": {
+      "bedeutung": "Quietly unhappy with your situation over a longer time.",
+      "beispiel": "The workers grew more discontented every month."
+    },
+    "unfulfilled": {
+      "bedeutung": "Feeling that your life or work doesn't offer what you really long for.",
+      "beispiel": "Despite his success, he felt unfulfilled."
+    },
+    "disgruntled": {
+      "bedeutung": "Annoyed and dissatisfied, often with an employer or a service.",
+      "beispiel": "A disgruntled customer demanded his money back."
+    },
+    "unsatisfied": {
+      "bedeutung": "Still wanting more, because a need or wish hasn't been met.",
+      "beispiel": "The ending of the movie left me unsatisfied."
+    },
+    "betrayed": {
+      "bedeutung": "Deeply hurt because someone you trusted has broken that trust.",
+      "beispiel": "She felt betrayed when she read the messages."
+    },
+    "tricked": {
+      "bedeutung": "Someone has cleverly got you to do or believe something.",
+      "beispiel": "He felt tricked into signing the contract."
+    },
+    "fooled": {
+      "bedeutung": "You believed something that wasn't true.",
+      "beispiel": "I was completely fooled by his friendly manner."
+    },
+    "passed over": {
+      "bedeutung": "Someone else got the chance or position you had hoped for.",
+      "beispiel": "He was passed over for promotion once again."
+    },
+    "deceived": {
+      "bedeutung": "Someone has deliberately made you believe a lie.",
+      "beispiel": "She felt deceived by the glossy brochure."
+    },
+    "cheated": {
+      "bedeutung": "Something you were entitled to has been taken from you unfairly.",
+      "beispiel": "The fans felt cheated when the concert ended after an hour."
+    },
+    "duped": {
+      "bedeutung": "Made to look naive because you fell for a trick.",
+      "beispiel": "Hundreds of investors were duped by the fake company."
+    },
+    "exploited": {
+      "bedeutung": "Someone is taking unfair advantage of your work or your situation.",
+      "beispiel": "The interns felt exploited and underpaid."
+    },
+    "used": {
+      "bedeutung": "Someone was only interested in what they could get from you.",
+      "beispiel": "When he stopped calling after the loan, she felt used."
+    },
+    "wronged": {
+      "bedeutung": "Treated unjustly by someone.",
+      "beispiel": "He felt wronged by the judge's decision."
+    },
+    "slighted": {
+      "bedeutung": "Hurt by a small sign of disrespect.",
+      "beispiel": "She felt slighted when they left her name off the list."
+    },
+    "crestfallen": {
+      "bedeutung": "Suddenly sad and disappointed after you had been hopeful or proud.",
+      "beispiel": "He looked crestfallen when nobody laughed at his joke."
+    },
+    "let down": {
+      "bedeutung": "Someone you were counting on didn't come through.",
+      "beispiel": "I felt let down when he canceled at the last minute."
+    },
+    "deflated": {
+      "bedeutung": "All the excitement and confidence has suddenly gone out of you.",
+      "beispiel": "After the big premiere she felt strangely deflated."
+    },
+    "bummed": {
+      "bedeutung": "A bit disappointed; casual American English.",
+      "beispiel": "I'm bummed that you can't come tonight."
+    },
+    "depressed": {
+      "bedeutung": "Very low for a long time, without drive or joy; also the word for an illness that can be treated.",
+      "beispiel": "He had been depressed for months before he told anyone."
+    },
+    "dejected": {
+      "bedeutung": "Sad and without courage after a setback.",
+      "beispiel": "The dejected fans left the stadium in silence."
+    },
+    "dispirited": {
+      "bedeutung": "Having lost your enthusiasm and hope.",
+      "beispiel": "Months of failed talks left them dispirited."
+    },
+    "listless": {
+      "bedeutung": "Without the energy or interest to do anything.",
+      "beispiel": "The heat made everyone listless."
+    },
+    "lifeless": {
+      "bedeutung": "Without any spark or energy, as if switched off inside.",
+      "beispiel": "His voice sounded lifeless on the phone."
+    },
+    "flat": {
+      "bedeutung": "Without any highs or lows; everything feels the same and dull.",
+      "beispiel": "Since the holidays she has been feeling flat."
+    },
+    "unmotivated": {
+      "bedeutung": "Without any drive to start or finish something.",
+      "beispiel": "I'm so unmotivated that even the dishes seem too much."
+    },
+    "weighed down": {
+      "bedeutung": "Loaded with worries or duties that make everything hard.",
+      "beispiel": "She felt weighed down by responsibility."
+    },
+    "exhausted": {
+      "bedeutung": "Having used up all your strength, physically or mentally.",
+      "beispiel": "They arrived home exhausted but happy."
+    },
+    "wiped out": {
+      "bedeutung": "Completely out of energy; informal.",
+      "beispiel": "After the flight I was wiped out."
+    },
+    "dog-tired": {
+      "bedeutung": "Extremely tired; informal.",
+      "beispiel": "We were dog-tired after the hike."
+    },
+    "beat": {
+      "bedeutung": "Very tired; casual, mostly American.",
+      "beispiel": "I'm beat, let's call it a night."
+    },
+    "sapped": {
+      "bedeutung": "Your strength has slowly been drained away.",
+      "beispiel": "Sapped by the fever, he could hardly stand."
+    },
+    "sleepy": {
+      "bedeutung": "Ready to fall asleep.",
+      "beispiel": "The warm room made the children sleepy."
+    },
+    "drowsy": {
+      "bedeutung": "Half asleep and struggling to keep your eyes open.",
+      "beispiel": "The medicine made her drowsy."
+    },
+    "tired": {
+      "bedeutung": "In need of rest or sleep; sometimes also of a change.",
+      "beispiel": "I'm too tired to argue."
+    },
+    "weary": {
+      "bedeutung": "Tired deep down after long effort or worry; slightly literary.",
+      "beispiel": "Weary of the constant fighting, they finally made peace."
+    },
+    "worn out": {
+      "bedeutung": "So tired that you can't go on, from work or strain.",
+      "beispiel": "By Friday the teachers were worn out."
+    },
+    "drained": {
+      "bedeutung": "Empty of energy, especially after emotional strain.",
+      "beispiel": "I always feel drained after visiting the hospital."
+    },
+    "spent": {
+      "bedeutung": "With nothing left to give; slightly literary.",
+      "beispiel": "At the finish line she collapsed, completely spent."
+    },
+    "burned out": {
+      "bedeutung": "Exhausted for a long time by too much stress, and no longer able to care.",
+      "beispiel": "Burned out after ten years as a nurse, she took a break."
+    },
+    "fatigued": {
+      "bedeutung": "Physically or mentally tired; rather formal or medical.",
+      "beispiel": "Fatigued drivers cause many accidents."
+    },
+    "lethargic": {
+      "bedeutung": "Slow, sluggish and hard to get moving.",
+      "beispiel": "After the big lunch, everyone felt lethargic."
+    },
+    "sluggish": {
+      "bedeutung": "Slower than usual, as if moving through mud.",
+      "beispiel": "I'm always sluggish before my first coffee."
+    },
+    "run-down": {
+      "bedeutung": "Weakened and worn after too much work or an illness.",
+      "beispiel": "You look run-down. When was your last vacation?"
+    },
+    "depleted": {
+      "bedeutung": "Your reserves of energy have been used up.",
+      "beispiel": "After weeks of caring for her mother, she felt depleted."
+    },
+    "overtired": {
+      "bedeutung": "So tired that you can't settle down or fall asleep.",
+      "beispiel": "The overtired toddler screamed all the way home."
+    },
+    "weak": {
+      "bedeutung": "Without physical or inner strength.",
+      "beispiel": "He still felt weak after the operation."
+    },
+    "limp": {
+      "bedeutung": "Without any strength or tension in the body.",
+      "beispiel": "She sank into the chair, limp with exhaustion."
+    },
+    "empty": {
+      "bedeutung": "Feeling nothing inside, as if something important were missing.",
+      "beispiel": "After the funeral, he just felt empty."
+    },
+    "hollow": {
+      "bedeutung": "Empty inside, even though everything may look fine from the outside.",
+      "beispiel": "Without her, the victory felt hollow."
+    },
+    "hurt": {
+      "bedeutung": "In emotional pain because of what someone said or did.",
+      "beispiel": "She was hurt that he had forgotten."
+    },
+    "offended": {
+      "bedeutung": "Hurt and annoyed because you find something disrespectful.",
+      "beispiel": "He was offended by the joke about his accent."
+    },
+    "insulted": {
+      "bedeutung": "Hurt because someone openly showed you disrespect.",
+      "beispiel": "She felt insulted by the low offer."
+    },
+    "wounded": {
+      "bedeutung": "Deeply hurt, especially in your pride or trust.",
+      "beispiel": "His wounded pride kept him from calling her."
+    },
+    "stung": {
+      "bedeutung": "Hurt sharply and suddenly by a remark.",
+      "beispiel": "Stung by the criticism, he left the room."
+    },
+    "upset": {
+      "bedeutung": "Unhappy and out of balance because something bad has happened.",
+      "beispiel": "She was too upset to eat."
+    },
+    "misunderstood": {
+      "bedeutung": "Others don't see what you mean or who you really are.",
+      "beispiel": "As a teenager he felt misunderstood by everyone."
+    },
+    "unappreciated": {
+      "bedeutung": "Nobody thanks you for or notices what you do.",
+      "beispiel": "After years of overtime, she felt unappreciated."
+    },
+    "undervalued": {
+      "bedeutung": "You are worth more than others give you credit for.",
+      "beispiel": "Many caregivers feel undervalued and underpaid."
+    },
+    "underestimated": {
+      "bedeutung": "Others think you are less capable than you are.",
+      "beispiel": "Being underestimated only made her work harder."
+    },
+    "judged": {
+      "bedeutung": "Feeling that others are forming a harsh opinion of you.",
+      "beispiel": "I can tell you anything without feeling judged."
+    },
+    "criticized": {
+      "bedeutung": "Someone has pointed out your faults, and it hits home.",
+      "beispiel": "He feels criticized at the slightest suggestion."
+    },
+    "blamed": {
+      "bedeutung": "Others hold you responsible for what went wrong.",
+      "beispiel": "She felt blamed for something she hadn't done."
+    },
+    "humiliated": {
+      "bedeutung": "Made to feel small and ashamed in front of others.",
+      "beispiel": "He felt humiliated when the boss shouted at him."
+    },
+    "disgraced": {
+      "bedeutung": "Having lost your good name in public.",
+      "beispiel": "The disgraced minister left through the back door."
+    },
+    "scorned": {
+      "bedeutung": "Treated with open contempt, often in love.",
+      "beispiel": "Scorned by the critics, he never painted again."
+    },
+    "taunted": {
+      "bedeutung": "Provoked and hurt by mean, mocking remarks.",
+      "beispiel": "Taunted by his classmates, he stopped going to school."
+    },
+    "laughed at": {
+      "bedeutung": "You are the joke, and it isn't funny for you.",
+      "beispiel": "She was afraid of being laughed at."
+    },
+    "degraded": {
+      "bedeutung": "Robbed of your dignity.",
+      "beispiel": "The way the guards treated him left him feeling degraded."
+    },
+    "belittled": {
+      "bedeutung": "Made to feel that you or your achievements don't matter.",
+      "beispiel": "She felt belittled by his constant corrections."
+    },
+    "demeaned": {
+      "bedeutung": "Treated in a way that is beneath your dignity.",
+      "beispiel": "He felt demeaned by the way they spoke to him."
+    },
+    "disrespected": {
+      "bedeutung": "Not given the respect you are due.",
+      "beispiel": "The players felt disrespected by the coach."
+    },
+    "ridiculed": {
+      "bedeutung": "Made fun of in a cruel way, often in public.",
+      "beispiel": "He was ridiculed for his old-fashioned clothes."
+    },
+    "mocked": {
+      "bedeutung": "Laughed at or imitated in an unkind way.",
+      "beispiel": "Mocked for her stutter, she hardly ever spoke."
+    },
+    "shamed": {
+      "bedeutung": "Made to feel ashamed by others.",
+      "beispiel": "No one should be shamed for asking for help."
+    },
+    "diminished": {
+      "bedeutung": "Feeling smaller or less important than before.",
+      "beispiel": "She came out of the meeting feeling diminished."
+    },
+    "unworthy": {
+      "bedeutung": "Convinced that you don't deserve something good.",
+      "beispiel": "He felt unworthy of her love."
+    },
+    "violated": {
+      "bedeutung": "Someone has crossed a deeply personal boundary; a very strong word.",
+      "beispiel": "After the burglary, they felt violated in their own home."
+    },
+    "remorseful": {
+      "bedeutung": "Deeply sorry about something wrong you have done.",
+      "beispiel": "The remorseful driver apologized to the family."
+    },
+    "guilty": {
+      "bedeutung": "Troubled by the feeling of having done something wrong.",
+      "beispiel": "I feel guilty for not visiting her more often."
+    },
+    "contrite": {
+      "bedeutung": "Sincerely sorry and willing to make amends; formal.",
+      "beispiel": "He stood before her with a contrite expression."
+    },
+    "regretful": {
+      "bedeutung": "Sad about something you did or missed.",
+      "beispiel": "She was regretful about the years they had lost."
+    },
+    "repentant": {
+      "bedeutung": "You see that you did wrong and want to change; often religious.",
+      "beispiel": "The repentant thief returned the money."
+    },
+    "sorry": {
+      "bedeutung": "You regret something, or feel for someone else.",
+      "beispiel": "I'm so sorry I hurt you."
+    },
+    "apologetic": {
+      "bedeutung": "Showing or saying that you regret something.",
+      "beispiel": "The waiter was very apologetic about the delay."
+    },
+    "penitent": {
+      "bedeutung": "Humbly sorry for your sins or mistakes; religious or literary.",
+      "beispiel": "He bowed his head like a penitent child."
+    },
+    "guilt-ridden": {
+      "bedeutung": "Tormented by guilt over a long time.",
+      "beispiel": "Guilt-ridden, he confessed after twenty years."
+    },
+    "chastened": {
+      "bedeutung": "Humbler and wiser after a failure or a scolding.",
+      "beispiel": "Chastened by the defeat, they changed their strategy."
+    },
+    "apathetic": {
+      "bedeutung": "Without interest, feeling or drive; hardly anything moves you.",
+      "beispiel": "He was so apathetic that he stopped opening his mail."
+    },
+    "numb": {
+      "bedeutung": "Unable to feel anything, often after a shock.",
+      "beispiel": "When the call came, she just went numb."
+    },
+    "emotionless": {
+      "bedeutung": "Showing no feelings at all.",
+      "beispiel": "He read out the verdict in an emotionless voice."
+    },
+    "unfeeling": {
+      "bedeutung": "Without sympathy for others; critical.",
+      "beispiel": "It seemed unfeeling not to send at least a card."
+    },
+    "blank": {
+      "bedeutung": "Without any expression or thought, as if wiped clean.",
+      "beispiel": "She gave me a blank stare."
+    },
+    "dull": {
+      "bedeutung": "Without sharpness or liveliness; feelings arrive only faintly.",
+      "beispiel": "His grief had faded to a dull ache."
+    },
+    "blunted": {
+      "bedeutung": "Your feelings have lost their edge, from habit or strain.",
+      "beispiel": "His sense of pity had been blunted by the war."
+    },
+    "desensitized": {
+      "bedeutung": "No longer shocked, because you have seen too much of something.",
+      "beispiel": "We have become desensitized to images of violence."
+    },
+    "impassive": {
+      "bedeutung": "Showing no sign of what you feel.",
+      "beispiel": "The guard remained impassive throughout."
+    },
+    "indifferent": {
+      "bedeutung": "Something doesn't matter to you either way.",
+      "beispiel": "He seemed indifferent to her tears."
+    },
+    "unbothered": {
+      "bedeutung": "Not troubled by something others might mind; casual.",
+      "beispiel": "She was completely unbothered by the gossip."
+    },
+    "uninterested": {
+      "bedeutung": "Having no wish to know more or take part.",
+      "beispiel": "The students looked uninterested and tired."
+    },
+    "unconcerned": {
+      "bedeutung": "Not worried or not caring, even if others think you should be.",
+      "beispiel": "He seemed unconcerned about the danger."
+    },
+    "uninvolved": {
+      "bedeutung": "Keeping out of something and having no share in it.",
+      "beispiel": "She tried to stay uninvolved in their quarrel."
+    },
+    "detached": {
+      "bedeutung": "Keeping an inner distance, as if watching from outside.",
+      "beispiel": "He described the accident in a strangely detached way."
+    },
+    "unmoved": {
+      "bedeutung": "Something touching leaves you cold.",
+      "beispiel": "The judge was unmoved by his pleas."
+    },
+    "unaffected": {
+      "bedeutung": "Something has no influence on how you feel.",
+      "beispiel": "She seemed unaffected by all the praise."
+    },
+    "unimpressed": {
+      "bedeutung": "You don't find something special, and you may show it.",
+      "beispiel": "The kids were unimpressed by my magic trick."
+    },
+    "cold": {
+      "bedeutung": "Without warmth or sympathy toward others.",
+      "beispiel": "His cold reply hurt her more than an insult."
+    },
+    "uncaring": {
+      "bedeutung": "Not interested in how others feel or what they need.",
+      "beispiel": "She accused the company of being uncaring."
+    },
+    "cold-hearted": {
+      "bedeutung": "Without any sympathy, even when someone is suffering.",
+      "beispiel": "Only a cold-hearted person could ignore that plea."
+    },
+    "heartless": {
+      "bedeutung": "Cruelly lacking in pity.",
+      "beispiel": "It was heartless to fire him just before the holidays."
+    },
+    "hard-hearted": {
+      "bedeutung": "Closed to pity and not to be softened.",
+      "beispiel": "The hard-hearted landlord refused to wait another week."
+    },
+    "callous": {
+      "bedeutung": "Shockingly untouched by the pain of others.",
+      "beispiel": "His callous remark silenced the whole table."
+    },
+    "unsympathetic": {
+      "bedeutung": "Showing no understanding for someone's troubles.",
+      "beispiel": "My boss was unsympathetic when I called in sick."
+    },
+    "merciless": {
+      "bedeutung": "Showing no pity at all.",
+      "beispiel": "The critics were merciless."
+    },
+    "distant": {
+      "bedeutung": "Not letting others get close; friendly at best, but far away.",
+      "beispiel": "He has been distant since our argument."
+    },
+    "bored": {
+      "bedeutung": "Restless or empty because nothing holds your interest.",
+      "beispiel": "The kids were bored after ten minutes."
+    },
+    "unamused": {
+      "bedeutung": "Not finding something funny at all, and showing it.",
+      "beispiel": "The teacher looked unamused."
+    },
+    "uninspired": {
+      "bedeutung": "Without ideas or enthusiasm.",
+      "beispiel": "I sat at my desk all day, tired and uninspired."
+    },
+    "disengaged": {
+      "bedeutung": "No longer taking part with your heart or mind.",
+      "beispiel": "Half the class seemed disengaged."
+    },
+    "sympathetic": {
+      "bedeutung": "Feeling for someone who is having a hard time.",
+      "beispiel": "A sympathetic neighbor brought us soup."
+    },
+    "compassionate": {
+      "bedeutung": "Moved by the suffering of others and wanting to help.",
+      "beispiel": "The compassionate nurse held his hand all night."
+    },
+    "supportive": {
+      "bedeutung": "Standing by someone and giving them strength.",
+      "beispiel": "My parents were very supportive when I changed careers."
+    },
+    "empathetic": {
+      "bedeutung": "Able to feel what someone else is feeling.",
+      "beispiel": "She is an empathetic listener."
+    },
+    "merciful": {
+      "bedeutung": "Willing to forgive or spare someone when you could punish them.",
+      "beispiel": "He begged the judge to be merciful."
+    },
+    "pitying": {
+      "bedeutung": "Feeling sorry for someone, sometimes a bit from above.",
+      "beispiel": "He couldn't stand their pitying looks."
+    },
+    "soft-hearted": {
+      "bedeutung": "Easily moved to kindness or pity.",
+      "beispiel": "Grandpa was too soft-hearted to say no."
+    },
+    "tender-hearted": {
+      "bedeutung": "Gentle and quickly touched by the pain of others.",
+      "beispiel": "The tender-hearted boy cried over the injured bird."
+    },
+    "consoling": {
+      "bedeutung": "Giving comfort to someone who is sad.",
+      "beispiel": "She put a consoling arm around his shoulders."
+    },
+    "angry": {
+      "bedeutung": "The umbrella word for anger: strong displeasure at something you find unfair or that gets in your way.",
+      "beispiel": "He was angry because nobody had told him."
+    },
+    "furious": {
+      "bedeutung": "Extremely angry.",
+      "beispiel": "She was furious when she saw the bill."
+    },
+    "enraged": {
+      "bedeutung": "Driven into a wild fury by something.",
+      "beispiel": "Enraged fans stormed the field."
+    },
+    "angered": {
+      "bedeutung": "Made angry by something specific; common in news reports.",
+      "beispiel": "Residents were angered by the plan to close the library."
+    },
+    "hopping mad": {
+      "bedeutung": "So angry that you can hardly stand still; informal and a little funny.",
+      "beispiel": "My grandfather was hopping mad about the scratch on his car."
+    },
+    "livid": {
+      "bedeutung": "Beside yourself with anger, sometimes pale with it.",
+      "beispiel": "Dad was livid when he found out."
+    },
+    "incensed": {
+      "bedeutung": "Extremely angry about something you find outrageous.",
+      "beispiel": "She was incensed by the unfair decision."
+    },
+    "irate": {
+      "bedeutung": "Very angry and loud about it; often said of customers or callers.",
+      "beispiel": "An irate customer demanded to see the manager."
+    },
+    "infuriated": {
+      "bedeutung": "Made extremely angry, often by someone's behavior.",
+      "beispiel": "His calm smile left her even more infuriated."
+    },
+    "apoplectic": {
+      "bedeutung": "So furious that you seem about to burst.",
+      "beispiel": "The coach was apoplectic after the referee's decision."
+    },
+    "raging": {
+      "bedeutung": "In a violent, uncontrolled fury.",
+      "beispiel": "He ran through the house like a raging bull."
+    },
+    "incandescent": {
+      "bedeutung": "Glowing with fury; mostly British, usually with rage.",
+      "beispiel": "She was incandescent with rage."
+    },
+    "wrathful": {
+      "bedeutung": "Full of mighty, punishing anger; literary or biblical.",
+      "beispiel": "The villagers feared a wrathful god."
+    },
+    "seething": {
+      "bedeutung": "Boiling with anger inside while hardly showing it.",
+      "beispiel": "He said nothing, but he was seething."
+    },
+    "fuming": {
+      "bedeutung": "Very angry and barely holding it in.",
+      "beispiel": "She was still fuming an hour after the call."
+    },
+    "steaming": {
+      "bedeutung": "Hot with anger; informal.",
+      "beispiel": "By the time the bus finally came, he was steaming."
+    },
+    "boiling": {
+      "bedeutung": "So full of anger that it is about to spill over.",
+      "beispiel": "I was boiling with rage."
+    },
+    "simmering": {
+      "bedeutung": "Quietly angry over a long time; the anger could break out any moment.",
+      "beispiel": "The simmering conflict finally came to a head."
+    },
+    "smoldering": {
+      "bedeutung": "Burning inside without flames: hidden anger, or sometimes passion.",
+      "beispiel": "She shot him a smoldering look across the table."
+    },
+    "ballistic": {
+      "bedeutung": "Suddenly wild with anger; informal, usually with go.",
+      "beispiel": "Mom went ballistic when she saw the broken window."
+    },
+    "bristling": {
+      "bedeutung": "Visibly irritated and ready to fight back, like an animal raising its fur.",
+      "beispiel": "Bristling at the accusation, he stood up."
+    },
+    "fiery": {
+      "bedeutung": "Passionate and quick to flare up.",
+      "beispiel": "She gave a fiery speech against the new law."
+    },
+    "quick-tempered": {
+      "bedeutung": "Losing your temper fast and often.",
+      "beispiel": "He was quick-tempered but never held a grudge."
+    },
+    "heated": {
+      "bedeutung": "Full of angry excitement; often said of discussions.",
+      "beispiel": "They got into a heated argument about money."
+    },
+    "hot-tempered": {
+      "bedeutung": "Easily and violently angered by nature.",
+      "beispiel": "The hot-tempered chef threw a pan across the kitchen."
+    },
+    "short-tempered": {
+      "bedeutung": "With little patience, angry at small things.",
+      "beispiel": "Lack of sleep makes me short-tempered."
+    },
+    "hot-headed": {
+      "bedeutung": "Acting rashly in anger, without thinking.",
+      "beispiel": "It was a hot-headed decision, and he regretted it."
+    },
+    "explosive": {
+      "bedeutung": "Likely to burst out in anger at any moment.",
+      "beispiel": "He is known for his explosive temper."
+    },
+    "volatile": {
+      "bedeutung": "Changing mood suddenly and unpredictably.",
+      "beispiel": "The situation remained volatile all night."
+    },
+    "irritable": {
+      "bedeutung": "Easily annoyed by little things.",
+      "beispiel": "Without breakfast, she is irritable."
+    },
+    "touchy": {
+      "bedeutung": "Quickly offended, especially about certain subjects.",
+      "beispiel": "He's touchy about his age."
+    },
+    "terse": {
+      "bedeutung": "Using very few words, often because you are annoyed.",
+      "beispiel": "I got a terse reply: No."
+    },
+    "prickly": {
+      "bedeutung": "Easily offended and hard to approach, like a hedgehog.",
+      "beispiel": "She gets prickly when you mention her ex."
+    },
+    "testy": {
+      "bedeutung": "Impatient and slightly annoyed.",
+      "beispiel": "The spokesman grew testy after the fifth question."
+    },
+    "snappy": {
+      "bedeutung": "Answering in a short, irritated way.",
+      "beispiel": "Sorry I was so snappy this morning."
+    },
+    "snippy": {
+      "bedeutung": "Sharp and slightly rude in small remarks; informal, mostly American.",
+      "beispiel": "There's no need to get snippy with me."
+    },
+    "curt": {
+      "bedeutung": "Rudely short.",
+      "beispiel": "He dismissed her with a curt nod."
+    },
+    "brusque": {
+      "bedeutung": "Abrupt and rather unfriendly, often without meaning harm.",
+      "beispiel": "The doctor's brusque manner frightened the child."
+    },
+    "gruff": {
+      "bedeutung": "Rough in voice or manner, often with a kind heart behind it.",
+      "beispiel": "A gruff voice answered the phone."
+    },
+    "grumpy": {
+      "bedeutung": "In a bad mood and complaining a little.",
+      "beispiel": "He's always grumpy before his first coffee."
+    },
+    "ill-humored": {
+      "bedeutung": "In a bad mood; formal and old-fashioned.",
+      "beispiel": "An ill-humored clerk stamped our papers."
+    },
+    "out of sorts": {
+      "bedeutung": "Not quite yourself: slightly unwell or in a bad mood.",
+      "beispiel": "I've been out of sorts all day."
+    },
+    "fussy": {
+      "bedeutung": "Hard to please; said of babies: whiny and restless.",
+      "beispiel": "The baby gets fussy when she's hungry."
+    },
+    "ornery": {
+      "bedeutung": "Stubborn and bad-tempered; informal, American.",
+      "beispiel": "The ornery old mule refused to move."
+    },
+    "crabby": {
+      "bedeutung": "Irritable and unfriendly; informal.",
+      "beispiel": "Our crabby neighbor complains about every noise."
+    },
+    "cranky": {
+      "bedeutung": "Irritable, often from tiredness or hunger; informal.",
+      "beispiel": "The kids get cranky without a nap."
+    },
+    "grouchy": {
+      "bedeutung": "Bad-tempered and complaining; informal.",
+      "beispiel": "Don't mind him, he's just grouchy today."
+    },
+    "cantankerous": {
+      "bedeutung": "Quarrelsome and constantly complaining, often said of older people.",
+      "beispiel": "The cantankerous old man argued with everyone."
+    },
+    "surly": {
+      "bedeutung": "Unfriendly, rude and bad-tempered.",
+      "beispiel": "A surly waiter dropped the menus on our table."
+    },
+    "sullen": {
+      "bedeutung": "Silently angry and refusing to talk.",
+      "beispiel": "The boy sat in sullen silence."
+    },
+    "sour": {
+      "bedeutung": "Bitter and bad-tempered, often after a disappointment.",
+      "beispiel": "He turned sour after losing the contract."
+    },
+    "bad-tempered": {
+      "bedeutung": "Often angry or in a bad mood.",
+      "beispiel": "Toothache makes anyone bad-tempered."
+    },
+    "ill-tempered": {
+      "bedeutung": "Easily angered and unpleasant; more formal than bad-tempered.",
+      "beispiel": "The meeting ended in an ill-tempered exchange."
+    },
+    "whiny": {
+      "bedeutung": "Complaining in an annoying, childish voice; informal.",
+      "beispiel": "She couldn't stand his whiny tone."
+    },
+    "grumbling": {
+      "bedeutung": "Complaining quietly to yourself.",
+      "beispiel": "Grumbling, he got up to close the window."
+    },
+    "scowling": {
+      "bedeutung": "Making an angry face with your brows drawn together.",
+      "beispiel": "A scowling guard blocked the entrance."
+    },
+    "moody": {
+      "bedeutung": "With moods that change quickly, often for the worse.",
+      "beispiel": "My teenage son is moody these days."
+    },
+    "hangry": {
+      "bedeutung": "Irritable because you are hungry; informal, from hungry and angry.",
+      "beispiel": "Give him a sandwich, he's hangry."
+    },
+    "annoyed": {
+      "bedeutung": "A little angry about something that bothers you.",
+      "beispiel": "I was annoyed that he was late again."
+    },
+    "irritated": {
+      "bedeutung": "Annoyed by something that keeps disturbing you.",
+      "beispiel": "She was irritated by his constant humming."
+    },
+    "ticked off": {
+      "bedeutung": "Angry; informal, mostly American.",
+      "beispiel": "She was ticked off that I hadn't called."
+    },
+    "put out": {
+      "bedeutung": "Slightly offended or annoyed because of an inconvenience.",
+      "beispiel": "He seemed put out that we hadn't invited him."
+    },
+    "ruffled": {
+      "bedeutung": "Briefly thrown out of your calm.",
+      "beispiel": "He soon smoothed things over with the ruffled guests."
+    },
+    "irked": {
+      "bedeutung": "Mildly but persistently annoyed.",
+      "beispiel": "She was irked by his patronizing tone."
+    },
+    "peeved": {
+      "bedeutung": "Annoyed in a slightly offended way; informal.",
+      "beispiel": "He was peeved at not being asked."
+    },
+    "miffed": {
+      "bedeutung": "A bit offended; informal.",
+      "beispiel": "She was miffed that no one had noticed her haircut."
+    },
+    "vexed": {
+      "bedeutung": "Annoyed and worried at once; slightly old-fashioned.",
+      "beispiel": "He was vexed by the endless delays."
+    },
+    "riled": {
+      "bedeutung": "Provoked until you get angry.",
+      "beispiel": "Don't get riled, he's only teasing."
+    },
+    "bugged": {
+      "bedeutung": "Bothered by something that won't leave you alone; informal.",
+      "beispiel": "I'm bugged by that noise in the engine."
+    },
+    "aggravated": {
+      "bedeutung": "More and more annoyed; informal in this sense, mostly American.",
+      "beispiel": "I get so aggravated in rush-hour traffic."
+    },
+    "displeased": {
+      "bedeutung": "Not at all satisfied with something; formal.",
+      "beispiel": "The queen was displeased."
+    },
+    "cross": {
+      "bedeutung": "Rather angry; mostly British and often used with children.",
+      "beispiel": "Mum will be cross if we're late."
+    },
+    "mad": {
+      "bedeutung": "Angry; the everyday American word.",
+      "beispiel": "Are you still mad at me?"
+    },
+    "sore": {
+      "bedeutung": "Offended and resentful, often after losing; informal, mostly American.",
+      "beispiel": "He's still sore about losing the bet."
+    },
+    "steamed": {
+      "bedeutung": "Very angry; informal, mostly American.",
+      "beispiel": "She was really steamed about the parking ticket."
+    },
+    "exasperated": {
+      "bedeutung": "Annoyed to the end of your patience, because something keeps going wrong.",
+      "beispiel": "With an exasperated sigh, she started again."
+    },
+    "fed up": {
+      "bedeutung": "You have had enough of something and won't take it any longer.",
+      "beispiel": "I'm fed up with your excuses."
+    },
+    "impatient": {
+      "bedeutung": "Unable or unwilling to wait.",
+      "beispiel": "The impatient driver honked his horn."
+    },
+    "frustrated": {
+      "bedeutung": "Annoyed and discouraged because you aren't getting anywhere.",
+      "beispiel": "He was frustrated by the slow progress."
+    },
+    "thwarted": {
+      "bedeutung": "Your plan has been blocked by someone or something.",
+      "beispiel": "Thwarted by the weather, the climbers turned back."
+    },
+    "held back": {
+      "bedeutung": "Kept from doing what you could or want to do.",
+      "beispiel": "She felt held back by her lack of training."
+    },
+    "stymied": {
+      "bedeutung": "Stuck because an obstacle blocks every attempt.",
+      "beispiel": "The investigation was stymied by a lack of evidence."
+    },
+    "blocked": {
+      "bedeutung": "Unable to get further, on the outside or inside.",
+      "beispiel": "I've felt blocked for weeks and can't write a line."
+    },
+    "restricted": {
+      "bedeutung": "Limited in what you are allowed or able to do.",
+      "beispiel": "He felt restricted by the strict dress code."
+    },
+    "constrained": {
+      "bedeutung": "Forced into narrow limits by rules or circumstances.",
+      "beispiel": "The architects felt constrained by the small budget."
+    },
+    "patronized": {
+      "bedeutung": "Treated as if you were less intelligent or experienced.",
+      "beispiel": "She felt patronized when he explained her own job to her."
+    },
+    "oppressed": {
+      "bedeutung": "Kept down by force or injustice.",
+      "beispiel": "The oppressed people rose up against the king."
+    },
+    "provoked": {
+      "bedeutung": "Deliberately stirred up by someone.",
+      "beispiel": "The dog only bites when provoked."
+    },
+    "indignant": {
+      "bedeutung": "Angry because something seems unjust or improper.",
+      "beispiel": "He was indignant at being treated like a thief."
+    },
+    "outraged": {
+      "bedeutung": "Extremely angry and shocked at a serious wrong.",
+      "beispiel": "Parents were outraged by the school's decision."
+    },
+    "affronted": {
+      "bedeutung": "Hurt in your pride by an open lack of respect; formal.",
+      "beispiel": "He looked affronted when she asked for his ID."
+    },
+    "aggrieved": {
+      "bedeutung": "Feeling that you have been treated unfairly; formal.",
+      "beispiel": "The aggrieved tenants wrote to the landlord."
+    },
+    "scandalized": {
+      "bedeutung": "Shocked by behavior you find immoral.",
+      "beispiel": "The village was scandalized by their affair."
+    },
+    "accusatory": {
+      "bedeutung": "Showing that you think someone is to blame.",
+      "beispiel": "She pointed an accusatory finger at him."
+    },
+    "disapproving": {
+      "bedeutung": "Showing that you don't think something is right.",
+      "beispiel": "He felt the disapproving glances of the neighbors."
+    },
+    "rebellious": {
+      "bedeutung": "Refusing to follow rules and authorities.",
+      "beispiel": "She dyed her hair green in a rebellious mood."
+    },
+    "up in arms": {
+      "bedeutung": "Angrily protesting together against something.",
+      "beispiel": "The whole town is up in arms about the new highway."
+    },
+    "protesting": {
+      "bedeutung": "Openly showing that you don't agree with something.",
+      "beispiel": "Protesting loudly, the boy was carried to bed."
+    },
+    "combative": {
+      "bedeutung": "Eager to fight or argue.",
+      "beispiel": "The senator was in a combative mood."
+    },
+    "bitter": {
+      "bedeutung": "Angry and sad for a long time about something you find unjust.",
+      "beispiel": "He is still bitter about the divorce."
+    },
+    "resentful": {
+      "bedeutung": "Holding on to anger because you feel unfairly treated.",
+      "beispiel": "She was resentful of her sister's success."
+    },
+    "unyielding": {
+      "bedeutung": "Refusing to give way, however much others push.",
+      "beispiel": "Both sides remained unyielding."
+    },
+    "embittered": {
+      "bedeutung": "Hardened by many disappointments.",
+      "beispiel": "He died a lonely and embittered man."
+    },
+    "unforgiving": {
+      "bedeutung": "Not willing to pardon someone's mistake.",
+      "beispiel": "Her father was strict and unforgiving."
+    },
+    "vindictive": {
+      "bedeutung": "Wanting to hurt someone in return for something they did.",
+      "beispiel": "He turned vindictive after she left him."
+    },
+    "vengeful": {
+      "bedeutung": "Driven by the wish for revenge.",
+      "beispiel": "A vengeful ex-employee deleted the files."
+    },
+    "spiteful": {
+      "bedeutung": "Wanting to hurt or annoy others in small, mean ways.",
+      "beispiel": "It was spiteful to tell everyone her secret."
+    },
+    "hostile": {
+      "bedeutung": "Openly unfriendly, as toward an enemy.",
+      "beispiel": "The crowd grew hostile."
+    },
+    "hateful": {
+      "bedeutung": "Full of hate; also said of something that deserves it.",
+      "beispiel": "He received hundreds of hateful messages."
+    },
+    "hate-filled": {
+      "bedeutung": "Completely driven by hate.",
+      "beispiel": "The police are investigating the hate-filled letters."
+    },
+    "malicious": {
+      "bedeutung": "Meaning to cause harm.",
+      "beispiel": "Someone is spreading malicious rumors about her."
+    },
+    "venomous": {
+      "bedeutung": "Full of poisonous hate, especially in words or looks.",
+      "beispiel": "She shot him a venomous look."
+    },
+    "malevolent": {
+      "bedeutung": "Wishing others evil; literary.",
+      "beispiel": "A malevolent smile crossed the villain's face."
+    },
+    "aggressive": {
+      "bedeutung": "Ready to attack, in words or in actions.",
+      "beispiel": "He gets aggressive when he drinks."
+    },
+    "contentious": {
+      "bedeutung": "Fond of arguing; also: likely to cause disagreement.",
+      "beispiel": "The contentious brothers fought over every detail."
+    },
+    "belligerent": {
+      "bedeutung": "Hostile and eager for a fight.",
+      "beispiel": "A belligerent drunk was thrown out of the bar."
+    },
+    "antagonistic": {
+      "bedeutung": "Actively opposed to someone.",
+      "beispiel": "The two departments are openly antagonistic."
+    },
+    "confrontational": {
+      "bedeutung": "Seeking open conflict instead of avoiding it.",
+      "beispiel": "His confrontational style makes many enemies."
+    },
+    "argumentative": {
+      "bedeutung": "Inclined to contradict and quarrel.",
+      "beispiel": "He becomes argumentative when he's tired."
+    },
+    "scornful": {
+      "bedeutung": "Full of contempt that you don't hide.",
+      "beispiel": "She gave a scornful laugh."
+    },
+    "contemptuous": {
+      "bedeutung": "Showing that you think someone deserves no respect at all.",
+      "beispiel": "He was contemptuous of anyone without a degree."
+    },
+    "disdainful": {
+      "bedeutung": "Looking down on something as beneath you.",
+      "beispiel": "With a disdainful glance, she pushed the plate away."
+    },
+    "dismissive": {
+      "bedeutung": "Treating something as not worth your attention.",
+      "beispiel": "The boss was dismissive of all our ideas."
+    },
+    "condescending": {
+      "bedeutung": "Behaving as if you were better or smarter than others.",
+      "beispiel": "I can't stand his condescending tone."
+    },
+    "patronizing": {
+      "bedeutung": "Seemingly kind, but treating others as if they were children.",
+      "beispiel": "It was patronizing to pat her on the head."
+    },
+    "haughty": {
+      "bedeutung": "Proud and cold toward others.",
+      "beispiel": "The haughty countess ignored the servants."
+    },
+    "smug": {
+      "bedeutung": "Far too pleased with yourself.",
+      "beispiel": "He leaned back with a smug grin."
+    },
+    "sneering": {
+      "bedeutung": "Showing contempt with a mocking face or tone.",
+      "beispiel": "The sneering critic tore the play apart."
+    },
+    "arrogant": {
+      "bedeutung": "Convinced that you are better than others.",
+      "beispiel": "He was too arrogant to ask for help."
+    },
+    "mocking": {
+      "bedeutung": "Making fun of someone in an unkind way.",
+      "beispiel": "She heard mocking laughter behind her."
+    },
+    "smirking": {
+      "bedeutung": "Smiling in a self-satisfied, sly way.",
+      "beispiel": "The smirking boys clearly knew something."
+    },
+    "taunting": {
+      "bedeutung": "Trying to hurt or provoke someone with mean remarks.",
+      "beispiel": "The taunting chants went on all through the game."
+    },
+    "sarcastic": {
+      "bedeutung": "Saying the opposite of what you mean in order to mock or hurt.",
+      "beispiel": "His sarcastic thank you was hard to miss."
+    },
+    "sardonic": {
+      "bedeutung": "Bitterly mocking, often with a cold smile.",
+      "beispiel": "He told the story with sardonic humor."
+    },
+    "cynical": {
+      "bedeutung": "Believing that people act only out of selfishness.",
+      "beispiel": "Years in the industry have made her cynical."
+    },
+    "derisive": {
+      "bedeutung": "Expressing that you find something laughable and worthless.",
+      "beispiel": "His proposal was met with derisive laughter."
+    },
+    "gloating": {
+      "bedeutung": "Openly enjoying your own success or someone else's bad luck.",
+      "beispiel": "The gloating winner waved the check in our faces."
+    },
+    "snide": {
+      "bedeutung": "Indirectly nasty, in side remarks.",
+      "beispiel": "She made a snide comment about his shoes."
+    },
+    "scoffing": {
+      "bedeutung": "Laughing something off as nonsense.",
+      "beispiel": "He ignored the scoffing remarks of the experts."
+    },
+    "wry": {
+      "bedeutung": "Dryly amused, often about something that isn't really funny.",
+      "beispiel": "With a wry smile, he held up the broken umbrella."
+    },
+    "disgusted": {
+      "bedeutung": "Strongly repelled, physically or morally.",
+      "beispiel": "She was disgusted by the dirty bathroom."
+    },
+    "revolted": {
+      "bedeutung": "Filled with violent disgust.",
+      "beispiel": "We were revolted by the cruelty in the video."
+    },
+    "put off": {
+      "bedeutung": "Something has spoiled your interest or appetite.",
+      "beispiel": "I was put off by the smell."
+    },
+    "repulsed": {
+      "bedeutung": "So disgusted that you want to get away.",
+      "beispiel": "He was repulsed by the rotting meat."
+    },
+    "repelled": {
+      "bedeutung": "Pushed away inside by something unpleasant.",
+      "beispiel": "She felt both attracted and repelled by him."
+    },
+    "sickened": {
+      "bedeutung": "So disgusted or horrified that it almost makes you ill.",
+      "beispiel": "We were sickened by the violence."
+    },
+    "nauseated": {
+      "bedeutung": "Sick to your stomach, also from moral disgust.",
+      "beispiel": "He was nauseated by the sight of blood."
+    },
+    "grossed out": {
+      "bedeutung": "Disgusted; informal.",
+      "beispiel": "I was grossed out by the hair in my soup."
+    },
+    "envious": {
+      "bedeutung": "Wanting what someone else has.",
+      "beispiel": "He was envious of his friend's new house."
+    },
+    "covetous": {
+      "bedeutung": "Longing strongly for something that belongs to others; literary.",
+      "beispiel": "She cast covetous glances at the necklace."
+    },
+    "greedy": {
+      "bedeutung": "Always wanting more than you need.",
+      "beispiel": "Don't be greedy, leave some cake for the others."
+    },
+    "grasping": {
+      "bedeutung": "Greedy for money and advantage; critical.",
+      "beispiel": "The grasping landlord raised the rent again."
+    },
+    "green-eyed": {
+      "bedeutung": "Jealous or envious, after Shakespeare's green-eyed monster.",
+      "beispiel": "The green-eyed monster ruined their friendship."
+    },
+    "jealous": {
+      "bedeutung": "Afraid of losing someone to another person; often also simply envious.",
+      "beispiel": "He gets jealous when she talks to other men."
+    },
+    "needy": {
+      "bedeutung": "Requiring constant attention and reassurance; critical.",
+      "beispiel": "She didn't want to seem needy, so she didn't call."
+    },
+    "possessive": {
+      "bedeutung": "Wanting someone all to yourself.",
+      "beispiel": "Her possessive boyfriend checked her phone."
+    },
+    "clingy": {
+      "bedeutung": "Unable to let someone go or give them space; informal.",
+      "beispiel": "The toddler is clingy when he's ill."
+    },
+    "defiant": {
+      "bedeutung": "Openly refusing to obey or give in.",
+      "beispiel": "With a defiant look, she crossed her arms."
+    },
+    "sulky": {
+      "bedeutung": "Offended and silent, showing everyone that you are.",
+      "beispiel": "He was sulky because he had lost the game."
+    },
+    "petulant": {
+      "bedeutung": "Childishly irritable because you didn't get your way.",
+      "beispiel": "She stamped her foot like a petulant child."
+    },
+    "huffy": {
+      "bedeutung": "Quickly offended and showing it; informal.",
+      "beispiel": "He got huffy when I corrected him."
+    },
+    "pouty": {
+      "bedeutung": "Pushing out your lips because you are offended.",
+      "beispiel": "The pouty little girl refused to eat."
+    },
+    "reluctant": {
+      "bedeutung": "Not really wanting to do something, and slow to do it.",
+      "beispiel": "He was reluctant to talk about it."
+    },
+    "closed off": {
+      "bedeutung": "Not letting anyone near your thoughts or feelings.",
+      "beispiel": "Since the breakup he has been closed off."
+    },
+    "unwilling": {
+      "bedeutung": "Not prepared to do something.",
+      "beispiel": "She was unwilling to compromise."
+    },
+    "averse": {
+      "bedeutung": "Having a clear dislike of something; often in the phrase not averse to.",
+      "beispiel": "He is not averse to a glass of wine."
+    },
+    "disinclined": {
+      "bedeutung": "Having little desire to do something; formal.",
+      "beispiel": "I felt disinclined to answer."
+    },
+    "grudging": {
+      "bedeutung": "Given or done only against your will.",
+      "beispiel": "She earned his grudging respect."
+    },
+    "resistant": {
+      "bedeutung": "Fighting against something, especially change.",
+      "beispiel": "Many employees were resistant to the new system."
+    },
+    "unfriendly": {
+      "bedeutung": "Cold and not kind to others.",
+      "beispiel": "The receptionist was unfriendly."
+    },
+    "stubborn": {
+      "bedeutung": "Sticking to your view, even when it would be wiser to give in.",
+      "beispiel": "He's too stubborn to admit he's lost."
+    },
+    "obstinate": {
+      "bedeutung": "Unreasonably refusing to change your mind; more formal than stubborn.",
+      "beispiel": "The obstinate child wouldn't put on her shoes."
+    }
+  }
+}
