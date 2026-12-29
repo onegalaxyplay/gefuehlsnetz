@@ -545,8 +545,8 @@
   // Leiste mit Suche und Infotafel (nur auf schmalen Bildschirmen)
   const tafelRahmen = document.getElementById('tafel-rahmen');
   const griff = document.getElementById('leiste-griff');
-  function leisteOeffnen(offen) {
-    if (!klein) return;
+  function leisteOeffnen(auf) {
+    const offen = auf && klein;
     tafelRahmen.classList.toggle('offen', offen);
     griff.setAttribute('aria-expanded', offen ? 'true' : 'false');
     if (offen) tafel.scrollTop = 0;
@@ -1548,7 +1548,9 @@
     document.addEventListener('pointerdown', (ev) => { beruehrung = ev.pointerType === 'touch'; }, true);
     window.addEventListener('resize', () => {
       masseLesen();
-      if (!klein) tafelRahmen.classList.remove('offen');
+      if (!klein) leisteOeffnen(false);
+      // Handy und PC haben verschiedene Schriftgrößen: Wörter neu ausmessen
+      for (const k of knoten.values()) { k.w = k.el.offsetWidth; k.h = k.el.offsetHeight; }
       synchronisieren(); // Handy und PC zeigen unterschiedlich viele Wörter
       // Fächer mit den neuen Maßen neu ausrichten
       for (const e of pfad) winkelVerteilen(e);

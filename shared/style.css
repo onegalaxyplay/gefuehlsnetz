@@ -583,6 +583,7 @@ body {
 
 .hinweis {
   position: fixed;
+  z-index: 30; /* über der aufgezogenen Leiste am Handy */
   left: calc((100% - var(--tafel-breite)) / 2);
   bottom: 28px;
   transform: translate(-50%, 12px);
@@ -682,12 +683,17 @@ body {
 }
 .merk-liste .merk-weg:hover { color: var(--text); }
 
-/* gemerktes Wort im Netz: kleiner Stern links oben, verändert die Größe nicht */
+/* gemerktes Wort im Netz: kleiner Stern links oben, verändert die Größe nicht.
+   Ist es auch festgehalten, ersetzt der Stern den Punkt. */
 .knoten.gemerkt .pille::before {
   content: '★';
   position: absolute;
   top: -8px;
   left: -5px;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
   font-size: 12px;
   line-height: 1;
   color: var(--farbe);
