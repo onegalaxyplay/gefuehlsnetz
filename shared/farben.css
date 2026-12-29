@@ -1,4 +1,6 @@
-/* Farben und Schrift für alle Seiten: das Netz (style.css) und die Wortseiten (wort.css) */
+/* Farben, Schrift und Gemeinsames für alle Seiten: das Netz (style.css) und die Wortseiten (wort.css) */
+
+* { box-sizing: border-box; }
 
 :root {
   --hintergrund: #f6f5f1;
@@ -6,7 +8,6 @@
   --text: #24231f;
   --text-leise: #67645c;
   --rand: #e4e1d9;
-  --tafel-breite: 300px;
 
   /* weitere Töne (im dunklen Modus unten überschrieben) */
   --rand-stark: #c9c5ba;
@@ -28,7 +29,6 @@
   --trauer: #4a7fb5;
   --wut: #cf5540;
 
-  --sanft: cubic-bezier(.22, .8, .26, 1);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   color: var(--text);
 }
@@ -61,4 +61,18 @@
     --trauer: #6ea3d8;
     --wut: #e57560;
   }
+}
+
+/* Balken für die Nähe zweier Wörter */
+.balken {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--balken-hg);
+  overflow: hidden;
+}
+.balken span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--balken);
 }

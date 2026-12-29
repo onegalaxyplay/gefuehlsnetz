@@ -1,4 +1,9 @@
-* { box-sizing: border-box; }
+/* Das Netz mit Infotafel. Farben und Balken: farben.css */
+
+:root {
+  --tafel-breite: 300px;
+  --sanft: cubic-bezier(.22, .8, .26, 1);
+}
 
 html, body {
   margin: 0;
@@ -90,7 +95,7 @@ body {
 }
 .legende-titel { font-weight: 600; color: var(--text); }
 .legende-eintrag { display: inline-flex; align-items: center; gap: 6px; }
-.legende line { stroke-linecap: round; }
+.legende line { stroke-linecap: round; opacity: var(--o); }
 
 .zuruecksetzen {
   position: absolute;
@@ -202,6 +207,11 @@ body {
               0 4px 14px rgba(var(--schatten), .10);
   transform: scale(1.04);
 }
+/* sichtbarer Fokus für Tastatur */
+.knoten:focus-visible .pille {
+  outline: 2px solid var(--farbe);
+  outline-offset: 3px;
+}
 .knoten.verwandt .pille {
   border-color: color-mix(in srgb, var(--farbe) 40%, var(--rand));
   background: color-mix(in srgb, var(--farbe) 5%, var(--flaeche));
@@ -244,7 +254,8 @@ body {
   opacity: 0;
   transform: scale(.55);
 }
-.knoten.geht { pointer-events: none; }
+.knoten.geht,
+.knoten.fliegt { pointer-events: none; }
 
 /* Verwandtschaftswert am verwandten Wort */
 .wert-marke {
@@ -468,7 +479,6 @@ body {
   background: color-mix(in srgb, var(--farbe) 16%, var(--flaeche));
 }
 .tafel-knopf.leise {
-  margin-top: 0;
   padding: 4px 11px;
   font-size: 12px;
   font-weight: 500;
@@ -554,18 +564,6 @@ body {
 .verwandte-liste li[data-wort]:hover {
   background: color-mix(in srgb, var(--farbe) 9%, var(--flaeche));
   color: var(--text);
-}
-.balken {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--balken-hg);
-  overflow: hidden;
-}
-.balken span {
-  display: block;
-  height: 100%;
-  border-radius: 2px;
-  background: var(--balken);
 }
 .verwandte-liste li.ausgeblendet .balken span { background: var(--balken-blass); }
 .zahl {
@@ -677,13 +675,12 @@ body {
 }
 .merk-wort { padding: 4px 4px 5px 11px; }
 .merk-wort:hover { text-decoration: underline; text-underline-offset: 3px; }
-.merk-weg {
+.merk-liste .merk-weg {
   padding: 2px 9px 3px 5px;
-  color: var(--text-leise) !important;
-  font-size: 15px !important;
-  line-height: 1;
+  color: var(--text-leise);
+  font-size: 15px;
 }
-.merk-weg:hover { color: var(--text) !important; }
+.merk-liste .merk-weg:hover { color: var(--text); }
 
 /* gemerktes Wort im Netz: kleiner Stern links oben, verändert die Größe nicht */
 .knoten.gemerkt .pille::before {
@@ -697,10 +694,69 @@ body {
   text-shadow: 0 0 2px var(--flaeche), 0 0 2px var(--flaeche);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pille, .linie, .wert-marke { transition-duration: .01s !important; }
+/* ---------- Tastatur-Hilfe ---------- */
+.tasten-hilfe { font-size: 12.5px; line-height: 2; color: var(--text-leise); }
+.tasten-hilfe kbd {
+  font-family: inherit;
+  display: inline-block;
+  min-width: 20px;
+  margin: 0 2px;
+  padding: 0 5px;
+  border: 1px solid var(--rand);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--flaeche);
+  font-size: 11.5px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--text);
 }
-.knoten.fliegt { pointer-events: none; }
+
+/* ---------- Erklärung und Beispielsatz ---------- */
+.tafel-erklaerung {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid color-mix(in srgb, var(--farbe) 70%, var(--rand));
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--farbe) 6%, var(--flaeche));
+}
+.tafel-bedeutung { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+.tafel-beispiel {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--text-leise);
+}
+.tafel-beispiel em { font-style: italic; font-weight: 600; color: var(--text); }
+
+/* Hilfe-Hinweis bei Wörtern, die auf eine Krise deuten können */
+.tafel-hilfe {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--rand);
+  border-radius: 10px;
+  background: var(--flaeche);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.tafel-hilfe p { margin: 0; }
+.tafel-hilfe .tafel-hilfe-wege { margin-top: 6px; font-weight: 600; }
+.tafel-hilfe a { color: var(--text); text-underline-offset: 3px; }
+
+/* ---------- Fußzeile (Copyright) ---------- */
+.fusszeile {
+  flex: none;
+  padding: 10px 26px 12px;
+  border-top: 1px solid var(--rand);
+  font-size: 11.5px;
+  color: var(--text-blass);
+}
+.fusszeile span { white-space: nowrap; }
+.fusszeile .rechte { display: block; margin-top: 2px; }
+/* Dezenter Weg zurück zur Startseite; der Innenabstand vergrößert nur die Trefferfläche */
+.fusszeile a { padding: 8px 4px; margin: 0 -4px; color: inherit; text-decoration-color: var(--rand-stark); text-underline-offset: 3px; }
+.fusszeile a:hover { color: var(--text); text-decoration-color: currentColor; }
 
 /* ---------- Touchscreen ---------- */
 
@@ -805,7 +861,6 @@ body {
   .tafel-kategorie, .tafel-wort { cursor: pointer; }
   .tafel-kategorie { font-size: 11.5px; }
   .tafel-wort { font-size: 24px; margin: 4px 0 2px; }
-  .tafel-knoepfe { align-self: stretch; }
   .tafel-leer h2 { margin-top: 2px; }
 
   .verwandte-liste li[data-wort] { padding: 8px 8px; }
@@ -814,85 +869,13 @@ body {
     left: 50%;
     bottom: calc(var(--leiste) + 12px);
   }
-}
 
-/* ---------- Tastatur-Hilfe ---------- */
-.tasten-hilfe { font-size: 12.5px; line-height: 2; color: var(--text-leise); }
-.tasten-hilfe kbd, .suche-taste {
-  font-family: inherit;
-}
-.tasten-hilfe kbd {
-  display: inline-block;
-  min-width: 20px;
-  margin: 0 2px;
-  padding: 0 5px;
-  border: 1px solid var(--rand);
-  border-bottom-width: 2px;
-  border-radius: 5px;
-  background: var(--flaeche);
-  font-size: 11.5px;
-  line-height: 18px;
-  text-align: center;
-  color: var(--text);
-}
-@media (hover: none) { .tasten-hilfe { display: none; } }
-
-/* sichtbarer Fokus für Tastatur */
-.knoten:focus-visible { outline: none; }
-.knoten:focus-visible .pille {
-  outline: 2px solid var(--farbe);
-  outline-offset: 3px;
-}
-
-@media (max-width: 619px) {
   .merkliste { padding: 12px 16px 16px; max-height: 34%; }
-}
-
-/* ---------- Erklärung und Beispielsatz ---------- */
-.tafel-erklaerung {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-left: 3px solid color-mix(in srgb, var(--farbe) 70%, var(--rand));
-  border-radius: 0 10px 10px 0;
-  background: color-mix(in srgb, var(--farbe) 6%, var(--flaeche));
-}
-.tafel-bedeutung { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
-.tafel-beispiel {
-  margin: 8px 0 0;
-  font-size: 13.5px;
-  line-height: 1.5;
-  font-style: italic;
-  color: var(--text-leise);
-}
-.tafel-beispiel em { font-style: italic; font-weight: 600; color: var(--text); }
-
-/* Hilfe-Hinweis bei Wörtern, die auf eine Krise deuten können */
-.tafel-hilfe {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border: 1px solid var(--rand);
-  border-radius: 10px;
-  background: var(--flaeche);
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-.tafel-hilfe p { margin: 0; }
-.tafel-hilfe-wege { margin-top: 6px !important; font-weight: 600; }
-.tafel-hilfe a { color: var(--text); text-underline-offset: 3px; }
-
-/* ---------- Fußzeile (Copyright) ---------- */
-.fusszeile {
-  flex: none;
-  padding: 10px 26px 12px;
-  border-top: 1px solid var(--rand);
-  font-size: 11.5px;
-  color: var(--text-blass);
-}
-@media (max-width: 619px) {
   .fusszeile { padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); }
 }
-.fusszeile span { white-space: nowrap; }
-.fusszeile .rechte { display: block; margin-top: 2px; }
-/* Dezenter Weg zurück zur Startseite; der Innenabstand vergrößert nur die Trefferfläche */
-.fusszeile a { padding: 8px 4px; margin: 0 -4px; color: inherit; text-decoration-color: var(--rand-stark); text-underline-offset: 3px; }
-.fusszeile a:hover { color: var(--text); text-decoration-color: currentColor; }
+
+/* ---------- Weniger Bewegung (Einstellung des Geräts) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .pille, .linie, .wert-marke { transition-duration: .01s !important; }
+}

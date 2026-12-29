@@ -1,5 +1,5 @@
 /* Gefühlsnetz
- * Daten kommen aus data.js (erzeugt aus emotionen.json).
+ * Daten und Texte kommen aus data.js (von build.py aus languages/<sprache>/ erzeugt).
  * Aufbau: Daten einlesen → Zustand (sichtbare Wörter, aufgeklappter Pfad)
  *         → kleine Kräfte-Simulation für die Anordnung → Zeichnen.
  */
@@ -9,32 +9,16 @@
   // ---------------------------------------------------------------
   // Einstellungen
   // ---------------------------------------------------------------
-  const KONFIG = {
-    // Welche Oberbegriffe gezeigt werden, z. B. ['Freude', 'Angst']. null = alle.
-    oberbegriffe: null,
-    // Tiefste Ebene, die gezeigt wird (1 = nur Oberbegriffe). null = alle Ebenen.
-    maxEbene: null,
-    // So lange (ms) muss die Maus auf einem Wort ruhen, bis es aufklappt.
-    aufklappVerzoegerung: 110,
-    // Würde das Aufklappen einen offenen Zweig schließen (Wechsel zu einem
-    // Geschwisterwort oder zurück nach oben), muss die Maus länger verweilen.
-    // So klappt nichts zu, wenn man auf dem Weg ein anderes Wort nur streift.
-    wechselVerzoegerung: 350,
-  };
-
-  // Zum Ausprobieren ohne Code-Änderung, z. B.:
-  //   index.html?ebenen=3                  → drei Ebenen
-  //   index.html?alle                      → alle Oberbegriffe und Ebenen
-  //   index.html?oberbegriffe=Angst,Wut&ebenen=4
-  const url = new URLSearchParams(location.search);
-  if (url.has('alle')) { KONFIG.oberbegriffe = null; KONFIG.maxEbene = null; }
-  if (url.get('ebenen')) KONFIG.maxEbene = parseInt(url.get('ebenen'), 10) || null;
-  if (url.get('oberbegriffe')) KONFIG.oberbegriffe = url.get('oberbegriffe').split(',').map((x) => x.trim());
+  // So lange (ms) muss die Maus auf einem Wort ruhen, bis es aufklappt.
+  const AUFKLAPP_VERZOEGERUNG = 110;
+  // Würde das Aufklappen einen offenen Zweig schließen (Wechsel zu einem
+  // Geschwisterwort oder zurück nach oben), muss die Maus länger verweilen.
+  // So klappt nichts zu, wenn man auf dem Weg ein anderes Wort nur streift.
+  const WECHSEL_VERZOEGERUNG = 350;
 
   // Sprache: Oberflächentexte und Farben kommen aus languages/<sprache>/sprache.json
   // (vom Build in data.js geschrieben). t('schluessel', { wort }) setzt Werte in {wort} ein.
   const SPRACHE = window.SEITEN_SPRACHE || { texte: {}, farben: {} };
-  const text = (...a) => t(...a); // für Stellen, an denen „t“ schon eine Variable ist
   function t(schluessel, werte = {}) {
     const vorlage = SPRACHE.texte[schluessel];
     if (vorlage == null) { console.warn('Text fehlt:', schluessel); return schluessel; }
@@ -42,7 +26,8 @@
   }
   // Farbe je Oberbegriff, z. B. { "Freude": "freude" } → var(--freude)
   const FARBEN = Object.fromEntries(
-    Object.entries(SPRACHE.farben || {}).map(([name, v]) => [name, `var(--${v})`]));
+    Object.entries(SPRACHE.farben).map(([name, v]) => [name, `var(--${v})`]));
+  const ERKLAERUNGEN = window.EMOTIONEN_ERKLAERUNGEN || {};
   const ERSATZFARBEN = ['#4f9a7a', '#b0679c', '#8a8a3a', '#3f8f9d'];
 
   // Abstände der Kinder zum Elternwort je Ebene des Kindes (in px, zusätzlich
@@ -59,16 +44,13 @@
   function datenEinlesen(daten) {
     let ersatz = 0;
     for (const emo of daten.emotionen) {
-      if (KONFIG.oberbegriffe && !KONFIG.oberbegriffe.includes(emo.oberbegriff)) continue;
       const farbe = FARBEN[emo.oberbegriff] || ERSATZFARBEN[ersatz++ % ERSATZFARBEN.length];
 
       const einlesen = (k, eltern) => {
-        const ebene = eltern ? eltern.ebene + 1 : 1;
-        if (KONFIG.maxEbene && ebene > KONFIG.maxEbene) return null;
         if (woerter.has(k.wort)) return null; // doppelte Wörter ignorieren
         const e = {
           wort: k.wort,
-          ebene,
+          ebene: eltern ? eltern.ebene + 1 : 1,
           oberbegriff: emo.oberbegriff,
           farbe,
           eltern,
@@ -105,7 +87,7 @@
   }
 
   // Zahlen im Format der Sprache: 0,8 (de) bzw. 0.8 (en)
-  const zahl = (w) => w.toLocaleString(SPRACHE.sprache || 'de', { maximumFractionDigits: 2 });
+  const zahl = (w) => w.toLocaleString(SPRACHE.sprache, { maximumFractionDigits: 2 });
 
   // Linienstil aus dem Verwandtschaftswert: eng = kräftig grau und deckend,
   // lose = hellgrau und halbtransparent
@@ -113,14 +95,12 @@
   // gespreizt, damit gerade dort die Unterschiede gut zu sehen sind.
   // Dunkler Modus: enge Verwandte hell statt dunkel
   const dunkelAbfrage = window.matchMedia('(prefers-color-scheme: dark)');
-  function linienStil(w) {
-    const t = Math.min(1, Math.max(0, (w - 0.3) / 0.6));
-    const hell = dunkelAbfrage.matches ? 30 + t * 52 : 78 - t * 56;
-    return {
-      farbe: `hsl(40, 4%, ${Math.round(hell)}%)`,
-      breite: (0.9 + t * t * 2.4).toFixed(2),
-      deckkraft: (0.45 + t * 0.55).toFixed(2),
-    };
+  function linieFaerben(el, w) {
+    const enge = Math.min(1, Math.max(0, (w - 0.3) / 0.6));
+    const hell = dunkelAbfrage.matches ? 30 + enge * 52 : 78 - enge * 56;
+    el.style.stroke = `hsl(40, 4%, ${Math.round(hell)}%)`;
+    el.style.strokeWidth = (0.9 + enge * enge * 2.4).toFixed(2);
+    el.style.setProperty('--o', (0.45 + enge * 0.55).toFixed(2));
   }
 
   // ---------------------------------------------------------------
@@ -175,12 +155,13 @@
   const knoten = new Map(); // wort → Knoten (auch solche, die gerade ausblenden)
   const linien = new Map(); // "a|b" → Linie
   let pfad = []; // aufgeklappte Wörter, vom Oberbegriff bis zum zuletzt gewählten
+  const pfadEnde = () => pfad[pfad.length - 1];
   let hover = null; // Eintrag unter der Maus
   let gehalten = null; // per Klick festgehaltenes Wort
   // Worauf sich Hervorhebung, Querlinien und Werte beziehen: das Wort unter der
   // Maus, sonst das festgehaltene.
   const fokus = () => hover || gehalten;
-  let tafelWort = null; // Eintrag in der Infotafel
+  let tafelWort = null; // Eintrag in der Infotafel (null = Anleitung)
   let aufklappTimer = 0;
   let verlassenTimer = 0;
 
@@ -313,6 +294,9 @@
     k.fliegt = 32;
   }
 
+  // Wörter im Pfad, die Unterbegriffe zeigen (das letzte Wort hat oft keine mehr)
+  const offeneZweige = () => pfad.filter((p) => p.kinder.length);
+
   // Welche Wörter sollen gerade zu sehen sein?
   function sollSichtbar() {
     const s = new Set(wurzeln);
@@ -320,9 +304,7 @@
       // Handy: nur der Pfad, die Unterbegriffe des tiefsten Wortes und, wenn noch
       // Platz ist, dessen Geschwister. Sonst passt ein großer Zweig nicht aufs Bild.
       for (const p of pfad) s.add(p);
-      const mitKindern = pfad.filter((p) => p.kinder.length);
-      const tief = mitKindern[mitKindern.length - 1];
-      const davor = mitKindern[mitKindern.length - 2];
+      const [tief, davor] = offeneZweige().reverse();
       for (const c of tief.kinder) s.add(c);
       if (davor && tief.kinder.length + davor.kinder.length <= 20) {
         for (const c of davor.kinder) s.add(c);
@@ -363,8 +345,19 @@
     for (const p of neuGruppen) winkelVerteilen(p);
 
     zustandAktualisieren();
-    if (tafelWort) tafelZeigen(tafelWort);
+    tafelZeigen();
     anstossen(1);
+  }
+
+  // Bleibt der Pfad gleich, ändern sich nur Hervorhebung und Tafel, das Netz ruht weiter
+  function pfadOeffnen(neu) {
+    if (neu !== pfad) {
+      pfad = neu;
+      synchronisieren();
+    } else {
+      tafelZeigen();
+      zustandAktualisieren();
+    }
   }
 
   // Die Kinder eines Wortes fächern sich auf der vom Elternwort abgewandten Seite auf.
@@ -469,7 +462,6 @@
     k.fest = !!e.eltern;
     k.festRest = 45;
     k.vx = k.vy = 0;
-    tafelWort = e;
     tafelZeigen(e);
     zustandAktualisieren();
 
@@ -480,15 +472,14 @@
       clearTimeout(aufklappTimer);
       return;
     }
-    const gleich = neu.length === pfad.length && neu.every((x, i) => x === pfad[i]);
     // Geht es nur tiefer (der bisherige Pfad bleibt erhalten), klappt es schnell auf.
     const nurTiefer = pfad.every((x, i) => neu[i] === x);
     const warten = !nurTiefer
-      ? KONFIG.wechselVerzoegerung
-      : KONFIG.aufklappVerzoegerung * (e.eltern ? 1 : 2);
+      ? WECHSEL_VERZOEGERUNG
+      : AUFKLAPP_VERZOEGERUNG * (e.eltern ? 1 : 2);
 
     clearTimeout(aufklappTimer);
-    if (gleich) return;
+    if (e === pfadEnde()) return;
     aufklappTimer = setTimeout(() => {
       if (hover !== e) return;
       pfad = neu;
@@ -509,7 +500,6 @@
         zustandAktualisieren();
         // Infotafel kehrt zum festgehaltenen Wort zurück
         if (gehalten && tafelWort !== gehalten) {
-          tafelWort = gehalten;
           tafelZeigen(gehalten);
         }
       }
@@ -531,16 +521,11 @@
       zeigeHinweis(t('hinweis_geloest', { wort: e.wort }));
     } else {
       gehalten = e;
-      // Liegt das Wort schon im offenen Pfad, bleibt auch das Tiefere offen
-      if (!pfad.includes(e)) {
-        pfad = kette(e);
-        synchronisieren();
-      }
       zeigeHinweis(t('hinweis_festgehalten', { wort: e.wort }));
     }
     tafelWort = e;
-    tafelZeigen(e);
-    zustandAktualisieren();
+    // Liegt das Wort schon im offenen Pfad, bleibt auch das Tiefere offen
+    pfadOeffnen(pfad.includes(e) ? pfad : kette(e));
   }
 
   // Antippen (Touchscreen): Das Wort wird gewählt und klappt auf. Tippt man ein
@@ -553,15 +538,8 @@
       leisteOeffnen(true);
       return;
     }
-    gehalten = e;
-    const neu = kette(e);
-    if (neu.length !== pfad.length || neu.some((x, i) => x !== pfad[i])) {
-      pfad = neu;
-      synchronisieren();
-    }
-    tafelWort = e;
-    tafelZeigen(e);
-    zustandAktualisieren();
+    gehalten = tafelWort = e;
+    pfadOeffnen(e === pfadEnde() ? pfad : kette(e));
   }
 
   // Leiste mit Suche und Infotafel (nur auf schmalen Bildschirmen)
@@ -573,6 +551,7 @@
     griff.setAttribute('aria-expanded', offen ? 'true' : 'false');
     if (offen) tafel.scrollTop = 0;
   }
+  const leisteUmschalten = () => leisteOeffnen(!tafelRahmen.classList.contains('offen'));
 
   // Sprung zu einem Wort (aus der Suche oder der Infotafel): Der Weg dorthin
   // klappt auf, das Wort wird festgehalten und leuchtet kurz auf.
@@ -581,12 +560,9 @@
     clearTimeout(aufklappTimer);
     clearTimeout(verlassenTimer);
     hover = null;
-    gehalten = e;
+    gehalten = tafelWort = e;
     pfad = kette(e);
     synchronisieren();
-    tafelWort = e;
-    tafelZeigen(e);
-    zustandAktualisieren();
     const k = knoten.get(e.wort);
     if (k) {
       k.el.classList.remove('gefunden');
@@ -628,10 +604,10 @@
     if (!roh) return { e: null, roh: '' };
     let w;
     try { w = decodeURIComponent(roh); } catch (_) { w = roh; }
-    const klein = w.trim().toLowerCase();
+    const kleinWort = w.trim().toLowerCase();
     // auch Oberbegriffe („#Freude“) und andere Großschreibung zulassen
-    const e = woerter.get(w) || woerter.get(klein) ||
-      wurzeln.find((r) => r.oberbegriff.toLowerCase() === klein) || aehnlichesWort(w);
+    const e = woerter.get(w) || woerter.get(kleinWort) ||
+      wurzeln.find((r) => r.oberbegriff.toLowerCase() === kleinWort) || aehnlichesWort(w);
     return { e, roh: w };
   }
 
@@ -673,7 +649,7 @@
   const zuletztGezogen = [];
   function zufallswort() {
     const auswahl = [...woerter.values()].filter((e) => e.ebene > 1 && e !== tafelWort &&
-      !zuletztGezogen.includes(e) && !(window.EMOTIONEN_ERKLAERUNGEN || {})[e.wort]?.hilfe);
+      !zuletztGezogen.includes(e) && !ERKLAERUNGEN[e.wort]?.hilfe);
     const e = auswahl[Math.floor(Math.random() * auswahl.length)];
     if (!e) return;
     zuletztGezogen.push(e);
@@ -684,19 +660,16 @@
   function zuruecksetzen() {
     clearTimeout(aufklappTimer);
     leisteOeffnen(false);
-    gehalten = null;
-    hover = null;
-    tafelWort = null;
+    gehalten = hover = tafelWort = null;
     pfad = [];
     for (const k of knoten.values()) k.fest = false;
-    tafelZeigen(null);
     synchronisieren();
   }
 
   let hinweisTimer = 0;
   // Kurze Meldung unten; optional mit Knopf (z. B. „Rückgängig“)
-  function zeigeHinweis(text, knopfText, aktion) {
-    hinweis.textContent = text;
+  function zeigeHinweis(meldung, knopfText, aktion) {
+    hinweis.textContent = meldung;
     if (knopfText) {
       const b = document.createElement('button');
       b.type = 'button';
@@ -714,14 +687,14 @@
   function kopieren(wort, meldung = t('wort_kopiert', { wort })) {
     const fertig = () => zeigeHinweis(meldung);
     const ersatz = () => {
-      const t = document.createElement('textarea');
-      t.value = wort;
-      t.style.position = 'fixed';
-      t.style.opacity = '0';
-      document.body.appendChild(t);
-      t.select();
+      const feld = document.createElement('textarea');
+      feld.value = wort;
+      feld.style.position = 'fixed';
+      feld.style.opacity = '0';
+      document.body.appendChild(feld);
+      feld.select();
       try { document.execCommand('copy'); fertig(); } catch (_) { /* nichts */ }
-      t.remove();
+      feld.remove();
     };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(wort).then(fertig, ersatz);
@@ -780,11 +753,8 @@
       if (!l) {
         // Baumlinien gerade, Querverbindungen leicht gebogen (laufen so nicht durch Wörter)
         const el = document.createElementNS(SVGNS, d.quer ? 'path' : 'line');
-        const stil = linienStil(wert(d.a, d.b));
         el.setAttribute('class', d.quer ? 'linie quer' : 'linie');
-        el.style.stroke = stil.farbe;
-        el.style.strokeWidth = stil.breite;
-        el.style.setProperty('--o', stil.deckkraft);
+        linieFaerben(el, wert(d.a, d.b));
         svg.appendChild(el);
         l = { ...d, el, geht: false, gehtSeit: 0 };
         linien.set(schluessel, l);
@@ -852,11 +822,8 @@
       verschiebung.y *= 0.9;
       return;
     }
-    let gruppe = null;
     // auch der Kreis um einen aufgeklappten Oberbegriff zählt als Gruppe
-    for (let i = pfad.length - 1; i >= 0; i--) {
-      if (pfad[i].kinder.length) { gruppe = pfad[i]; break; }
-    }
+    const gruppe = offeneZweige().pop();
     if (!gruppe || !knoten.has(gruppe.wort)) {
       // nichts aufgeklappt: zurück in die Ausgangslage, bis sie erreicht ist
       verschiebung.x *= 0.92;
@@ -920,9 +887,8 @@
   // Handy: das tiefste aufgeklappte Wort unterhalb der Oberbegriffe und seine Vorfahren
   function handyFokus() {
     if (!klein) return null;
-    const mitKindern = pfad.filter((p) => p.kinder.length);
-    const tief = mitKindern[mitKindern.length - 1];
-    if (!tief || !tief.eltern) return null;
+    const tief = offeneZweige().pop();
+    if (!tief?.eltern) return null;
     const k = knoten.get(tief.wort);
     if (!k || k.geht) return null;
     return { k, vorfahren: new Set(kette(tief).slice(0, -1)) };
@@ -1122,8 +1088,11 @@
   // ---------------------------------------------------------------
   // Infotafel
   // ---------------------------------------------------------------
-  function tafelZeigen(e) {
+  // Ohne Angabe wird das gezeigte Wort neu aufgebaut
+  function tafelZeigen(e = tafelWort) {
+    tafelWort = e;
     if (!e) {
+      if (tafel.querySelector('.tafel-leer')) return; // Anleitung steht schon da
       tafel.innerHTML = `
         <div class="tafel-leer">
           <h2>${t('hilfe_titel')}</h2>
@@ -1155,8 +1124,8 @@
       ? t(e.kinder.length === 1 ? 'genauer_eins' : 'genauer_viele', { n: e.kinder.length })
       : t('genauer_keine');
 
-    const istGehalten = gehalten === e;
-    const status = touchGeraet ? '' : istGehalten
+    const gemerkt = merkliste.includes(e.wort);
+    const status = touchGeraet ? '' : gehalten === e
       ? `<div class="tafel-status gehalten">
            <span>${t('status_festgehalten')}</span>
            <button type="button" class="tafel-knopf leise" data-aktion="loesen">${t('knopf_loesen')}</button>
@@ -1174,8 +1143,8 @@
       <div class="tafel-knoepfe">
         <button type="button" class="tafel-knopf" data-aktion="kopieren">${t('knopf_kopieren')}</button>
         <button type="button" class="tafel-knopf" data-aktion="teilen">${t('knopf_teilen')}</button>
-        <button type="button" class="tafel-knopf merken${merkliste.includes(e.wort) ? ' an' : ''}" data-aktion="merken"
-                aria-pressed="${merkliste.includes(e.wort)}">${merkliste.includes(e.wort) ? t('knopf_gemerkt') : t('knopf_merken')}</button>
+        <button type="button" class="tafel-knopf merken${gemerkt ? ' an' : ''}" data-aktion="merken"
+                aria-pressed="${gemerkt}">${t(gemerkt ? 'knopf_gemerkt' : 'knopf_merken')}</button>
       </div>
       <div class="tafel-abschnitt">${t('verwandte_titel', { n: verwandte.length })}</div>
       <ul class="verwandte-liste">${zeilen || `<li class="ausgeblendet">${t('verwandte_keine')}</li>`}</ul>
@@ -1185,34 +1154,35 @@
   // ---------------------------------------------------------------
   // Merkliste: Wörter beim Stöbern sammeln, bleibt im Browser gespeichert
   // ---------------------------------------------------------------
-  const MERK_SCHLUESSEL = SPRACHE.speicher_schluessel || 'gefuehlsnetz-merkliste';
+  const MERK_SCHLUESSEL = SPRACHE.speicher_schluessel;
+  function merklisteLesen(roh) {
+    try {
+      const liste = JSON.parse(roh || '[]');
+      return Array.isArray(liste) ? liste.filter((w) => typeof w === 'string') : [];
+    } catch (_) { return []; } // kaputter Eintrag: leer anfangen
+  }
   let merkliste = [];
-  try {
-    const roh = JSON.parse(localStorage.getItem(MERK_SCHLUESSEL) || '[]');
-    if (Array.isArray(roh)) merkliste = roh.filter((w) => typeof w === 'string');
-  } catch (_) { /* kaputter Eintrag: leer anfangen */ }
+  try { merkliste = merklisteLesen(localStorage.getItem(MERK_SCHLUESSEL)); } catch (_) { /* Speicher gesperrt */ }
   const merkRahmen = document.getElementById('merkliste');
 
-  function merklisteSpeichern() {
+  function merklisteSetzen(liste) {
+    merkliste = liste;
     try { localStorage.setItem(MERK_SCHLUESSEL, JSON.stringify(merkliste)); } catch (_) { /* privat-Modus */ }
+    merklisteZeigen();
+    tafelZeigen();
   }
 
   function merkenUmschalten(e) {
-    const i = merkliste.indexOf(e.wort);
-    if (i >= 0) merkliste.splice(i, 1); else merkliste.push(e.wort);
-    merklisteSpeichern();
-    merklisteZeigen();
-    if (tafelWort) tafelZeigen(tafelWort);
-    zeigeHinweis(t(i >= 0 ? 'merk_entfernt' : 'merk_gemerkt', { wort: e.wort }));
+    const da = merkliste.includes(e.wort);
+    merklisteSetzen(da ? merkliste.filter((w) => w !== e.wort) : [...merkliste, e.wort]);
+    zeigeHinweis(t(da ? 'merk_entfernt' : 'merk_gemerkt', { wort: e.wort }));
   }
 
   function merklisteZeigen() {
     // nur Wörter, die es (noch) gibt
     merkliste = merkliste.filter((w) => woerter.has(w));
     for (const k of knoten.values()) k.el.classList.toggle('gemerkt', merkliste.includes(k.e.wort));
-    if (!merkRahmen) return;
     merkRahmen.hidden = merkliste.length === 0;
-    if (!merkliste.length) { merkRahmen.innerHTML = ''; return; }
     const chips = merkliste.map((w) => {
       const e = woerter.get(w);
       return `<li style="--farbe:${e.farbe}">
@@ -1233,34 +1203,26 @@
 
   function merklisteEinrichten() {
     merklisteZeigen();
-    if (!merkRahmen) return;
     merkRahmen.addEventListener('click', (ev) => {
       const wort = ev.target.closest('.merk-wort');
       if (wort) { springeZu(woerter.get(wort.dataset.wort)); return; }
       const weg = ev.target.closest('.merk-weg');
-      if (weg) { const e = woerter.get(weg.dataset.weg); if (e) merkenUmschalten(e); return; }
-      const aktion = ev.target.closest('[data-merk]');
-      if (!aktion) return;
-      if (aktion.dataset.merk === 'kopieren') {
+      if (weg) { merkenUmschalten(woerter.get(weg.dataset.weg)); return; }
+      const aktion = ev.target.closest('[data-merk]')?.dataset.merk;
+      if (aktion === 'kopieren') {
         kopieren(merkliste.join(', '), t(merkliste.length === 1 ? 'merk_kopiert_eins' : 'merk_kopiert_viele', { n: merkliste.length }));
-      } else if (aktion.dataset.merk === 'leeren') {
-        const vorher = merkliste.slice();
-        merkliste = [];
-        merklisteSpeichern();
-        merklisteZeigen();
-        if (tafelWort) tafelZeigen(tafelWort);
-        zeigeHinweis(t('merk_geleert'), t('rueckgaengig'), () => {
-          merkliste = vorher; merklisteSpeichern(); merklisteZeigen();
-          if (tafelWort) tafelZeigen(tafelWort);
-        });
+      } else if (aktion === 'leeren') {
+        const vorher = merkliste;
+        merklisteSetzen([]);
+        zeigeHinweis(t('merk_geleert'), t('rueckgaengig'), () => merklisteSetzen(vorher));
       }
     });
     // in anderem Tab geändert
     window.addEventListener('storage', (ev) => {
       if (ev.key !== MERK_SCHLUESSEL) return;
-      try { merkliste = JSON.parse(ev.newValue || '[]'); } catch (_) { merkliste = []; }
+      merkliste = merklisteLesen(ev.newValue);
       merklisteZeigen();
-      if (tafelWort) tafelZeigen(tafelWort);
+      tafelZeigen();
     });
   }
 
@@ -1271,9 +1233,7 @@
   const PFEILE = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
 
   function fokussiertesWort() {
-    const el = document.activeElement && document.activeElement.closest && document.activeElement.closest('.knoten');
-    if (!el) return null;
-    for (const k of knoten.values()) if (k.el === el) return k.e;
+    for (const k of knoten.values()) if (k.el === document.activeElement) return k.e;
     return null;
   }
 
@@ -1282,12 +1242,11 @@
     const von = e && knoten.get(e.wort);
     if (!von) {
       // noch nichts im Fokus: beim gewählten Wort oder beim ersten Oberbegriff anfangen
-      const start = knoten.get((fokus() || wurzeln[0]).wort);
-      if (start) start.el.focus();
+      knoten.get((fokus() || wurzeln[0]).wort)?.el.focus();
       return;
     }
     let beste = null;
-    let besterWert = Infinity;
+    let kuerzester = Infinity;
     for (const k of knoten.values()) {
       if (k === von || k.geht) continue;
       const vx = k.x - von.x;
@@ -1296,15 +1255,15 @@
       if (entlang <= 4) continue;
       const quer = Math.abs(vx * dy - vy * dx);
       if (quer > entlang * 1.8) continue; // etwa ±60° um die Richtung
-      const wert = entlang + quer * 2;
-      if (wert < besterWert) { besterWert = wert; beste = k; }
+      const weg = entlang + quer * 2;
+      if (weg < kuerzester) { kuerzester = weg; beste = k; }
     }
     if (beste) beste.el.focus();
   }
 
   // Bedeutung und Beispielsatz (aus erklaerungen.json, nicht für jedes Wort vorhanden)
   function erklaerungHtml(e) {
-    const x = (window.EMOTIONEN_ERKLAERUNGEN || {})[e.wort];
+    const x = ERKLAERUNGEN[e.wort];
     if (!x) return '';
     // das Wort im Beispielsatz hervorheben (auch gebeugt: „bangem“, „gebrochener“)
     const stamm = e.wort.replace(/(e|en|er|es|em)$/, '');
@@ -1317,7 +1276,7 @@
       </div>
       ${x.hilfe ? `<div class="tafel-hilfe">
         <p>${escapen(x.hilfe)}</p>
-        ${t('hilfe_wege_html') ? `<p class="tafel-hilfe-wege">${t('hilfe_wege_html')}</p>` : ''}
+        <p class="tafel-hilfe-wege">${t('hilfe_wege_html')}</p>
       </div>` : ''}`;
   }
 
@@ -1331,11 +1290,11 @@
   // Groß-/Kleinschreibung und Umlaute egal: „wehmutig“ findet „wehmütig“.
   // (Die Zeichenzahl bleibt dabei gleich, das braucht die Hervorhebung.)
   // Bindestrich und Leerzeichen gelten als gleich: „fed up“ findet auch „fed-up“
-  function normal(t) {
-    return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-\u2010-\u2013]/g, ' ');
+  function normal(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-\u2010-\u2013]/g, ' ');
   }
   // … und ganz ohne Trennung: „lighthearted“ findet „light-hearted“
-  function eng(t) { return normal(t).replace(/\s+/g, ''); }
+  function eng(s) { return normal(s).replace(/\s+/g, ''); }
   // Ende des Treffers im Wort, wenn „laenge“ Zeichen ohne Trennzeichen passen
   function engesEnde(wort, laenge) {
     let i = 0;
@@ -1348,13 +1307,15 @@
   let markiert = 0;
 
   function suchIndexBauen() {
-    for (const e of woerter.values()) suchIndex.push({ e, text: e.wort, n: normal(e.wort) });
+    const neu = (e, text, umweg = false) =>
+      suchIndex.push({ e, text, umweg, normal: normal(text), eng: eng(text) });
+    for (const e of woerter.values()) neu(e, e.wort);
     // Oberbegriffe auch unter ihrem Namen („Freude“ → freudig)
-    for (const w of wurzeln) suchIndex.push({ e: w, text: w.oberbegriff, n: normal(w.oberbegriff) });
+    for (const w of wurzeln) neu(w, w.oberbegriff);
     // Weitere Suchbegriffe, z. B. Hauptwörter („anxiety“ → anxious)
     for (const [wort, liste] of Object.entries(window.EMOTIONEN_SUCHWOERTER || {})) {
       const e = woerter.get(wort);
-      if (e) for (const a of liste) suchIndex.push({ e, text: a, n: normal(a), umweg: true });
+      if (e) for (const a of liste) neu(e, a, true);
     }
   }
 
@@ -1383,14 +1344,14 @@
     const qEng = eng(eingabe);
     const beste = new Map();
     for (const s of suchIndex) {
-      let pos = s.n.indexOf(q);
+      let pos = s.normal.indexOf(q);
       let laenge = q.length;
-      if (pos !== 0 && qEng && eng(s.text).startsWith(qEng)) {
+      if (pos !== 0 && qEng && s.eng.startsWith(qEng)) {
         pos = 0;
         laenge = engesEnde(s.text, qEng.length);
       }
       if (pos < 0 || (s.umweg && pos > 0)) continue;
-      const rang = (pos > 0 ? 4 : laenge === s.n.length ? 0 : 2) + (s.umweg ? 1 : 0);
+      const rang = (pos > 0 ? 4 : laenge === s.normal.length ? 0 : 2) + (s.umweg ? 1 : 0);
       const alt = beste.get(s.e);
       if (!alt || rang < alt.rang) beste.set(s.e, { e: s.e, text: s.text, pos, laenge, rang, umweg: s.umweg });
     }
@@ -1408,21 +1369,21 @@
     if (!liste.length) {
       sucheListe.innerHTML = `<li class="leer">${t('suche_leer')}</li>`;
     } else {
-      sucheListe.innerHTML = liste.map((t, i) => {
-        const vor = escapen(t.text.slice(0, t.pos));
-        const mitte = escapen(t.text.slice(t.pos, t.pos + t.laenge));
-        const nach = escapen(t.text.slice(t.pos + t.laenge));
-        const ort = t.e.ebene === 1
-          ? (t.text === t.e.oberbegriff ? text('suche_oberbegriff_wort', { wort: escapen(t.e.wort) }) : text('suche_oberbegriff'))
-          : text('kategorie', { oberbegriff: escapen(t.e.oberbegriff), ebene: t.e.ebene });
-        return `<li role="option" id="treffer-${i}" data-i="${i}" style="--farbe:${t.e.farbe}">
-            <span class="treffer-wort">${t.umweg
-              ? `${escapen(t.e.wort)} <small>${vor}<mark>${mitte}</mark>${nach}</small>`
+      sucheListe.innerHTML = liste.map((x, i) => {
+        const vor = escapen(x.text.slice(0, x.pos));
+        const mitte = escapen(x.text.slice(x.pos, x.pos + x.laenge));
+        const nach = escapen(x.text.slice(x.pos + x.laenge));
+        const ort = x.e.ebene === 1
+          ? (x.text === x.e.oberbegriff ? t('suche_oberbegriff_wort', { wort: escapen(x.e.wort) }) : t('suche_oberbegriff'))
+          : t('kategorie', { oberbegriff: escapen(x.e.oberbegriff), ebene: x.e.ebene });
+        return `<li role="option" id="treffer-${i}" data-i="${i}" style="--farbe:${x.e.farbe}">
+            <span class="treffer-wort">${x.umweg
+              ? `${escapen(x.e.wort)} <small>${vor}<mark>${mitte}</mark>${nach}</small>`
               : `${vor}<mark>${mitte}</mark>${nach}`}</span>
             <span class="treffer-ort">${ort}</span>
           </li>`;
       }).join('') + (gesamt > liste.length
-        ? `<li class="mehr">${text('suche_mehr', { n: gesamt - liste.length })}</li>` : '');
+        ? `<li class="mehr">${t('suche_mehr', { n: gesamt - liste.length })}</li>` : '');
     }
     sucheListe.hidden = false;
     sucheFeld.setAttribute('aria-expanded', 'true');
@@ -1447,12 +1408,12 @@
   }
 
   function trefferWaehlen(i) {
-    const t = treffer[i];
-    if (!t) return;
+    const x = treffer[i];
+    if (!x) return;
     sucheFeld.value = '';
     listeSchliessen();
     sucheFeld.blur();
-    springeZu(t.e);
+    springeZu(x.e);
   }
 
   function sucheEinrichten() {
@@ -1497,46 +1458,29 @@
       if (startY === null) return;
       const dy = ev.clientY - startY;
       startY = null;
-      const offen = tafelRahmen.classList.contains('offen');
-      leisteOeffnen(Math.abs(dy) > 25 ? dy < 0 : !offen);
+      if (Math.abs(dy) > 25) leisteOeffnen(dy < 0); else leisteUmschalten();
     });
     griff.addEventListener('pointercancel', () => { startY = null; });
     // Tastatur (Enter/Leertaste) auf dem Griff
     griff.addEventListener('keydown', (ev) => {
       if (ev.key === 'Enter' || ev.key === ' ') {
         ev.preventDefault();
-        leisteOeffnen(!tafelRahmen.classList.contains('offen'));
+        leisteUmschalten();
       }
     });
     // Antippen des Wortes oben in der Leiste klappt sie ebenfalls auf und zu
     tafel.addEventListener('click', (ev) => {
-      if (klein && ev.target.closest('.tafel-wort, .tafel-kategorie')) {
-        leisteOeffnen(!tafelRahmen.classList.contains('offen'));
-      }
+      if (ev.target.closest('.tafel-wort, .tafel-kategorie')) leisteUmschalten();
     });
   }
 
   // ---------------------------------------------------------------
   // Start
   // ---------------------------------------------------------------
-  // Nach einem Wechsel zwischen hellem und dunklem Modus alle Linien neu einfärben
+  // Alle Linien einfärben, auch nach einem Wechsel zwischen hellem und dunklem Modus
   function linienNeuFaerben() {
-    for (const l of linien.values()) {
-      const stil = linienStil(wert(l.a, l.b));
-      l.el.style.stroke = stil.farbe;
-      l.el.style.strokeWidth = stil.breite;
-      l.el.style.setProperty('--o', stil.deckkraft);
-    }
-    legendeZeichnen();
-  }
-
-  function legendeZeichnen() {
-    for (const l of document.querySelectorAll('.legende line')) {
-      const s = linienStil(parseFloat(l.dataset.wert));
-      l.style.stroke = s.farbe;
-      l.style.strokeWidth = s.breite;
-      l.style.opacity = s.deckkraft;
-    }
+    for (const l of linien.values()) linieFaerben(l.el, wert(l.a, l.b));
+    for (const el of legende.querySelectorAll('line')) linieFaerben(el, Number(el.dataset.wert));
   }
 
   function start() {
@@ -1547,24 +1491,20 @@
     datenEinlesen(window.EMOTIONEN_DATEN);
     merkliste = merkliste.map((w) => (woerter.has(w) ? w : aehnlichesWort(w)?.wort ?? w));
     masseLesen();
-    legendeZeichnen();
-    tafelZeigen(null);
+    linienNeuFaerben();
     synchronisieren();
 
     document.getElementById('zuruecksetzen').addEventListener('click', zuruecksetzen);
     document.getElementById('zufall').addEventListener('click', zufallswort);
     tafel.addEventListener('click', (ev) => {
-      const knopf = ev.target.closest('[data-aktion]');
-      if (!knopf) return;
-      if (knopf.dataset.aktion === 'zufall') zufallswort();
-      if (knopf.dataset.aktion === 'kopieren' && tafelWort) kopieren(tafelWort.wort);
-      if (knopf.dataset.aktion === 'teilen' && tafelWort) teilen(tafelWort);
-      if (knopf.dataset.aktion === 'merken' && tafelWort) merkenUmschalten(tafelWort);
-      if (knopf.dataset.aktion === 'loesen' && gehalten) festhalten(gehalten);
-    });
-    tafel.addEventListener('click', (ev) => {
       const zeile = ev.target.closest('li[data-wort], .krume');
       if (zeile) springeZu(woerter.get(zeile.dataset.wort));
+      const aktion = ev.target.closest('[data-aktion]')?.dataset.aktion;
+      if (aktion === 'zufall') zufallswort();
+      if (aktion === 'kopieren') kopieren(tafelWort.wort);
+      if (aktion === 'teilen') teilen(tafelWort);
+      if (aktion === 'merken') merkenUmschalten(tafelWort);
+      if (aktion === 'loesen') festhalten(gehalten);
     });
     sucheEinrichten();
     leisteEinrichten();
@@ -1577,30 +1517,32 @@
     });
     buehne.addEventListener('pointerleave', zeigerFrei);
     document.addEventListener('keydown', (ev) => {
-      const imFeld = ev.target.closest && ev.target.closest('input, textarea');
+      const imFeld = ev.target.closest('input');
       if (ev.key === 'Escape' && !imFeld) zuruecksetzen();
-      const mod = ev.metaKey || ev.ctrlKey || ev.altKey;
-      // Tastatur: Pfeile wandern zum nächsten Wort in dieser Richtung
-      const imNetz = ev.target === document.body || (ev.target.closest && ev.target.closest('.knoten'));
-      if (imNetz && !mod && PFEILE[ev.key]) {
-        ev.preventDefault();
-        pfeilWandern(...PFEILE[ev.key]);
-      }
-      if (imNetz && !mod && ev.key === 'Backspace') {
-        ev.preventDefault();
-        const e = fokussiertesWort() || gehalten;
-        if (e && e.eltern) knoten.get(e.eltern.wort)?.el.focus();
-      }
-      if (!imFeld && !mod && (ev.key === 'm' || ev.key === 'M')) {
-        const e = fokussiertesWort() || tafelWort;
-        if (e) merkenUmschalten(e);
-      }
-      if (!imFeld && !mod && ev.key.toLowerCase() === t('taste_zufall')) zufallswort();
-      // Taste / springt ins Suchfeld
-      if (ev.key === '/' && !imFeld && !ev.metaKey && !ev.ctrlKey) {
+      if (imFeld || ev.metaKey || ev.ctrlKey) return;
+      // Taste / springt ins Suchfeld (auf manchen Tastaturen nur mit Alt zu tippen)
+      if (ev.key === '/') {
         ev.preventDefault();
         sucheFeld.focus();
       }
+      if (ev.altKey) return;
+      // Pfeile wandern zum nächsten Wort in dieser Richtung
+      const imNetz = ev.target === document.body || ev.target.closest('.knoten');
+      if (imNetz && PFEILE[ev.key]) {
+        ev.preventDefault();
+        pfeilWandern(...PFEILE[ev.key]);
+      }
+      if (imNetz && ev.key === 'Backspace') {
+        ev.preventDefault();
+        const e = fokussiertesWort() || gehalten;
+        if (e?.eltern) knoten.get(e.eltern.wort)?.el.focus();
+      }
+      const taste = ev.key.toLowerCase();
+      if (taste === 'm') {
+        const e = fokussiertesWort() || tafelWort;
+        if (e) merkenUmschalten(e);
+      }
+      if (taste === t('taste_zufall')) zufallswort();
     });
     // Merken, ob mit Finger oder Maus bedient wird (manche Geräte können beides)
     document.addEventListener('pointerdown', (ev) => { beruehrung = ev.pointerType === 'touch'; }, true);

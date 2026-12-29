@@ -1,6 +1,4 @@
-/* Wortseiten (…/wort/<wort>/) und Übersicht aller Wörter. Farben: farben.css */
-
-* { box-sizing: border-box; }
+/* Wortseiten (…/wort/<wort>/) und Übersicht aller Wörter. Farben und Balken: farben.css */
 
 body {
   --farbe: var(--text-leise);
@@ -81,8 +79,7 @@ h2 { margin: 38px 0 10px; font-size: 18px; line-height: 1.3; }
 .woerter a { font-size: 16.5px; font-weight: 600; }
 .woerter p { margin: 2px 0 0; font-size: 14.5px; color: var(--text-leise); }
 .zeile { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.balken { flex: none; width: 72px; height: 4px; border-radius: 2px; background: var(--balken-hg); overflow: hidden; }
-.balken span { display: block; height: 100%; border-radius: 2px; background: var(--balken); }
+.balken { flex: none; width: 72px; }
 
 .liste { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0; padding: 0; list-style: none; }
 .liste a { display: inline-block; padding: 6px 0; font-size: 15.5px; }

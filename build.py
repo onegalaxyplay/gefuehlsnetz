@@ -25,6 +25,7 @@ eine Übersicht aller Wörter (…/wort/), sitemap.xml und robots.txt.
 
 Nur die Python-Standardbibliothek wird gebraucht.
 """
+import collections
 import html
 import json
 import pathlib
@@ -53,31 +54,24 @@ def json_laden(pfad):
     return None
 
 
+def eintraege(daten):
+    """Alle Einträge der Reihe nach, je mit den Wörtern darüber und dem Oberbegriff-Eintrag."""
+    def gehen(k, eltern, wurzel):
+        yield k, eltern, wurzel
+        for u in k.get("unterbegriffe", []):
+            yield from gehen(u, eltern + [k["wort"]], wurzel)
+
+    for emo in daten["emotionen"]:
+        yield from gehen(emo, [], emo)
+
+
 def daten_pruefen(code, daten, farben):
     """Doppelte Wörter, unbekannte Verwandte und Farben je Oberbegriff prüfen."""
-    woerter = {}
-
-    def sammeln(k):
-        woerter[k["wort"]] = woerter.get(k["wort"], 0) + 1
-        for u in k.get("unterbegriffe", []):
-            sammeln(u)
-
-    for emo in daten["emotionen"]:
-        sammeln(emo)
-    doppelt = sorted(w for w, n in woerter.items() if n > 1)
+    anzahl = collections.Counter(k["wort"] for k, _, _ in eintraege(daten))
+    doppelt = sorted(w for w, n in anzahl.items() if n > 1)
     if doppelt:
         hinweise.append(f"[{code}] doppelte Wörter (das zweite wird ignoriert): {', '.join(doppelt)}")
-    unbekannt = set()
-
-    def verwandte(k):
-        for v in k.get("verwandte", []):
-            if v["wort"] not in woerter:
-                unbekannt.add(v["wort"])
-        for u in k.get("unterbegriffe", []):
-            verwandte(u)
-
-    for emo in daten["emotionen"]:
-        verwandte(emo)
+    unbekannt = {v["wort"] for k, _, _ in eintraege(daten) for v in k.get("verwandte", [])} - set(anzahl)
     if unbekannt:
         hinweise.append(f"[{code}] verwandte Wörter ohne eigenen Eintrag (werden ignoriert): "
                         f"{', '.join(sorted(unbekannt))}")
@@ -85,7 +79,21 @@ def daten_pruefen(code, daten, farben):
     if ohne_farbe:
         hinweise.append(f"[{code}] keine Farbe in sprache.json für: {', '.join(ohne_farbe)} "
                         "(es wird eine Ersatzfarbe genommen)")
-    return set(woerter)
+    return set(anzahl)
+
+
+def wortangaben_laden(code, ordner, datei, name, woerter):
+    """Zusatzdatei mit Angaben je Wort (Erklärungen, Suchbegriffe); optional."""
+    angaben = (json_laden(ordner / datei) or {}).get("woerter", {}) if datei else {}
+    fremd = sorted(set(angaben) - woerter)
+    if fremd:
+        hinweise.append(f"[{code}] {name} für unbekannte Wörter (werden ignoriert): {', '.join(fremd)}")
+    return angaben
+
+
+def vorlage_laden(name):
+    """Vorlage aus shared/ ohne den Hinweis, der nur für die Vorlage selbst gilt."""
+    return re.sub(r"<!-- Vorlage:.*?-->\n", "", (SHARED / name).read_text(encoding="utf-8"))
 
 
 def vorlage_fuellen(vorlage, werte, code):
@@ -100,37 +108,24 @@ def vorlage_fuellen(vorlage, werte, code):
     return re.sub(r"\{\{(\w+)\}\}", ersetzen, vorlage)
 
 
-def basis_url(seite):
-    basis = (seite.get("basis_url") or "").strip()
-    return basis + "/" if basis and not basis.endswith("/") else basis
-
-
 def verweise(basis, pfad, andere=None):
     """Hauptadresse der Seite und, falls vorhanden, dieselbe Seite in den anderen Sprachen."""
-    if not basis:
-        return ""
     zeilen = [f'  <link rel="canonical" href="{html.escape(basis + pfad)}">']
     for sprache, adresse in (andere or {}).items():
         zeilen.append(f'  <link rel="alternate" hreflang="{sprache}" href="{html.escape(adresse)}">')
     return "\n".join(zeilen)
 
 
-def og_adresse(seite, hat_vorschau, code, pfad=""):
+def og_adresse(seite, pfad=""):
     """Absolute Adresse und Vorschaubild (Messenger brauchen eine vollständige URL)."""
-    basis = basis_url(seite)
-    if not basis:
-        hinweise.append(f"[{code}] keine basis_url in sprache.json: ohne Vorschaubild beim Teilen. "
-                        "Sobald die Adresse feststeht, dort eintragen.")
-        return ""
-    zeilen = [f'  <meta property="og:url" content="{html.escape(basis + pfad)}">']
-    if hat_vorschau:
-        zeilen += [
-            f'  <meta property="og:image" content="{html.escape(basis)}vorschau.png">',
-            '  <meta property="og:image:width" content="1200">',
-            '  <meta property="og:image:height" content="630">',
-            f'  <meta property="og:image:alt" content="{html.escape(seite.get("vorschau_alt", ""))}">',
-        ]
-    return "\n".join(zeilen)
+    basis = html.escape(seite["basis_url"])
+    return "\n".join([
+        f'  <meta property="og:url" content="{basis}{html.escape(pfad)}">',
+        f'  <meta property="og:image" content="{basis}vorschau.png">',
+        '  <meta property="og:image:width" content="1200">',
+        '  <meta property="og:image:height" content="630">',
+        f'  <meta property="og:image:alt" content="{html.escape(seite["vorschau_alt"])}">',
+    ])
 
 
 def wort_adresse(wort):
@@ -149,15 +144,14 @@ def beispiel_html(wort, beispiel, zitat):
     return zitat.replace("{text}", satz)
 
 
-def wortseiten_bauen(code, konfig, seite, daten, erklaerungen, ziel, hat_vorschau, andere):
+def wortseiten_bauen(code, konfig, seite, daten, erklaerungen, ziel, andere):
     """Je Wort eine Seite, die Übersicht, sitemap.xml und robots.txt."""
     w_texte = konfig["wortseiten"]
-    texte = konfig.get("texte", {})
-    farben = konfig.get("farben", {})
+    texte = konfig["texte"]
+    farben = konfig["farben"]
     ordner = w_texte["ordner"]
-    basis = basis_url(seite)
-    vorlage = (SHARED / "wort.html").read_text(encoding="utf-8")
-    vorlage = re.sub(r"<!-- Vorlage:.*?-->\n", "", vorlage)
+    basis = seite["basis_url"]
+    vorlage = vorlage_laden("wort.html")
 
     def t(name, **werte):
         s = w_texte[name]
@@ -170,15 +164,8 @@ def wortseiten_bauen(code, konfig, seite, daten, erklaerungen, ziel, hat_vorscha
 
     # Alle Wörter mit ihrem Weg im Netz (bei doppelten zählt wie im Netz das erste)
     alle = {}
-
-    def sammeln(k, eltern, wurzel):
-        if k["wort"] not in alle:
-            alle[k["wort"]] = {"k": k, "eltern": eltern, "wurzel": wurzel}
-        for u in k.get("unterbegriffe", []):
-            sammeln(u, eltern + [k["wort"]], wurzel)
-
-    for emo in daten["emotionen"]:
-        sammeln(emo, [], emo)
+    for k, eltern, wurzel in eintraege(daten):
+        alle.setdefault(k["wort"], {"k": k, "eltern": eltern, "wurzel": wurzel})
 
     adressen = {}
     for w in alle:
@@ -198,8 +185,7 @@ def wortseiten_bauen(code, konfig, seite, daten, erklaerungen, ziel, hat_vorscha
         return f'  <script type="application/ld+json">{roh}</script>'
 
     def schreiben(pfad, werte):
-        werte = {**seite, **werte}
-        werte["og_adresse_html"] = og_adresse(seite, hat_vorschau, code, pfad)
+        werte = {**seite, "og_adresse_html": og_adresse(seite, pfad), **werte}
         datei = ziel / pfad / "index.html"
         datei.parent.mkdir(parents=True, exist_ok=True)
         datei.write_text(vorlage_fuellen(vorlage, werte, code), encoding="utf-8")
@@ -235,7 +221,7 @@ def wortseiten_bauen(code, konfig, seite, daten, erklaerungen, ziel, hat_vorscha
                              f'{beispiel_html(w, erkl["beispiel"], texte["zitat"])}</p>')
             teile.append("    </section>")
         if erkl.get("hilfe"):
-            wege = texte.get("hilfe_wege_html", "")
+            wege = texte["hilfe_wege_html"]
             teile.append(f'    <aside class="hilfe"><p>{e(erkl["hilfe"])}</p>'
                          + (f"<p>{wege}</p>" if wege else "") + "</aside>")
         anker = urllib.parse.quote(w.replace(" ", "-"))
@@ -270,7 +256,7 @@ def wortseiten_bauen(code, konfig, seite, daten, erklaerungen, ziel, hat_vorscha
             "kopf_beschreibung": t("beschreibung", wort=w, bedeutung=bedeutung).replace("  ", " "),
             "wurzel": "../../", "uebersicht": "../", "farbe_html": farbe(wurzel),
             "verweise_html": verweise(basis, pfad),
-            "strukturdaten_html": json_ld(begriff) + "\n" + json_ld(weg) if basis else "",
+            "strukturdaten_html": json_ld(begriff) + "\n" + json_ld(weg),
             "inhalt_html": "\n".join(teile),
         })
 
@@ -303,80 +289,58 @@ def wortseiten_bauen(code, konfig, seite, daten, erklaerungen, ziel, hat_vorscha
     schreiben(f"{ordner}/", {
         "kopf_titel": t("uebersicht_titel", n=n), "kopf_beschreibung": t("uebersicht_beschreibung", n=n),
         "wurzel": "../", "uebersicht": "./", "farbe_html": "", "strukturdaten_html": "",
-        "verweise_html": verweise(basis, f"{ordner}/", {s: a["woerter"] for s, a in andere.items()}),
+        "verweise_html": verweise(basis, f"{ordner}/", andere),
         "inhalt_html": "\n".join(teile),
     })
 
-    if basis:
-        pfade = ["", f"{ordner}/"] + [f"{ordner}/{a}/" for a in adressen.values()]
-        (ziel / "sitemap.xml").write_text(
-            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "".join(f"<url><loc>{html.escape(basis + p)}</loc></url>\n" for p in pfade) + "</urlset>\n", encoding="utf-8")
-        (ziel / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {basis}sitemap.xml\n", encoding="utf-8")
+    pfade = ["", f"{ordner}/"] + [f"{ordner}/{a}/" for a in adressen.values()]
+    (ziel / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{html.escape(basis + p)}</loc></url>\n" for p in pfade) + "</urlset>\n", encoding="utf-8")
+    (ziel / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {basis}sitemap.xml\n", encoding="utf-8")
     return len(alle)
 
 
-def sprachadressen():
-    """Adressen der Startseite und der Übersicht in jeder Sprache (für hreflang)."""
-    adressen = {}
-    for p in sorted(SPRACHEN.iterdir()):
-        konfig = json_laden(p / "sprache.json") if (p / "sprache.json").exists() else None
-        basis = basis_url(konfig.get("seite", {})) if konfig else ""
-        if basis and konfig.get("wortseiten"):
-            adressen[konfig.get("sprache", p.name)] = {
-                "start": basis, "woerter": f'{basis}{konfig["wortseiten"]["ordner"]}/'}
-    return adressen if len(adressen) > 1 else {}
+def netz_daten(k):
+    """Nur, was app.js braucht: So bleibt data.js klein."""
+    return {f: [netz_daten(u) for u in k[f]] if f == "unterbegriffe" else k[f]
+            for f in ("oberbegriff", "wort", "verwandte", "unterbegriffe") if k.get(f)}
 
 
-def sprache_bauen(code, alle_textschluessel):
+def sprache_bauen(code, konfigs):
     quelle = SPRACHEN / code
-    konfig = json_laden(quelle / "sprache.json")
-    if konfig is None:
-        return False
-    seite = dict(konfig.get("seite", {}))
-    texte = konfig.get("texte", {})
-    farben = konfig.get("farben", {})
+    konfig = konfigs[code]
+    seite = dict(konfig["seite"])
+    texte = konfig["texte"]
+    farben = konfig["farben"]
 
-    fehlend = sorted(alle_textschluessel - set(texte))
+    # Jede Sprache braucht dieselben Textschlüssel: Was eine Sprache hat, muss jede haben.
+    fehlend = sorted({s for k in konfigs.values() for s in k["texte"]} - set(texte))
     if fehlend:
         fehler.append(f"[{code}] sprache.json → texte: es fehlen {', '.join(fehlend)}")
-
-    daten = json_laden(quelle / konfig.get("daten", "emotionen.json"))
-    if daten is None:
-        return False
-    woerter = daten_pruefen(code, daten, farben)
-
-    erklaerungen = {}
-    if konfig.get("erklaerungen"):
-        roh = json_laden(quelle / konfig["erklaerungen"])
-        if roh is not None:
-            erklaerungen = roh.get("woerter", {})
-            fremd = sorted(w for w in erklaerungen if w not in woerter)
-            if fremd:
-                hinweise.append(f"[{code}] Erklärungen für unbekannte Wörter (werden ignoriert): {', '.join(fremd)}")
-
-    suchwoerter = {}
-    if konfig.get("suchwoerter"):
-        roh = json_laden(quelle / konfig["suchwoerter"])
-        if roh is not None:
-            suchwoerter = roh.get("woerter", {})
-            fremd = sorted(w for w in suchwoerter if w not in woerter)
-            if fremd:
-                hinweise.append(f"[{code}] Suchbegriffe für unbekannte Wörter (werden ignoriert): {', '.join(fremd)}")
-            selbst = sorted({a for liste in suchwoerter.values() for a in liste if a in woerter})
-            if selbst:
-                hinweise.append(f"[{code}] Suchbegriffe, die selbst Wörter im Netz sind: {', '.join(selbst)}")
-
+    if not re.fullmatch(r"https://\S+/", seite.get("basis_url", "")):
+        fehler.append(f"[{code}] sprache.json → seite: basis_url muss mit https:// beginnen und mit / enden")
     dateien = quelle / "dateien"
-    hat_vorschau = (dateien / "vorschau.png").exists()
-    seite["sprache"] = konfig.get("sprache", code)
-    seite["og_adresse_html"] = og_adresse(seite, hat_vorschau, code)
-    andere = sprachadressen()
-    seite["verweise_html"] = verweise(basis_url(seite), "", {s: a["start"] for s, a in andere.items()})
+    if not (dateien / "vorschau.png").exists():
+        fehler.append(f"[{code}] dateien/vorschau.png fehlt (Bild beim Teilen)")
+    daten = json_laden(quelle / konfig["daten"])
+    if fehler:
+        return False
+
+    woerter = daten_pruefen(code, daten, farben)
+    erklaerungen = wortangaben_laden(code, quelle, konfig.get("erklaerungen"), "Erklärungen", woerter)
+    suchwoerter = wortangaben_laden(code, quelle, konfig.get("suchwoerter"), "Suchbegriffe", woerter)
+    selbst = sorted({a for liste in suchwoerter.values() for a in liste if a in woerter})
+    if selbst:
+        hinweise.append(f"[{code}] Suchbegriffe, die selbst Wörter im Netz sind: {', '.join(selbst)}")
+
+    # Startseite und Übersicht in jeder Sprache (für hreflang)
+    start = {k["sprache"]: k["seite"]["basis_url"] for k in konfigs.values()}
+    uebersicht = {k["sprache"]: f'{k["seite"]["basis_url"]}{k["wortseiten"]["ordner"]}/' for k in konfigs.values()}
+    seite["sprache"] = konfig["sprache"]
     seite["wort_ordner"] = konfig["wortseiten"]["ordner"]
-    vorlage = (SHARED / "index.html").read_text(encoding="utf-8")
-    vorlage = re.sub(r"<!-- Vorlage:.*?-->\n", "", vorlage)  # Hinweis nur für die Vorlage selbst
-    index = vorlage_fuellen(vorlage, seite, code)
+    index = vorlage_fuellen(vorlage_laden("index.html"), {
+        **seite, "og_adresse_html": og_adresse(seite), "verweise_html": verweise(seite["basis_url"], "", start)}, code)
     if fehler:
         return False
 
@@ -385,8 +349,7 @@ def sprache_bauen(code, alle_textschluessel):
     if ziel.exists():
         shutil.rmtree(ziel)
     shutil.copytree(SHARED, ziel, ignore=shutil.ignore_patterns(".DS_Store", *VORLAGEN))
-    if dateien.exists():
-        shutil.copytree(dateien, ziel, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
+    shutil.copytree(dateien, ziel, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
     (ziel / "index.html").write_text(index, encoding="utf-8")
 
     def js(wert):
@@ -394,7 +357,7 @@ def sprache_bauen(code, alle_textschluessel):
 
     sprache_js = {
         "sprache": seite["sprache"],
-        "speicher_schluessel": konfig.get("speicher_schluessel"),
+        "speicher_schluessel": konfig["speicher_schluessel"],
         "wort_ordner": seite["wort_ordner"],
         "farben": farben,
         "texte": texte,
@@ -402,12 +365,12 @@ def sprache_bauen(code, alle_textschluessel):
     (ziel / "data.js").write_text(
         f"// Automatisch erzeugt von build.py aus languages/{code}/ – nicht von Hand bearbeiten.\n"
         f"window.SEITEN_SPRACHE = {js(sprache_js)};\n"
-        f"window.EMOTIONEN_DATEN = {js(daten)};\n"
+        f"window.EMOTIONEN_DATEN = {js({'emotionen': [netz_daten(e) for e in daten['emotionen']]})};\n"
         f"window.EMOTIONEN_ERKLAERUNGEN = {js(erklaerungen)};\n"
         f"window.EMOTIONEN_SUCHWOERTER = {js(suchwoerter)};\n",
         encoding="utf-8",
     )
-    seiten = wortseiten_bauen(code, konfig, seite, daten, erklaerungen, ziel, hat_vorschau, andere)
+    seiten = wortseiten_bauen(code, konfig, seite, daten, erklaerungen, ziel, uebersicht)
     if fehler:
         return False
     print(f"dist/{code}/ gebaut: {len(woerter)} Wörter, {len(erklaerungen)} mit Erklärung, "
@@ -416,23 +379,18 @@ def sprache_bauen(code, alle_textschluessel):
 
 
 def main():
-    alle = sorted(p.name for p in SPRACHEN.iterdir() if (p / "sprache.json").exists())
-    gewuenscht = sys.argv[1:] or alle
-    unbekannt = [c for c in gewuenscht if c not in alle]
+    konfigs = {p.parent.name: json_laden(p) for p in sorted(SPRACHEN.glob("*/sprache.json"))}
+    if fehler:
+        sys.exit("\n".join(f"FEHLER: {f}" for f in fehler))
+    gewuenscht = sys.argv[1:] or list(konfigs)
+    unbekannt = [c for c in gewuenscht if c not in konfigs]
     if unbekannt:
-        sys.exit(f"Unbekannte Sprache: {', '.join(unbekannt)} (vorhanden: {', '.join(alle)})")
-
-    # Jede Sprache braucht dieselben Textschlüssel: Was eine Sprache hat, muss jede haben.
-    alle_textschluessel = set()
-    for c in alle:
-        k = json_laden(SPRACHEN / c / "sprache.json")
-        if k:
-            alle_textschluessel |= set(k.get("texte", {}))
+        sys.exit(f"Unbekannte Sprache: {', '.join(unbekannt)} (vorhanden: {', '.join(konfigs)})")
 
     ok = True
     for code in gewuenscht:
         fehler.clear()
-        if not sprache_bauen(code, alle_textschluessel):
+        if not sprache_bauen(code, konfigs):
             ok = False
             for f in fehler:
                 print("FEHLER:", f, file=sys.stderr)
